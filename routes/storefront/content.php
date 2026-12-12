@@ -1,10 +1,11 @@
 <?php
 
-use App\Http\Controllers\Storefront\BlogController;
-use App\Http\Controllers\Storefront\ContactController;
-use App\Http\Controllers\Storefront\ContentController;
-use App\Http\Controllers\Storefront\NewsletterController;
-use Illuminate\Support\Facades\Route;
+use App\\Http\\Controllers\\Storefront\\BlogController;
+use App\\Http\\Controllers\\Storefront\\CallbackController;
+use App\\Http\\Controllers\\Storefront\\ContactController;
+use App\\Http\\Controllers\\Storefront\\ContentController;
+use App\\Http\\Controllers\\Storefront\\NewsletterController;
+use Illuminate\\Support\\Facades\\Route;
 
 Route::get('/blog', [BlogController::class, 'index'])->name('blog.index');
 Route::get('/blog/{slug}', [BlogController::class, 'show'])->name('blog.show');
@@ -13,6 +14,9 @@ Route::get('/contact', [ContactController::class, 'show'])->name('contact');
 Route::post('/contact', [ContactController::class, 'store'])
     ->middleware('throttle:5,1')
     ->name('contact.store');
+Route::post('/callback-requests', [CallbackController::class, 'store'])
+    ->middleware('throttle:5,1')
+    ->name('callback.store');
 Route::post('/newsletter', [NewsletterController::class, 'store'])
     ->middleware('throttle:5,1')
     ->name('newsletter.store');
