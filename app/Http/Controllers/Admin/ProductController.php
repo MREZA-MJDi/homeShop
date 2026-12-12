@@ -42,6 +42,7 @@ class ProductController extends Controller
         return view('admin.products.form', [
             'product' => new Product(),
             'categories' => Category::query()->orderBy('name')->get(['id', 'name']),
+            'brands' => \App\Models\Brand::query()->where('is_active', true)->orderBy('name')->get(['id', 'name']),
         ]);
     }
 
@@ -106,6 +107,7 @@ class ProductController extends Controller
             'slug' => ['nullable', 'string', 'max:240', Rule::unique('products', 'slug')->ignore($product?->id)],
             'sku' => ['nullable', 'string', 'max:100', Rule::unique('products', 'sku')->ignore($product?->id)],
             'category_id' => ['nullable', 'integer', 'exists:categories,id'],
+            'brand_id' => ['nullable', 'integer', 'exists:brands,id'],
             'short_description' => ['nullable', 'string', 'max:500'],
             'description_html' => ['nullable', 'string', 'max:50000'],
             'price' => ['required', 'integer', 'min:0'],
