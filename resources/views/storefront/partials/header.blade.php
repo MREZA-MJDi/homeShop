@@ -1,8 +1,8 @@
 <header class="av-site-header {{ ($isHome ?? false) ? '' : 'av-site-header--inner' }}" id="siteHeader">
     <div class="av-container av-header-inner">
-        <a class="av-brand" href="{{ url('/') }}" aria-label="صفحه اصلی رزهوم">
+        <a class="av-brand" href="{{ url('/') }}" aria-label="صفحه اصلی آوند">
             <span class="av-brand-mark"><x-storefront.icon name="logo" size="30" /></span>
-            <span class="av-brand-name"><strong>{{ config('app.store_name', 'RezHome') }}</strong><small>انتخابی برای خانه‌ی امروز</small></span>
+            <span class="av-brand-name"><strong>{{ config('app.store_name', 'آوند') }}</strong><small>خانه‌ای برای زندگی بهتر</small></span>
         </a>
         <nav class="av-main-nav" aria-label="ناوبری اصلی">
             <a href="{{ url('/') }}" @if($isHome ?? false) aria-current="page" class="av-active" @endif>صفحه اصلی</a>
