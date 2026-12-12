@@ -9,6 +9,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 
 class CategoryController extends Controller
@@ -84,6 +85,21 @@ class CategoryController extends Controller
             'sort_order' => ['required', 'integer', 'min:0', 'max:65535'],
             'is_active' => ['nullable', 'boolean'],
         ]);
+
+        $parentId = $data['parent_id'] ?? null;
+        $visited = [];
+        while ($category && $parentId) {
+            if ((int) $parentId === (int) $category->id) {
+                throw ValidationException::withMessages([
+                    'parent_id' => 'یک دسته‌بندی نمی‌تواند زیرمجموعه خودش یا یکی از زیرمجموعه‌هایش باشد.',
+                ]);
+            }
+            if (isset($visited[$parentId])) {
+                break;
+            }
+            $visited[$parentId] = true;
+            $parentId = Category::query()->whereKey($parentId)->value('parent_id');
+        }
 
         $normalizedSlug = Str::slug((string) ($data['slug'] ?? ''));
         $data['slug'] = $normalizedSlug !== ''
