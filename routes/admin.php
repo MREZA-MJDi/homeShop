@@ -1,9 +1,9 @@
 <?php
 
-use App\\Http\\Controllers\\Admin\\CallbackRequestController;
-use App\\Http\\Controllers\\Admin\\DashboardController;
-use App\\Http\\Controllers\\Admin\\MarketingSectionController;
-use Illuminate\\Support\\Facades\\Route;
+use App\Http\Controllers\Admin\CallbackRequestController;
+use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\MarketingSectionController;
+use Illuminate\Support\Facades\Route;
 
 /*
 |--------------------------------------------------------------------------
