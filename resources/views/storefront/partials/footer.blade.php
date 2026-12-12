@@ -4,7 +4,7 @@
             <div class="av-footer-about">
                 <a class="av-brand" href="{{ url('/') }}">
                     <span class="av-brand-mark"><x-storefront.icon name="logo" size="30" /></span>
-                    <span class="av-brand-name"><strong>{{ config('app.store_name', 'آوند') }}</strong><small>خانه‌ای برای زندگی بهتر</small></span>
+                    <span class="av-brand-name"><strong>{{ config('app.store_name', 'رزهوم') }}</strong><small>خانه‌ای برای زندگی بهتر</small></span>
                 </a>
                 <p>انتخاب‌هایی کاربردی و خوش‌ساخت برای خانه؛ از آشپزخانه و لوازم برقی تا جزئیات کوچک دکور.</p>
                 <div class="av-socials">
@@ -33,7 +33,7 @@
                 </div>
             </div>
             <div class="av-footer-contact">
-                <h3 class="av-footer-title">ارتباط با آوند</h3>
+                <h3 class="av-footer-title">ارتباط با رزهوم</h3>
                 @if(config('storefront.contact.phone'))<p>تلفن: {{ config('storefront.contact.phone') }}</p>@endif
                 @if(config('storefront.contact.email'))<p>ایمیل: {{ config('storefront.contact.email') }}</p>@endif
                 @if(config('storefront.contact.address'))<p>{{ config('storefront.contact.address') }}</p>@endif
