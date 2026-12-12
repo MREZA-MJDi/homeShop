@@ -113,7 +113,7 @@ class ProductController extends Controller
             'short_description' => ['nullable', 'string', 'max:500'],
             'description_html' => ['nullable', 'string', 'max:50000'],
             'price' => ['required', 'integer', 'min:0'],
-            'compare_at_price' => ['nullable', 'integer', 'min:0'],
+            'compare_at_price' => ['nullable', 'integer', 'min:0', 'gt:price'],
             'stock' => ['required', 'integer', 'min:0'],
             'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
             'is_active' => ['nullable', 'boolean'],
