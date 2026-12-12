@@ -66,8 +66,7 @@ class ProductController extends Controller
         return view('admin.products.form', [
             'product' => $product,
             'categories' => Category::query()->orderBy('name')->get(['id', 'name']),
-            'brands' => \\App\\Models\\Brand::query()->where('is_active', true)->orderBy('name')->get(['id', 'name']),
-            'brands' => \\App\\Models\\Brand::query()->where('is_active', true)->orderBy('name')->get(['id', 'name']),
+            'brands' => \App\Models\Brand::query()->where('is_active', true)->orderBy('name')->get(['id', 'name']),
         ]);
     }
 
