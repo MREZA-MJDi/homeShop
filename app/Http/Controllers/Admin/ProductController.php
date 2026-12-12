@@ -1,17 +1,17 @@
 <?php
 
-namespace App\\Http\\Controllers\\Admin;
+namespace App\Http\Controllers\Admin;
 
-use App\\Http\\Controllers\\Admin\\Concerns\\AuthorizesStoreAdmin;
-use App\\Http\\Controllers\\Controller;
-use App\\Models\\Category;
-use App\\Models\\Product;
-use Illuminate\\Http\\RedirectResponse;
-use Illuminate\\Http\\Request;
-use Illuminate\\Support\\Facades\\Storage;
-use Illuminate\\Validation\\Rule;
-use Illuminate\\View\\View;
-use Illuminate\\Support\\Str;
+use App\Http\Controllers\Admin\Concerns\AuthorizesStoreAdmin;
+use App\Http\Controllers\Controller;
+use App\Models\Category;
+use App\Models\Product;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Validation\Rule;
+use Illuminate\View\View;
+use Illuminate\Support\Str;
 
 class ProductController extends Controller
 {
