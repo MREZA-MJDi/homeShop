@@ -35,6 +35,12 @@ jobs:
       - name: Install PHP dependencies
         run: composer install --no-interaction --prefer-dist --no-progress
 
+      - name: Install frontend dependencies
+        run: npm ci
+
+      - name: Build frontend assets
+        run: npm run build
+
       - name: Prepare Laravel environment
         run: |
           cp .env.example .env
@@ -49,9 +55,3 @@ jobs:
         run: |
           php artisan migrate --force
           php artisan test
-
-      - name: Install frontend dependencies
-        run: npm ci
-
-      - name: Build frontend assets
-        run: npm run build
