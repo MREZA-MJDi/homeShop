@@ -85,7 +85,10 @@ class CategoryController extends Controller
             'is_active' => ['nullable', 'boolean'],
         ]);
 
-        $data['slug'] = filled($data['slug'] ?? null) ? Str::slug($data['slug']) : Str::slug($data['name']);
+        $normalizedSlug = Str::slug((string) ($data['slug'] ?? ''));
+        $data['slug'] = $normalizedSlug !== ''
+            ? $normalizedSlug
+            : ($category?->slug ?: 'category-'.Str::lower(Str::random(8)));
         $data['is_active'] = $request->boolean('is_active');
 
         return $data;
