@@ -1,0 +1,6 @@
+@extends('layouts.storefront')
+@section('title', 'اطلاعات حساب | آوند')
+@section('content')
+<section class="av-page-hero"><div class="av-container"><x-storefront.breadcrumb :items="[['label'=>'حساب کاربری','url'=>url('/account')],['label'=>'اطلاعات حساب']]"/><span class="av-page-kicker">مشخصات شخصی</span><h1 class="av-page-title">اطلاعات حساب</h1></div></section>
+<section class="av-page-body"><div class="av-container av-account-layout">@include('storefront.account.partials.sidebar')<form class="av-surface av-checkout-section" action="{{ url('/account/profile') }}" method="POST">@csrf @method('PUT')<div class="av-form-grid"><div class="av-field"><label class="av-label" for="name">نام و نام خانوادگی</label><input class="av-input" id="name" name="name" value="{{ old('name',data_get($user,'name')) }}" required></div><div class="av-field"><label class="av-label" for="phone">شماره موبایل</label><input class="av-input" id="phone" name="phone" value="{{ old('phone',data_get($user,'phone')) }}" required></div><div class="av-field is-full"><label class="av-label" for="email">ایمیل</label><input class="av-input" id="email" name="email" type="email" value="{{ old('email',data_get($user,'email')) }}"></div></div><button class="av-btn av-btn-primary av-form-submit" type="submit">ذخیره تغییرات</button></form></div></section>
+@endsection

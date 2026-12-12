@@ -1,0 +1,5 @@
+@extends('layouts.storefront')
+@section('title', 'بازیابی رمز عبور | آوند')
+@section('content')
+<section class="av-auth-wrap"><div class="av-auth-card av-surface"><a class="av-auth-brand" href="{{ url('/') }}"><span class="av-brand-mark"><x-storefront.icon name="logo" size="30"/></span><span class="av-brand-name"><strong>آوند</strong><small>خانه‌ای برای زندگی بهتر</small></span></a><h1>بازیابی رمز عبور</h1><p>ایمیل ثبت‌شده در حساب کاربری را وارد کن تا پیوند امن بازیابی رمز عبور برایت ارسال شود.</p><form class="av-auth-form" method="POST" action="{{ url('/password/email') }}">@csrf<div class="av-field"><label class="av-label" for="email">ایمیل</label><input class="av-input" id="email" name="email" type="email" value="{{ old('email') }}" required autocomplete="email"></div><button class="av-btn av-btn-primary av-btn-block" type="submit">ارسال راهنمای بازیابی</button></form><div class="av-auth-foot"><a class="av-inline-link" href="{{ url('/login') }}">بازگشت به ورود</a></div></div></section>
+@endsection

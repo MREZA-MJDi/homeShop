@@ -1,0 +1,8 @@
+/* Avand storefront — main Vite entry. Keep page styles isolated by domain. */
+@import './storefront/foundation.css';
+@import './storefront/shell-and-home.css';
+@import './storefront/motion.css';
+@import './storefront/responsive.css';
+@import './storefront/design-refinements.css';
+@import './storefront/responsive-refinements.css';
+@import './storefront/pages.css';

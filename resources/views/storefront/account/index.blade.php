@@ -1,0 +1,9 @@
+@extends('layouts.storefront')
+@section('title', 'حساب کاربری | آوند')
+@section('content')
+<section class="av-page-hero"><div class="av-container"><x-storefront.breadcrumb :items="[['label'=>'حساب کاربری']]"/><span class="av-page-kicker">فضای شخصی تو</span><h1 class="av-page-title">سلام {{ data_get($user,'name','دوست آوندی') }}</h1><p class="av-page-description">سفارش‌ها، آدرس‌ها و اطلاعات حساب خودت را از این بخش مدیریت کن.</p></div></section>
+<section class="av-page-body"><div class="av-container av-account-layout">@include('storefront.account.partials.sidebar')<div>
+    <div class="av-stat-grid"><div class="av-stat-card"><small>همه سفارش‌ها</small><strong>{{ data_get($accountStats,'orders_count',0) }}</strong></div><div class="av-stat-card"><small>در حال پردازش</small><strong>{{ data_get($accountStats,'processing_count',0) }}</strong></div><div class="av-stat-card"><small>علاقه‌مندی‌ها</small><strong>{{ data_get($accountStats,'wishlist_count',0) }}</strong></div></div>
+    <section class="av-surface"><div class="av-surface__head"><h2 class="av-surface__title">آخرین سفارش‌ها</h2><a class="av-inline-link av-small" href="{{ url('/account/orders') }}">همه سفارش‌ها</a></div><div class="av-table-wrap"><table class="av-data-table"><thead><tr><th>شماره سفارش</th><th>تاریخ</th><th>مبلغ</th><th>وضعیت</th><th></th></tr></thead><tbody>@forelse(($recentOrders ?? []) as $order)<tr><td>{{ data_get($order,'number') }}</td><td>{{ data_get($order,'created_at_label') }}</td><td>{{ number_format(data_get($order,'total',0)) }} تومان</td><td><span class="av-status">{{ data_get($order,'status_label') }}</span></td><td><a class="av-inline-link" href="{{ url('/account/orders/'.data_get($order,'id')) }}">جزئیات</a></td></tr>@empty<tr><td colspan="5">هنوز سفارشی ثبت نکرده‌ای.</td></tr>@endforelse</tbody></table></div></section>
+</div></div></section>
+@endsection

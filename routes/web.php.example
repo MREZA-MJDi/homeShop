@@ -1,0 +1,14 @@
+<?php
+
+/*
+|--------------------------------------------------------------------------
+| Web Routes - Avand Storefront integration example
+|--------------------------------------------------------------------------
+|
+| Keep any existing application routes you still need. Remove the default
+| Laravel welcome route for GET / so it cannot compete with the storefront.
+| The storefront route file registers GET / as the homepage.
+|
+*/
+
+require __DIR__.'/storefront.php';

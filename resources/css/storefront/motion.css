@@ -1,0 +1,11 @@
+/* Motion is progressive enhancement: content remains visible without JS. */
+html.av-js-enabled .av-reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.8,.2,1); }
+html.av-js-enabled .av-reveal.av-visible { opacity: 1; transform: translateY(0); }
+.av-delay-1 { transition-delay: .08s; }
+.av-delay-2 { transition-delay: .16s; }
+.av-delay-3 { transition-delay: .24s; }
+@keyframes heroIn { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes scrollPulse { 0%,100% { opacity: .35; transform: scaleY(.72); } 50% { opacity: 1; transform: scaleY(1); } }
+@keyframes float { 0%,100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-9px) rotate(1deg); } }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+

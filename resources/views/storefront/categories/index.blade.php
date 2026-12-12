@@ -1,0 +1,6 @@
+@extends('layouts.storefront')
+@section('title', 'دسته‌بندی محصولات | آوند')
+@section('content')
+<section class="av-page-hero"><div class="av-container"><x-storefront.breadcrumb :items="[['label'=>'دسته‌بندی‌ها']]"/><span class="av-page-kicker">مجموعه‌های آوند</span><h1 class="av-page-title">برای هر گوشه‌ی خانه، انتخابی هست</h1><p class="av-page-description">دسته‌ی موردنظرت را پیدا کن و محصولات مرتبط را یک‌جا بررسی کن.</p></div></section>
+<section class="av-page-body"><div class="av-container">@if(!empty($categories) && count($categories))<div class="av-category-grid">@foreach($categories as $index => $category)<x-storefront.category-card :category="$category" :index="$index + 1"/>@endforeach</div>@else<div class="av-category-grid">@foreach([['name'=>'لوازم آشپزخانه','slug'=>'kitchen','icon'=>'kitchen'],['name'=>'لوازم برقی','slug'=>'appliances','icon'=>'appliances'],['name'=>'نظافت و خانه‌داری','slug'=>'cleaning','icon'=>'cleaning'],['name'=>'خانه و دکور','slug'=>'home-decor','icon'=>'sofa'],['name'=>'ظروف و پذیرایی','slug'=>'dining','icon'=>'plates'],['name'=>'لوازم شخصی','slug'=>'personal','icon'=>'personal']] as $index => $category)<x-storefront.category-card :category="$category" :index="$index + 1"/>@endforeach</div>@endif</div></section>
+@endsection
