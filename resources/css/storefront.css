@@ -1,4 +1,4 @@
-/* Avand storefront — main Vite entry. Keep page styles isolated by domain. */
+/* RezHome storefront — main Vite entry. Keep page styles isolated by domain. */
 @import './storefront/foundation.css';
 @import './storefront/shell-and-home.css';
 @import './storefront/motion.css';
