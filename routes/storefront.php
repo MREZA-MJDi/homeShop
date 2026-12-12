@@ -1,15 +1,15 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
+use Illuminate\\Support\\Facades\\Route;
 
 /*
 |--------------------------------------------------------------------------
-| Storefront route map
+| RezHome route map
 |--------------------------------------------------------------------------
 |
-| Keep this as the only file included from routes/web.php. Route declarations
-| are split by responsibility so catalog, commerce, account and content routes
-| can evolve independently without changing the integration point.
+| Public storefront/customer routes and private administration routes are
+| loaded from separate files. The admin boundary is registered explicitly
+| here so it cannot silently remain an unused integration snippet.
 |
 */
 
@@ -21,3 +21,5 @@ Route::name('storefront.')->group(function (): void {
     require __DIR__.'/storefront/account.php';
     require __DIR__.'/storefront/content.php';
 });
+
+require __DIR__.'/admin.php';
