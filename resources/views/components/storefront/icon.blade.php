@@ -2,7 +2,7 @@
 <svg width="{{ $size }}" height="{{ $size }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" {{ $attributes }}>
     @switch($name)
         @case('logo')
-            <path d="m3 10 9-7 9 7v10.5a.5.5 0 0 1-.5.5h-17a.5.5 0 0 1-.5-.5V10Z"/><path d="M9 21v-7h6v7M3 10l9 7 9-7"/>
+            <path d="M12 2.5C7.3 7.2 4.8 10.7 4.8 14.3a7.2 7.2 0 0 0 14.4 0C19.2 10.7 16.7 7.2 12 2.5Z"/><path d="M12 7v13M12 13c-1.7-1.9-3.4-2.8-5.1-2.9M12 16c1.7-2.2 3.4-3.4 5.1-3.6"/>
             @break
         @case('search')
             <circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/>
