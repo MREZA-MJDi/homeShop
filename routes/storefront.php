@@ -21,3 +21,5 @@ Route::name('storefront.')->group(function (): void {
     require __DIR__.'/storefront/account.php';
     require __DIR__.'/storefront/content.php';
 });
+
+require __DIR__.'/storefront/admin.php';

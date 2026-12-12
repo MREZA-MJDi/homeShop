@@ -8,7 +8,13 @@ final class Display
 {
     public static function digits(string|int|float|null $value): string
     {
-        return strtr((string) $value, '0123456789', '۰۱۲۳۴۵۶۷۸۹');
+        $digits = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
+
+        return preg_replace_callback(
+            '/[0-9]/',
+            static fn (array $match): string => $digits[(int) $match[0]],
+            (string) $value
+        );
     }
 
     public static function price(int|float|null $amount, string $unit = 'تومان'): string

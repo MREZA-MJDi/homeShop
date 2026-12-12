@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="theme-color" content="#07383b">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', 'آوند | خانه‌ای برای زندگی بهتر')</title>
-    <meta name="description" content="@yield('meta_description', 'فروشگاه لوازم خانه و آشپزخانه آوند؛ انتخاب‌های کاربردی و خوش‌ساخت برای خانه.')">
+    <title>@yield('title', 'رزهوم | خانه، با سلیقه تو')</title>
+    <meta name="description" content="@yield('meta_description', 'رزهوم؛ انتخاب‌های کاربردی و خوش‌ساخت برای خانه و آشپزخانه.')">
     @stack('meta')
     @vite(['resources/css/storefront.css', 'resources/js/storefront.js'])
     @stack('styles')

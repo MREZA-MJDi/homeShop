@@ -3,7 +3,7 @@
         <div>
             <x-storefront.breadcrumb :items="$breadcrumbs ?? [['label' => 'فروشگاه']]" />
             <span class="av-page-kicker">{{ $pageKicker ?? 'مجموعه محصولات' }}</span>
-            <h1 class="av-page-title">{{ $pageTitle ?? 'فروشگاه آوند' }}</h1>
+            <h1 class="av-page-title">{{ $pageTitle ?? 'فروشگاه رزهوم' }}</h1>
             <p class="av-page-description">{{ $pageDescription ?? 'محصولات کاربردی و خوش‌ساخت برای خانه و آشپزخانه را بررسی و مقایسه کن.' }}</p>
         </div>
         <a href="{{ url('/categories') }}" class="av-btn av-btn-secondary"><x-storefront.icon name="grid" size="16"/> مرور دسته‌بندی‌ها</a>

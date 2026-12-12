@@ -1,8 +1,8 @@
 <header class="av-site-header {{ ($isHome ?? false) ? '' : 'av-site-header--inner' }}" id="siteHeader">
     <div class="av-container av-header-inner">
-        <a class="av-brand" href="{{ url('/') }}" aria-label="صفحه اصلی آوند">
-            <span class="av-brand-mark"><x-storefront.icon name="logo" size="30" /></span>
-            <span class="av-brand-name"><strong>{{ config('app.store_name', 'آوند') }}</strong><small>خانه‌ای برای زندگی بهتر</small></span>
+        <a class="av-brand" href="{{ url('/') }}" aria-label="صفحه اصلی رزهوم">
+            <span class="av-brand-mark"><x-storefront.icon name="rozhome" size="30" /></span>
+            <span class="av-brand-name"><strong>{{ config('app.store_name', 'رزهوم') }}</strong><small>خانه، با سلیقه تو</small></span>
         </a>
         <nav class="av-main-nav" aria-label="ناوبری اصلی">
             <a href="{{ url('/') }}" @if($isHome ?? false) aria-current="page" class="av-active" @endif>صفحه اصلی</a>
@@ -18,7 +18,7 @@
             <a class="av-icon-button" href="{{ url('/wishlist') }}" aria-label="علاقه‌مندی‌ها"><x-storefront.icon name="heart" size="20" /></a>
             <a class="av-icon-button av-cart-trigger" href="{{ url('/cart') }}" aria-label="سبد خرید">
                 <x-storefront.icon name="cart" size="21" />
-                <span class="av-cart-count" id="cartCount">{{ strtr((string)($cartCount ?? 0), '0123456789', '۰۱۲۳۴۵۶۷۸۹') }}</span>
+                <span class="av-cart-count" id="cartCount">{{ \App\Support\Storefront\Display::digits($cartCount ?? 0) }}</span>
             </a>
             <button class="av-icon-button av-menu-toggle" id="menuToggle" type="button" aria-label="باز کردن منو" aria-controls="mobileNav" aria-expanded="false"><x-storefront.icon name="menu" size="22" /></button>
         </div>
