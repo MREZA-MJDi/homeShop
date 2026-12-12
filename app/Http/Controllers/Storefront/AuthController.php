@@ -60,7 +60,9 @@ class AuthController extends Controller
             'password' => Hash::make($data['password']),
         ])->save();
 
-        event(new Registered($user));
+        if ($user->email) {
+            event(new Registered($user));
+        }
         Auth::login($user);
         $request->session()->regenerate();
 
