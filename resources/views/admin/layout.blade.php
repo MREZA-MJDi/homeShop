@@ -1,33 +1,61 @@
 <!doctype html>
-<html lang="fa" dir="rtl">
+<html lang="fa-IR" dir="rtl">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>@yield('title', 'مدیریت فروشگاه')</title>
+    <meta name="theme-color" content="#073b3d">
+    <title>@yield('title', 'مدیریت رزهوم')</title>
     @vite(['resources/css/app.css'])
 </head>
-<body class="min-h-screen bg-slate-50 text-slate-900">
-    <div class="min-h-screen md:flex">
-        <aside class="w-full border-l border-slate-200 bg-white p-5 md:min-h-screen md:w-64">
-            <a href="{{ route('admin.dashboard') }}" class="text-xl font-black">مدیریت فروشگاه</a>
-            <nav class="mt-8 grid gap-2 text-sm">
-                <a class="rounded-lg px-3 py-2 hover:bg-slate-100" href="{{ route('admin.dashboard') }}">نمای کلی</a>
-                <a class="rounded-lg px-3 py-2 hover:bg-slate-100" href="{{ route('admin.marketing.sections.index') }}">محتوای صفحه اصلی</a>
-                <a class="rounded-lg px-3 py-2 hover:bg-slate-100" href="{{ route('admin.callbacks.index') }}">درخواست‌های تماس</a>
-                <a class="rounded-lg px-3 py-2 hover:bg-slate-100" href="{{ route('storefront.home') }}">مشاهده فروشگاه</a>
+<body class="admin-body min-h-screen text-slate-900">
+<div class="admin-shell">
+    <aside class="admin-sidebar">
+        <a href="{{ route('admin.dashboard') }}" class="admin-brand"><span class="admin-brand-mark">R</span><span><strong>رزهوم</strong><small>مرکز مدیریت فروشگاه</small></span></a>
+        <div class="admin-sidebar-caption">مدیریت فروشگاه</div>
+        <nav class="admin-nav" aria-label="منوی مدیریت">
+            <a class="admin-nav-link {{ request()->routeIs('admin.dashboard') ? 'is-active' : '' }}" href="{{ route('admin.dashboard') }}"><span>▦</span> نمای کلی</a>
+            <a class="admin-nav-link {{ request()->routeIs('admin.products.*') ? 'is-active' : '' }}" href="{{ route('admin.products.index') }}"><span>▣</span> محصولات</a>
+            <a class="admin-nav-link {{ request()->routeIs('admin.categories.*') ? 'is-active' : '' }}" href="{{ route('admin.categories.index') }}"><span>▤</span> دسته‌بندی‌ها</a>
+            <a class="admin-nav-link {{ request()->routeIs('admin.brands.*') ? 'is-active' : '' }}" href="{{ route('admin.brands.index') }}"><span>✳</span> برندها</a>
+            <a class="admin-nav-link {{ request()->routeIs('admin.orders.*') ? 'is-active' : '' }}" href="{{ route('admin.orders.index') }}"><span>◷</span> سفارش‌ها</a>
+            <a class="admin-nav-link {{ request()->routeIs('admin.customers.*') ? 'is-active' : '' }}" href="{{ route('admin.customers.index') }}"><span>♙</span> مشتریان</a>
+            <div class="admin-nav-divider">محتوا و ارتباط</div>
+            <a class="admin-nav-link {{ request()->routeIs('admin.blog.*') ? 'is-active' : '' }}" href="{{ route('admin.blog.index') }}"><span>▧</span> مجله و مقاله‌ها</a>
+            <a class="admin-nav-link {{ request()->routeIs('admin.pages.*') ? 'is-active' : '' }}" href="{{ route('admin.pages.index') }}"><span>▤</span> صفحات سایت</a>
+            <a class="admin-nav-link {{ request()->routeIs('admin.marketing.*') ? 'is-active' : '' }}" href="{{ route('admin.marketing.sections.index') }}"><span>✦</span> محتوای صفحه اصلی</a>
+            <a class="admin-nav-link {{ request()->routeIs('admin.callbacks.*') ? 'is-active' : '' }}" href="{{ route('admin.callbacks.index') }}"><span>☎</span> درخواست‌های تماس</a>
+        </nav>
+        <div class="admin-sidebar-foot"><a href="{{ route('storefront.home') }}">↗ مشاهده فروشگاه</a><span>RezHome · مدیریت</span></div>
+    </aside>
+
+    <div class="admin-workspace">
+        <header class="admin-topbar">
+            <div class="admin-topbar-title"><span class="admin-live-dot"></span><div><small>پنل مدیریت رزهوم</small><strong>@yield('title', 'داشبورد فروشگاه')</strong></div></div>
+            <div class="admin-topbar-actions">
+                <span class="admin-user-email">{{ auth()->user()?->email }}</span>
+                <a href="{{ route('storefront.home') }}" class="admin-store-link">فروشگاه</a>
+                <form method="post" action="{{ route('logout') }}">@csrf<button class="admin-logout" type="submit">خروج</button></form>
+            </div>
+        </header>
+
+        <details class="admin-mobile-menu">
+            <summary>باز کردن منوی مدیریت <span>⌄</span></summary>
+            <nav>
+                <a href="{{ route('admin.dashboard') }}">نمای کلی</a><a href="{{ route('admin.products.index') }}">محصولات</a>
+                <a href="{{ route('admin.categories.index') }}">دسته‌بندی‌ها</a><a href="{{ route('admin.brands.index') }}">برندها</a>
+                <a href="{{ route('admin.orders.index') }}">سفارش‌ها</a><a href="{{ route('admin.customers.index') }}">مشتریان</a>
+                <a href="{{ route('admin.blog.index') }}">مجله</a><a href="{{ route('admin.pages.index') }}">صفحات سایت</a>
+                <a href="{{ route('admin.marketing.sections.index') }}">محتوای صفحه اصلی</a><a href="{{ route('admin.callbacks.index') }}">درخواست‌های تماس</a>
             </nav>
-        </aside>
-        <main class="min-w-0 flex-1 p-4 md:p-8">
-            @if(session('success'))
-                <div class="mb-5 rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-emerald-800">{{ session('success') }}</div>
-            @endif
-            @if($errors->any())
-                <div class="mb-5 rounded-xl border border-rose-200 bg-rose-50 p-3 text-rose-800">
-                    <ul class="list-inside list-disc">@foreach($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul>
-                </div>
-            @endif
+        </details>
+
+        <main class="admin-main">
+            @if(session('success'))<div class="admin-alert admin-alert--success"><span>✓</span>{{ session('success') }}</div>@endif
+            @if($errors->any())<div class="admin-alert admin-alert--error"><span>!</span><ul>@foreach($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul></div>@endif
             @yield('content')
         </main>
+        <footer class="admin-footer"><span>RezHome</span><span>مدیریت فروشگاه · زمان‌ها به تقویم شمسی</span></footer>
     </div>
+</div>
 </body>
 </html>
