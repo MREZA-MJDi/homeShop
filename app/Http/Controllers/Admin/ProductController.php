@@ -116,9 +116,10 @@ class ProductController extends Controller
             'is_featured' => ['nullable', 'boolean'],
         ]);
 
-        $data['slug'] = filled($data['slug'] ?? null)
-            ? Str::slug($data['slug'])
-            : Str::slug($data['name']).'-'.Str::lower(Str::random(6));
+        $normalizedSlug = Str::slug((string) ($data['slug'] ?? ''));
+        $data['slug'] = $normalizedSlug !== ''
+            ? $normalizedSlug
+            : ($product?->slug ?: 'product-'.Str::lower(Str::random(8)));
         $data['is_active'] = $request->boolean('is_active');
         $data['is_featured'] = $request->boolean('is_featured');
         $data['published_at'] = $data['is_active'] ? ($product?->published_at ?? now()) : null;
