@@ -1,0 +1,67 @@
+<?php
+
+namespace App\Http\Controllers\Admin;
+
+use App\Http\Controllers\Admin\Concerns\AuthorizesStoreAdmin;
+use App\Http\Controllers\Controller;
+use App\Models\StorefrontSection;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\View\View;
+use Illuminate\Validation\ValidationException;
+
+class MarketingSectionController extends Controller
+{
+    use AuthorizesStoreAdmin;
+
+    public function index(): View
+    {
+        $this->authorizeStoreAdmin();
+
+        return view('admin.marketing.sections', [
+            'sections' => StorefrontSection::query()->orderBy('sort_order')->orderBy('id')->get(),
+        ]);
+    }
+
+    public function update(Request $request, StorefrontSection $section): RedirectResponse
+    {
+        $this->authorizeStoreAdmin();
+
+        $data = $request->validate([
+            'eyebrow' => ['nullable', 'string', 'max:180'],
+            'title' => ['nullable', 'string', 'max:240'],
+            'description' => ['nullable', 'string', 'max:600'],
+            'sort_order' => ['required', 'integer', 'min:0', 'max:65535'],
+            'is_active' => ['sometimes', 'boolean'],
+            'content_json' => ['nullable', 'string', 'max:20000'],
+        ]);
+
+        $content = null;
+        if (filled($data['content_json'] ?? null)) {
+            try {
+                $content = json_decode($data['content_json'], true, 32, JSON_THROW_ON_ERROR);
+            } catch (\JsonException) {
+                throw ValidationException::withMessages([
+                    'content_json' => 'ساختار محتوای تکمیلی JSON معتبر نیست.',
+                ]);
+            }
+
+            if (!is_array($content)) {
+                throw ValidationException::withMessages([
+                    'content_json' => 'محتوای تکمیلی باید یک شیء یا آرایه JSON باشد.',
+                ]);
+            }
+        }
+
+        $section->fill([
+            'eyebrow' => $data['eyebrow'] ?? null,
+            'title' => $data['title'] ?? null,
+            'description' => $data['description'] ?? null,
+            'sort_order' => $data['sort_order'],
+            'is_active' => $request->boolean('is_active'),
+            'content' => $content,
+        ])->save();
+
+        return back()->with('success', 'تغییرات بخش ذخیره شد.');
+    }
+}

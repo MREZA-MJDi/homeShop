@@ -1,0 +1,13 @@
+بسته اصلاحیه رزهوم — فهرست فایل‌ها
+
+- apply-rozhome-branding.ps1
+- README-FA-ROZHOME.md
+- resources/css/storefront/rozhome-polish.css
+- app/ (پنل بازاریابی و callback)
+- config/storefront_admin.php
+- database/migrations/ (جدول callback)
+- resources/views/admin/ (داشبورد و CMS)
+- resources/views/storefront/partials/callback-form.blade.php
+- routes/web-integration.php (نیازمند ادغام دستی در routes/web.php)
+
+این بسته فایل‌های پروژه را به‌صورت Overlay جایگزین/اضافه می‌کند؛ کل پروژه یا vendor/node_modules در ZIP نیست.
