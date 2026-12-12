@@ -26,6 +26,20 @@ class AdminCatalogTest extends TestCase
         $this->actingAs($this->admin);
     }
 
+    public function test_admin_can_open_each_management_area(): void
+    {
+        $this->get(route('admin.dashboard'))->assertOk();
+        $this->get(route('admin.products.index'))->assertOk();
+        $this->get(route('admin.categories.index'))->assertOk();
+        $this->get(route('admin.brands.index'))->assertOk();
+        $this->get(route('admin.orders.index'))->assertOk();
+        $this->get(route('admin.customers.index'))->assertOk();
+        $this->get(route('admin.blog.index'))->assertOk();
+        $this->get(route('admin.pages.index'))->assertOk();
+        $this->get(route('admin.marketing.sections.index'))->assertOk();
+        $this->get(route('admin.callbacks.index'))->assertOk();
+    }
+
     public function test_admin_can_create_product_with_category_and_brand(): void
     {
         $category = Category::query()->create([
