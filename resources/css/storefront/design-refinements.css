@@ -1,4 +1,4 @@
-/* AVAND DESIGN SYSTEM V4 — rhythm, proportions, icon language and viewport control */
+/* REZHOME DESIGN SYSTEM V5 — rhythm, proportions, icon language and viewport control */
 :root {
   --radius-sm: 8px;
   --radius-md: 12px;
@@ -7,13 +7,13 @@
   --section-space: clamp(54px, 5.2vw, 78px);
   --content-width: 1280px;
   --gutter: clamp(18px, 3.2vw, 46px);
-  --teal: #0b625f;
-  --teal-2: #187a73;
+  --teal: #087f80;
+  --teal-2: #10a6a3;
   --deep: #07383b;
   --deep-2: #042d31;
-  --red: #a52f43;
-  --red-deep: #7f2335;
-  --gold: #d7ad72;
+  --red: #0b9996;
+  --red-deep: #087b79;
+  --gold: #bdcfca;
 }
 
 /* The announcement bar sits above this viewport-sized hero; their combined height fits one screen. */
