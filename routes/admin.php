@@ -1,34 +1,27 @@
 <?php
 
 use App\Http\Controllers\Admin\CallbackRequestController;
+use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\MarketingSectionController;
+use App\Http\Controllers\Admin\OrderController;
+use App\Http\Controllers\Admin\ProductController;
 use Illuminate\Support\Facades\Route;
-
-/*
-|--------------------------------------------------------------------------
-| RezHome administration
-|--------------------------------------------------------------------------
-|
-| Every administrative endpoint is authenticated and then checked against
-| the server-side store-admin allow-list by the store.admin middleware.
-| Keep public/customer routes out of this file.
-|
-*/
 
 Route::middleware(['auth', 'store.admin'])
     ->prefix('admin')
     ->name('admin.')
     ->group(function (): void {
         Route::get('/', DashboardController::class)->name('dashboard');
+        Route::resource('products', ProductController::class)->except(['show']);
+        Route::resource('categories', CategoryController::class)->except(['show']);
 
-        Route::get('/marketing/sections', [MarketingSectionController::class, 'index'])
-            ->name('marketing.sections.index');
-        Route::patch('/marketing/sections/{section}', [MarketingSectionController::class, 'update'])
-            ->name('marketing.sections.update');
+        Route::get('/orders', [OrderController::class, 'index'])->name('orders.index');
+        Route::get('/orders/{order}', [OrderController::class, 'show'])->name('orders.show');
+        Route::patch('/orders/{order}', [OrderController::class, 'update'])->name('orders.update');
 
-        Route::get('/callback-requests', [CallbackRequestController::class, 'index'])
-            ->name('callbacks.index');
-        Route::patch('/callback-requests/{callbackRequest}', [CallbackRequestController::class, 'update'])
-            ->name('callbacks.update');
+        Route::get('/marketing/sections', [MarketingSectionController::class, 'index'])->name('marketing.sections.index');
+        Route::patch('/marketing/sections/{section}', [MarketingSectionController::class, 'update'])->name('marketing.sections.update');
+        Route::get('/callback-requests', [CallbackRequestController::class, 'index'])->name('callbacks.index');
+        Route::patch('/callback-requests/{callbackRequest}', [CallbackRequestController::class, 'update'])->name('callbacks.update');
     });
