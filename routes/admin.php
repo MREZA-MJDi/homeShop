@@ -20,7 +20,7 @@ Route::middleware(['auth', 'store.admin'])->prefix('admin')->name('admin.')->gro
     Route::patch('/orders/{order}', [OrderController::class, 'update'])->name('orders.update');
     Route::get('/customers', [CustomerController::class, 'index'])->name('customers.index');
     Route::get('/customers/{customer}', [CustomerController::class, 'show'])->name('customers.show');
-    Route::resource('blog', BlogPostController::class)->except(['show']);
+    Route::resource('blog', BlogPostController::class)->except(['show'])->parameters(['blog' => 'post']);
     Route::resource('pages', StorePageController::class)->except(['show']);
     Route::get('/marketing/sections', [MarketingSectionController::class, 'index'])->name('marketing.sections.index');
     Route::patch('/marketing/sections/{section}', [MarketingSectionController::class, 'update'])->name('marketing.sections.update');
