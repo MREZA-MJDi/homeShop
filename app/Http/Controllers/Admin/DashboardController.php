@@ -9,7 +9,6 @@ use App\Models\Order;
 use App\Models\OrderItem;
 use App\Models\Product;
 use Illuminate\Http\Request;
-use Illuminate\Support\Carbon;
 use Illuminate\View\View;
 
 class DashboardController extends Controller
@@ -43,7 +42,7 @@ class DashboardController extends Controller
         $chart = [];
         for ($day = $from->copy()->startOfDay(); $day->lte($to); $day->addDay()) {
             $key = $day->toDateString();
-            $chart[] = ['label' => $day->format('m/d'), 'amount' => $dailySales[$key] ?? 0];
+            $chart[] = ['label' => \App\Support\Storefront\Display::jalali($day), 'amount' => $dailySales[$key] ?? 0];
         }
 
         $topProducts = OrderItem::query()
@@ -56,6 +55,8 @@ class DashboardController extends Controller
             ->limit(5)
             ->get();
 
+        $maxDailySales = max(array_column($chart, 'amount') ?: [0]);
+
         return view('admin.dashboard', [
             'from' => $from,
             'to' => $to,
@@ -66,6 +67,7 @@ class DashboardController extends Controller
             'openCallbacks' => CallbackRequest::query()->open()->count(),
             'lowStockProducts' => Product::query()->where('is_active', true)->where('stock', '<=', 5)->count(),
             'chart' => $chart,
+            'maxDailySales' => $maxDailySales,
             'topProducts' => $topProducts,
             'recentOrders' => Order::query()->latest('created_at')->limit(8)->get(),
         ]);
