@@ -42,7 +42,7 @@ class DashboardController extends Controller
         $chart = [];
         for ($day = $from->copy()->startOfDay(); $day->lte($to); $day->addDay()) {
             $key = $day->toDateString();
-            $chart[] = ['label' => \App\\Support\\Storefront\\Display::jalali($day), 'amount' => $dailySales[$key] ?? 0];
+            $chart[] = ['label' => \App\Support\Storefront\Display::jalali($day), 'amount' => $dailySales[$key] ?? 0];
         }
 
         $topProducts = OrderItem::query()
