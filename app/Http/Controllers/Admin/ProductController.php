@@ -22,7 +22,7 @@ class ProductController extends Controller
         $this->authorizeStoreAdmin();
 
         $products = Product::query()
-            ->with('category:id,name')
+            ->with(['category:id,name', 'brand:id,name'])
             ->when($request->filled('q'), fn ($query) => $query->where(function ($q) use ($request) {
                 $term = trim((string) $request->input('q'));
                 $q->where('name', 'like', "%{$term}%")->orWhere('sku', 'like', "%{$term}%");
@@ -66,6 +66,7 @@ class ProductController extends Controller
         return view('admin.products.form', [
             'product' => $product,
             'categories' => Category::query()->orderBy('name')->get(['id', 'name']),
+            'brands' => \\App\\Models\\Brand::query()->where('is_active', true)->orderBy('name')->get(['id', 'name']),
         ]);
     }
 
