@@ -1,0 +1,14 @@
+@extends('admin.layout')
+@section('title', 'دسته‌بندی | رزهوم')
+@section('content')
+<div class="mb-6"><a href="{{ route('admin.categories.index') }}" class="text-sm text-teal-800">← بازگشت</a><h1 class="mt-2 text-2xl font-black">{{ $category->exists ? 'ویرایش دسته‌بندی' : 'دسته‌بندی جدید' }}</h1></div>
+<form method="post" action="{{ $category->exists ? route('admin.categories.update',$category) : route('admin.categories.store') }}" class="grid gap-5 rounded-2xl border border-slate-200 bg-white p-5 md:grid-cols-2">@csrf @if($category->exists) @method('PUT') @endif
+<label class="grid gap-1 text-sm font-semibold">نام دسته‌بندی<input name="name" required value="{{ old('name',$category->name) }}" class="rounded-xl border-slate-300 font-normal"></label>
+<label class="grid gap-1 text-sm font-semibold">نامک<input name="slug" value="{{ old('slug',$category->slug) }}" class="rounded-xl border-slate-300 font-normal" dir="ltr"></label>
+<label class="grid gap-1 text-sm font-semibold">دسته‌بندی والد<select name="parent_id" class="rounded-xl border-slate-300 font-normal"><option value="">بدون والد</option>@foreach($parents as $parent)<option value="{{ $parent->id }}" @selected(old('parent_id',$category->parent_id)==$parent->id)>{{ $parent->name }}</option>@endforeach</select></label>
+<label class="grid gap-1 text-sm font-semibold">آیکون (شناسه)<input name="icon" value="{{ old('icon',$category->icon) }}" class="rounded-xl border-slate-300 font-normal" dir="ltr"></label>
+<label class="grid gap-1 text-sm font-semibold">ترتیب نمایش<input type="number" min="0" name="sort_order" value="{{ old('sort_order',$category->sort_order ?? 0) }}" class="rounded-xl border-slate-300 font-normal"></label>
+<label class="flex items-center gap-2 text-sm"><input type="checkbox" name="is_active" value="1" @checked(old('is_active',$category->is_active ?? true))> فعال باشد</label>
+<label class="grid gap-1 text-sm font-semibold md:col-span-2">توضیحات<textarea name="description" rows="4" class="rounded-xl border-slate-300 font-normal">{{ old('description',$category->description) }}</textarea></label>
+<div class="md:col-span-2"><button class="rounded-xl bg-teal-800 px-6 py-3 font-bold text-white">ذخیره دسته‌بندی</button></div></form>
+@endsection
