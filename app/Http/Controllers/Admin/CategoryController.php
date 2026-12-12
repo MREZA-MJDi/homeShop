@@ -1,0 +1,93 @@
+<?php
+
+namespace App\\Http\\Controllers\\Admin;
+
+use App\\Http\\Controllers\\Admin\\Concerns\\AuthorizesStoreAdmin;
+use App\\Http\\Controllers\\Controller;
+use App\\Models\\Category;
+use Illuminate\\Http\\RedirectResponse;
+use Illuminate\\Http\\Request;
+use Illuminate\\Support\\Str;
+use Illuminate\\Validation\\Rule;
+use Illuminate\\View\\View;
+
+class CategoryController extends Controller
+{
+    use AuthorizesStoreAdmin;
+
+    public function index(): View
+    {
+        $this->authorizeStoreAdmin();
+
+        return view('admin.categories.index', [
+            'categories' => Category::query()->withCount('products')->with('parent:id,name')->orderBy('sort_order')->orderBy('name')->paginate(25),
+        ]);
+    }
+
+    public function create(): View
+    {
+        $this->authorizeStoreAdmin();
+
+        return view('admin.categories.form', [
+            'category' => new Category(),
+            'parents' => Category::query()->orderBy('name')->get(['id', 'name']),
+        ]);
+    }
+
+    public function store(Request $request): RedirectResponse
+    {
+        $this->authorizeStoreAdmin();
+        Category::query()->create($this->validatedData($request));
+
+        return redirect()->route('admin.categories.index')->with('success', 'دسته‌بندی ثبت شد.');
+    }
+
+    public function edit(Category $category): View
+    {
+        $this->authorizeStoreAdmin();
+
+        return view('admin.categories.form', [
+            'category' => $category,
+            'parents' => Category::query()->whereKeyNot($category->id)->orderBy('name')->get(['id', 'name']),
+        ]);
+    }
+
+    public function update(Request $request, Category $category): RedirectResponse
+    {
+        $this->authorizeStoreAdmin();
+        $category->update($this->validatedData($request, $category));
+
+        return redirect()->route('admin.categories.index')->with('success', 'دسته‌بندی به‌روزرسانی شد.');
+    }
+
+    public function destroy(Category $category): RedirectResponse
+    {
+        $this->authorizeStoreAdmin();
+
+        if ($category->products()->exists() || $category->children()->exists()) {
+            return back()->withErrors(['category' => 'برای حذف، ابتدا محصولات و زیر‌دسته‌های این دسته‌بندی را منتقل کنید.']);
+        }
+
+        $category->delete();
+
+        return back()->with('success', 'دسته‌بندی حذف شد.');
+    }
+
+    private function validatedData(Request $request, ?Category $category = null): array
+    {
+        $data = $request->validate([
+            'name' => ['required', 'string', 'max:160'],
+            'slug' => ['nullable', 'string', 'max:180', Rule::unique('categories', 'slug')->ignore($category?->id)],
+            'parent_id' => ['nullable', 'integer', 'exists:categories,id', Rule::notIn([$category?->id])],
+            'description' => ['nullable', 'string', 'max:5000'],
+            'icon' => ['nullable', 'string', 'max:60'],
+            'sort_order' => ['required', 'integer', 'min:0', 'max:65535'],
+            'is_active' => ['nullable', 'boolean'],
+        ]);
+
+        $data['slug'] = filled($data['slug'] ?? null) ? Str::slug($data['slug']) : Str::slug($data['name']);
+        $data['is_active'] = $request->boolean('is_active');
+
+        return $data;
+    }
+}
