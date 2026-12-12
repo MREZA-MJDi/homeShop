@@ -66,6 +66,11 @@ class AuthController extends Controller
         Auth::login($user);
         $request->session()->regenerate();
 
+        if ($user->email) {
+            return redirect()->route('verification.notice')
+                ->with('success', 'حساب ساخته شد. برای فعال‌سازی کامل ایمیل، لینک ارسال‌شده را تأیید کن.');
+        }
+
         return redirect()->intended(route('storefront.account.index'))->with('success', 'حساب کاربری با موفقیت ساخته شد.');
     }
 
