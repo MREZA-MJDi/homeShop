@@ -12,12 +12,12 @@
 </form>
 <div class="overflow-x-auto rounded-2xl border border-slate-200 bg-white">
 <table class="w-full min-w-[720px] text-right text-sm">
-<thead class="bg-slate-50 text-slate-500"><tr><th class="p-4">محصول</th><th class="p-4">دسته‌بندی</th><th class="p-4">قیمت</th><th class="p-4">موجودی</th><th class="p-4">وضعیت</th><th class="p-4">عملیات</th></tr></thead>
+<thead class="bg-slate-50 text-slate-500"><tr><th class="p-4">محصول</th><th class="p-4">دسته‌بندی / برند</th><th class="p-4">قیمت</th><th class="p-4">موجودی</th><th class="p-4">وضعیت</th><th class="p-4">عملیات</th></tr></thead>
 <tbody class="divide-y divide-slate-100">
 @forelse($products as $product)
 <tr>
 <td class="p-4"><strong>{{ $product->name }}</strong><div class="mt-1 text-xs text-slate-500">{{ $product->sku ?: 'بدون SKU' }}</div></td>
-<td class="p-4">{{ $product->category?->name ?? '—' }}</td>
+<td class="p-4">{{ $product->category?->name ?? '—' }}<div class="mt-1 text-xs text-slate-500">{{ $product->brand?->name ?? 'بدون برند' }}</div></td>
 <td class="p-4 tabular-nums">{{ number_format($product->price) }} تومان</td>
 <td class="p-4 tabular-nums">{{ number_format($product->stock) }}</td>
 <td class="p-4"><span class="rounded-full px-2.5 py-1 text-xs {{ $product->is_active ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slate-600' }}">{{ $product->is_active ? 'فعال' : 'غیرفعال' }}</span></td>
