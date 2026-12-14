@@ -7,7 +7,6 @@ use App\Http\Controllers\Controller;
 use App\Models\StorefrontTestimonial;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
 class TestimonialController extends Controller
