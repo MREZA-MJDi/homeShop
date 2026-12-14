@@ -1,8 +1,8 @@
 @extends('layouts.storefront')
-@section('title', 'ثبت‌نام | آوند')
+@section('title', 'ثبت‌نام | رزهوم')
 @section('content')
 <section class="av-auth-wrap"><div class="av-auth-card av-surface">
-    <a class="av-auth-brand" href="{{ url('/') }}"><span class="av-brand-mark"><x-storefront.icon name="logo" size="30"/></span><span class="av-brand-name"><strong>آوند</strong><small>خانه‌ای برای زندگی بهتر</small></span></a>
+    <a class="av-auth-brand" href="{{ url('/') }}"><span class="av-brand-mark"><x-storefront.icon name="rozhome" size="30"/></span><span class="av-brand-name"><strong>رزهوم</strong><small>خانه‌ای برای زندگی بهتر</small></span></a>
     <h1>ساخت حساب کاربری</h1><p>با ثبت‌نام، سفارش‌ها و انتخاب‌هایت را در یک جا مدیریت کن.</p>
     <form class="av-auth-form" action="{{ url('/register') }}" method="POST">@csrf
         <div class="av-field"><label class="av-label" for="name">نام و نام خانوادگی</label><input class="av-input" id="name" name="name" value="{{ old('name') }}" autocomplete="name" required>@error('name')<small class="av-field__error">{{ $message }}</small>@enderror</div>
