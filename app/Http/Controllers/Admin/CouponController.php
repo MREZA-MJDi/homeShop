@@ -70,8 +70,9 @@ class CouponController extends Controller
 
     private function validatedData(Request $request, ?Coupon $coupon = null): array
     {
+        $request->merge(['code' => mb_strtoupper(trim((string) $request->input('code')))]);
         $data = $request->validate([
-            'code' => ['required', 'string', 'max:60', Rule::unique('coupons', 'code')->ignore($coupon?->id)],
+            'code' => ['required', 'string', 'max:60', 'regex:/^[A-Z0-9_-]+$/', Rule::unique('coupons', 'code')->ignore($coupon?->id)],
             'type' => ['required', Rule::in(['fixed', 'percent'])],
             'value' => ['required', 'integer', 'min:1'],
             'minimum_order' => ['required', 'integer', 'min:0'],
