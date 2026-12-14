@@ -14,8 +14,19 @@
             <label class="grid gap-1 text-sm">متن بالای عنوان<input name="eyebrow" value="{{ old('eyebrow', $section->eyebrow) }}" class="rounded-lg border-slate-300"></label>
             <label class="grid gap-1 text-sm">عنوان<input name="title" value="{{ old('title', $section->title) }}" class="rounded-lg border-slate-300"></label>
             <label class="grid gap-1 text-sm md:col-span-2">توضیحات<textarea name="description" rows="2" class="rounded-lg border-slate-300">{{ old('description', $section->description) }}</textarea></label>
+            <label class="grid gap-1 text-sm">عبارت تأکیدی<input name="headline_emphasis" value="{{ old('headline_emphasis', data_get($section->content,'headline_emphasis')) }}" class="rounded-lg border-slate-300"></label>
+            <label class="grid gap-1 text-sm">متن دکمه اصلی<input name="primary_label" value="{{ old('primary_label', data_get($section->content,'primary_label')) }}" class="rounded-lg border-slate-300"></label>
+            <label class="grid gap-1 text-sm">متن دکمه دوم<input name="secondary_label" value="{{ old('secondary_label', data_get($section->content,'secondary_label')) }}" class="rounded-lg border-slate-300"></label>
+            <label class="grid gap-1 text-sm">متن دکمه / لینک<input name="button" value="{{ old('button', data_get($section->content,'button')) }}" class="rounded-lg border-slate-300"></label>
+            <label class="grid gap-1 text-sm md:col-span-2">یادداشت کوتاه<input name="note" value="{{ old('note', data_get($section->content,'note')) }}" class="rounded-lg border-slate-300"></label>
             <label class="grid gap-1 text-sm">ترتیب نمایش<input type="number" min="0" max="65535" name="sort_order" value="{{ old('sort_order', $section->sort_order) }}" class="rounded-lg border-slate-300"></label>
-            <label class="grid gap-1 text-sm md:col-span-2">تنظیمات تکمیلی (JSON)<textarea dir="ltr" name="content_json" rows="5" class="rounded-lg border-slate-300 font-mono text-xs">{{ old('content_json', json_encode($section->content, JSON_PRETTY_PRINT|JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES)) }}</textarea></label>
+            <div class="md:col-span-2">
+                <details class="border border-slate-200 bg-stone-50 p-3">
+                    <summary class="cursor-pointer text-sm font-bold text-slate-700">تنظیمات پیشرفته این بخش (JSON)</summary>
+                    <p class="my-2 text-xs text-slate-500">برای بخش‌هایی مانند کارت‌های کمپین، مراحل داستان و آیتم‌های اعتماد. اگر با JSON آشنا نیستی، فیلدهای ساده بالا را تغییر بده.</p>
+                    <textarea dir="ltr" name="content_json" rows="7" class="w-full border-slate-300 font-mono text-xs">{{ old('content_json', json_encode($section->content, JSON_PRETTY_PRINT|JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES)) }}</textarea>
+                </details>
+            </div>
         </div>
         <div class="mt-4 flex justify-end"><button class="rounded-lg bg-slate-900 px-5 py-2 text-sm font-bold text-white">ذخیره بخش</button></div>
     </form>
