@@ -85,18 +85,6 @@ class OrderController extends Controller
                 throw ValidationException::withMessages(['status' => 'این تغییر وضعیت با گردش کار سفارش سازگار نیست.']);
             }
 
-            if ($oldStatus === Order::STATUS_CANCELLED && $newStatus !== Order::STATUS_CANCELLED) {
-                throw ValidationException::withMessages(['status' => 'سفارش لغوشده قابل فعال‌سازی مجدد نیست؛ برای خرید دوباره باید سفارش جدید ثبت شود.']);
-            }
-
-            if ($oldStatus === Order::STATUS_SHIPPED && $newStatus === Order::STATUS_CANCELLED) {
-                throw ValidationException::withMessages(['status' => 'سفارش ارسال‌شده را نمی‌توان مستقیماً لغو کرد؛ ابتدا فرایند مرجوعی را پیگیری کنید.']);
-            }
-
-            if ($oldStatus === Order::STATUS_DELIVERED && $newStatus !== Order::STATUS_DELIVERED) {
-                throw ValidationException::withMessages(['status' => 'وضعیت سفارش تحویل‌شده از این بخش قابل بازگشت نیست.']);
-            }
-
             if ($locked->payment_status === Order::PAYMENT_PAID && $newPayment === Order::PAYMENT_UNPAID) {
                 throw ValidationException::withMessages(['payment_status' => 'وضعیت پرداخت‌شده قابل بازگشت به پرداخت‌نشده نیست.']);
             }
