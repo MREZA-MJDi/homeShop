@@ -9,6 +9,7 @@ use App\Models\StoreSetting;
 use App\Models\User;
 use App\Support\Storefront\PaymentMethods;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Cache;
 use Tests\TestCase;
 
 class AdminCommerceManagementTest extends TestCase
@@ -18,7 +19,7 @@ class AdminCommerceManagementTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
-        Illuminate\Support\Facades\Cache::flush();
+        Cache::flush();
         config(['storefront_admin.emails' => ['owner@rezhome.test']]);
         $this->actingAs(User::factory()->create(['email' => 'owner@rezhome.test']));
     }
