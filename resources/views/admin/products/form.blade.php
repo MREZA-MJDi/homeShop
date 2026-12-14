@@ -1,21 +1,45 @@
 @extends('admin.layout')
 @section('title', $product->exists ? 'ویرایش محصول | رزهوم' : 'محصول جدید | رزهوم')
 @section('content')
-<div class="mb-6"><a href="{{ route('admin.products.index') }}" class="text-sm text-teal-800">← بازگشت به محصولات</a><h1 class="mt-2 text-2xl font-black">{{ $product->exists ? 'ویرایش محصول' : 'افزودن محصول' }}</h1></div>
-<form method="post" enctype="multipart/form-data" action="{{ $product->exists ? route('admin.products.update',$product) : route('admin.products.store') }}" class="grid gap-5 rounded-2xl border border-slate-200 bg-white p-5 md:grid-cols-2">
-@csrf @if($product->exists) @method('PUT') @endif
-<label class="grid gap-1 text-sm font-semibold">نام محصول<input name="name" required value="{{ old('name',$product->name) }}" class="rounded-xl border-slate-300 font-normal"></label>
-<label class="grid gap-1 text-sm font-semibold">نامک (Slug)<input name="slug" value="{{ old('slug',$product->slug) }}" class="rounded-xl border-slate-300 font-normal" dir="ltr"></label>
-<label class="grid gap-1 text-sm font-semibold">کد محصول (SKU)<input name="sku" value="{{ old('sku',$product->sku) }}" class="rounded-xl border-slate-300 font-normal" dir="ltr"></label>
-<label class="grid gap-1 text-sm font-semibold">دسته‌بندی<select name="category_id" class="rounded-xl border-slate-300 font-normal"><option value="">بدون دسته‌بندی</option>@foreach($categories as $category)<option value="{{ $category->id }}" @selected(old('category_id',$product->category_id)==$category->id)>{{ $category->name }}</option>@endforeach</select></label>
-<label class="grid gap-1 text-sm font-semibold">برند<select name="brand_id" class="rounded-xl border-slate-300 font-normal"><option value="">بدون برند</option>@foreach($brands as $brand)<option value="{{ $brand->id }}" @selected(old('brand_id',$product->brand_id)==$brand->id)>{{ $brand->name }}</option>@endforeach</select></label>
-<label class="grid gap-1 text-sm font-semibold">قیمت (تومان)<input type="number" min="0" name="price" required value="{{ old('price',$product->price) }}" class="rounded-xl border-slate-300 font-normal"></label>
-<label class="grid gap-1 text-sm font-semibold">قیمت قبل از تخفیف<input type="number" min="0" name="compare_at_price" value="{{ old('compare_at_price',$product->compare_at_price) }}" class="rounded-xl border-slate-300 font-normal"></label>
-<label class="grid gap-1 text-sm font-semibold">موجودی انبار<input type="number" min="0" name="stock" required value="{{ old('stock',$product->stock ?? 0) }}" class="rounded-xl border-slate-300 font-normal"></label>
-<label class="grid gap-1 text-sm font-semibold">تصویر اصلی<input type="file" name="image" accept="image/jpeg,image/png,image/webp" class="rounded-xl border border-slate-300 p-2 font-normal">@if($product->image_path)<span class="text-xs text-slate-500">تصویر فعلی: {{ $product->image_path }}</span>@endif</label>
-<label class="grid gap-1 text-sm font-semibold md:col-span-2">توضیح کوتاه<textarea name="short_description" rows="2" class="rounded-xl border-slate-300 font-normal">{{ old('short_description',$product->short_description) }}</textarea></label>
-<label class="grid gap-1 text-sm font-semibold md:col-span-2">توضیحات کامل (HTML)<textarea name="description_html" rows="6" class="rounded-xl border-slate-300 font-normal" dir="auto">{{ old('description_html',$product->description_html) }}</textarea><span class="text-xs font-normal text-slate-500">محتوای HTML فقط توسط مدیر مورد اعتماد وارد شود.</span></label>
-<div class="flex flex-wrap gap-6 md:col-span-2"><label class="flex items-center gap-2 text-sm"><input type="checkbox" name="is_active" value="1" @checked(old('is_active',$product->is_active ?? true))> انتشار محصول</label><label class="flex items-center gap-2 text-sm"><input type="checkbox" name="is_featured" value="1" @checked(old('is_featured',$product->is_featured ?? false))> محصول ویژه</label></div>
-<div class="md:col-span-2"><button class="rounded-xl bg-teal-800 px-6 py-3 font-bold text-white">ذخیره محصول</button></div>
+<div class="admin-page-heading"><div><span class="admin-eyebrow">کاتالوگ / محصول</span><h1>{{ $product->exists ? 'ویرایش محصول' : 'افزودن محصول جدید' }}</h1><p>اطلاعات پایه، رسانه، تنوع و مشخصات را در یک فرم مدیریت کن.</p></div><a href="{{ route('admin.products.index') }}" class="text-sm font-bold text-teal-800">بازگشت به محصولات ←</a></div>
+<form method="post" enctype="multipart/form-data" action="{{ $product->exists ? route('admin.products.update',$product) : route('admin.products.store') }}" class="grid gap-5">@csrf @if($product->exists) @method('PUT') @endif
+<section class="grid gap-4 border border-slate-200 bg-white p-5 md:grid-cols-2"><div class="md:col-span-2"><h2 class="font-black">اطلاعات محصول</h2><p class="mt-1 text-xs text-slate-500">نام و شناسه محصول در فروشگاه و سفارش‌ها نمایش داده می‌شوند.</p></div>
+<label class="grid gap-2 text-sm font-bold">نام محصول<input name="name" required maxlength="220" value="{{ old('name',$product->name) }}" class="border-slate-300 p-3 font-normal"></label>
+<label class="grid gap-2 text-sm font-bold">نامک (Slug)<input name="slug" value="{{ old('slug',$product->slug) }}" class="border-slate-300 p-3 font-normal" dir="ltr"></label>
+<label class="grid gap-2 text-sm font-bold">کد محصول (SKU)<input name="sku" value="{{ old('sku',$product->sku) }}" class="border-slate-300 p-3 font-normal" dir="ltr"></label>
+<label class="grid gap-2 text-sm font-bold">دسته‌بندی<select name="category_id" class="border-slate-300 p-3 font-normal"><option value="">بدون دسته‌بندی</option>@foreach($categories as $category)<option value="{{ $category->id }}" @selected(old('category_id',$product->category_id)==$category->id)>{{ $category->name }}</option>@endforeach</select></label>
+<label class="grid gap-2 text-sm font-bold">برند<select name="brand_id" class="border-slate-300 p-3 font-normal"><option value="">بدون برند</option>@foreach($brands as $brand)<option value="{{ $brand->id }}" @selected(old('brand_id',$product->brand_id)==$brand->id)>{{ $brand->name }}</option>@endforeach</select></label>
+<label class="grid gap-2 text-sm font-bold">قیمت فروش (تومان)<input type="number" min="0" name="price" required value="{{ old('price',$product->price) }}" class="border-slate-300 p-3 font-normal"></label>
+<label class="grid gap-2 text-sm font-bold">قیمت قبل از تخفیف<input type="number" min="0" name="compare_at_price" value="{{ old('compare_at_price',$product->compare_at_price) }}" class="border-slate-300 p-3 font-normal"></label>
+<label class="grid gap-2 text-sm font-bold">موجودی انبار<input type="number" min="0" name="stock" required value="{{ old('stock',$product->stock ?? 0) }}" class="border-slate-300 p-3 font-normal"></label>
+<label class="grid gap-2 text-sm font-bold md:col-span-2">معرفی کوتاه<textarea name="short_description" rows="2" class="border-slate-300 p-3 font-normal">{{ old('short_description',$product->short_description) }}</textarea></label>
+</section>
+<section class="grid gap-4 border border-slate-200 bg-white p-5 md:grid-cols-2"><div class="md:col-span-2"><h2 class="font-black">تصاویر محصول</h2><p class="mt-1 text-xs text-slate-500">تصویر اصلی و حداکثر ۸ تصویر گالری با فرمت JPG، PNG یا WebP؛ هر تصویر حداکثر ۵ مگابایت.</p></div>
+<div class="grid content-start gap-3"><label class="grid gap-2 text-sm font-bold">تصویر اصلی<input type="file" name="image" accept="image/jpeg,image/png,image/webp" data-image-preview-input class="border border-slate-300 p-3 font-normal"></label><div class="flex min-h-44 items-center justify-center border border-dashed border-slate-300 bg-stone-50 p-3">@if($product->image_path)<img data-main-preview src="{{ asset('storage/'.$product->image_path) }}" alt="تصویر اصلی محصول" class="max-h-52 max-w-full object-contain">@else<img data-main-preview alt="پیش‌نمایش تصویر" class="hidden max-h-52 max-w-full object-contain"><span data-main-placeholder class="text-xs text-slate-400">پیش‌نمایش تصویر اصلی</span>@endif</div></div>
+<div class="grid content-start gap-3"><label class="grid gap-2 text-sm font-bold">افزودن به گالری<input type="file" name="gallery_images[]" accept="image/jpeg,image/png,image/webp" multiple class="border border-slate-300 p-3 font-normal"><small class="font-normal text-slate-500">برای هر محصول حداکثر ۸ تصویر نگه‌داری می‌شود.</small></label>
+@if(count((array) ($product->gallery ?? [])))<div class="grid grid-cols-2 gap-3">@foreach($product->gallery as $image)<label class="relative border border-slate-200 bg-stone-50 p-2 text-xs"><img src="{{ asset('storage/'.$image) }}" alt="تصویر گالری" class="mb-2 aspect-square w-full object-contain"><span class="flex items-center gap-2"><input type="checkbox" name="remove_gallery[]" value="{{ $image }}"> حذف تصویر</span></label>@endforeach</div>@else<div class="border border-dashed border-slate-300 p-5 text-xs text-slate-400">هنوز تصویری در گالری ثبت نشده است.</div>@endif</div>
+</section>
+<section class="grid gap-4 border border-slate-200 bg-white p-5"><div><h2 class="font-black">جزئیات قابل نمایش</h2><p class="mt-1 text-xs text-slate-500">هر ویژگی را در یک خط بنویس. برای تنوع و مشخصات از JSON استفاده کن؛ نمونه‌ها در راهنمای هر فیلد آمده‌اند.</p></div>
+<label class="grid gap-2 text-sm font-bold">نکات برجسته<textarea name="highlights_text" rows="4" class="border-slate-300 p-3 font-normal" placeholder="ساختار مقاوم&#10;قابل شست‌وشو">{{ old('highlights_text',implode("\n",(array) ($product->highlights ?? []))) }}</textarea></label>
+<label class="grid gap-2 text-sm font-bold">تنوع‌های محصول (JSON)<textarea name="variants_json" rows="5" dir="ltr" class="border-slate-300 p-3 font-mono text-xs font-normal">{{ old('variants_json',json_encode($product->variants ?? [],JSON_PRETTY_PRINT|JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES)) }}</textarea><small class="font-normal text-slate-500">نمونه: [{"id":"black","label":"مشکی"},{"id":"white","label":"سفید"}]</small></label>
+<label class="grid gap-2 text-sm font-bold">مشخصات فنی (JSON)<textarea name="specifications_json" rows="5" dir="ltr" class="border-slate-300 p-3 font-mono text-xs font-normal">{{ old('specifications_json',json_encode($product->specifications ?? [],JSON_PRETTY_PRINT|JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES)) }}</textarea><small class="font-normal text-slate-500">نمونه: [{"label":"جنس","value":"استیل"},{"label":"ظرفیت","value":"۲ لیتر"}]</small></label>
+<label class="grid gap-2 text-sm font-bold">توضیحات کامل<textarea name="description_html" rows="8" class="border-slate-300 p-3 font-normal" dir="auto">{{ old('description_html',$product->description_html) }}</textarea><small class="font-normal text-slate-500">HTML مجاز به‌صورت خودکار پاک‌سازی می‌شود؛ اسکریپت و ویژگی‌های اجرایی حذف خواهند شد.</small></label>
+<div class="flex flex-wrap gap-6 border-t border-slate-200 pt-4"><label class="flex items-center gap-2 text-sm"><input type="checkbox" name="is_active" value="1" @checked(old('is_active',$product->is_active ?? true))> انتشار محصول</label><label class="flex items-center gap-2 text-sm"><input type="checkbox" name="is_featured" value="1" @checked(old('is_featured',$product->is_featured ?? false))> محصول ویژه</label></div>
+</section>
+<div class="flex flex-wrap justify-end gap-3"><a href="{{ route('admin.products.index') }}" class="border border-slate-300 px-6 py-3 text-sm">انصراف</a><button class="bg-teal-800 px-8 py-3 text-sm font-bold text-white">{{ $product->exists ? 'ذخیره تغییرات' : 'ثبت محصول' }}</button></div>
 </form>
 @endsection
+@push('scripts')
+<script>
+document.addEventListener('change', function (event) {
+    if (!event.target.matches('[data-image-preview-input]')) return;
+    const file = event.target.files?.[0];
+    const preview = document.querySelector('[data-main-preview]');
+    const placeholder = document.querySelector('[data-main-placeholder]');
+    if (!file || !preview) return;
+    preview.src = URL.createObjectURL(file);
+    preview.classList.remove('hidden');
+    placeholder?.classList.add('hidden');
+});
+</script>
+@endpush
