@@ -19,11 +19,15 @@
             <a class="admin-nav-link {{ request()->routeIs('admin.brands.*') ? 'is-active' : '' }}" href="{{ route('admin.brands.index') }}"><span>✳</span> برندها</a>
             <a class="admin-nav-link {{ request()->routeIs('admin.orders.*') ? 'is-active' : '' }}" href="{{ route('admin.orders.index') }}"><span>◷</span> سفارش‌ها</a>
             <a class="admin-nav-link {{ request()->routeIs('admin.customers.*') ? 'is-active' : '' }}" href="{{ route('admin.customers.index') }}"><span>♙</span> مشتریان</a>
+            <a class="admin-nav-link {{ request()->routeIs('admin.coupons.*') ? 'is-active' : '' }}" href="{{ route('admin.coupons.index') }}"><span>%</span> کدهای تخفیف</a>
+            <a class="admin-nav-link {{ request()->routeIs('admin.shipping.*') ? 'is-active' : '' }}" href="{{ route('admin.shipping.index') }}"><span>↗</span> روش‌های ارسال</a>
             <div class="admin-nav-divider">محتوا و ارتباط</div>
             <a class="admin-nav-link {{ request()->routeIs('admin.blog.*') ? 'is-active' : '' }}" href="{{ route('admin.blog.index') }}"><span>▧</span> مجله و مقاله‌ها</a>
             <a class="admin-nav-link {{ request()->routeIs('admin.pages.*') ? 'is-active' : '' }}" href="{{ route('admin.pages.index') }}"><span>▤</span> صفحات سایت</a>
             <a class="admin-nav-link {{ request()->routeIs('admin.marketing.*') ? 'is-active' : '' }}" href="{{ route('admin.marketing.sections.index') }}"><span>✦</span> محتوای صفحه اصلی</a>
             <a class="admin-nav-link {{ request()->routeIs('admin.callbacks.*') ? 'is-active' : '' }}" href="{{ route('admin.callbacks.index') }}"><span>☎</span> درخواست‌های تماس</a>
+            <div class="admin-nav-divider">تنظیمات فروشگاه</div>
+            <a class="admin-nav-link {{ request()->routeIs('admin.settings.*') ? 'is-active' : '' }}" href="{{ route('admin.settings.edit') }}"><span>⚙</span> تنظیمات و سئو</a>
         </nav>
         <div class="admin-sidebar-foot"><a href="{{ route('storefront.home') }}">↗ مشاهده فروشگاه</a><span>RezHome · مدیریت</span></div>
     </aside>
@@ -43,9 +47,9 @@
             <nav>
                 <a href="{{ route('admin.dashboard') }}">نمای کلی</a><a href="{{ route('admin.products.index') }}">محصولات</a>
                 <a href="{{ route('admin.categories.index') }}">دسته‌بندی‌ها</a><a href="{{ route('admin.brands.index') }}">برندها</a>
-                <a href="{{ route('admin.orders.index') }}">سفارش‌ها</a><a href="{{ route('admin.customers.index') }}">مشتریان</a>
+                <a href="{{ route('admin.orders.index') }}">سفارش‌ها</a><a href="{{ route('admin.customers.index') }}">مشتریان</a><a href="{{ route('admin.coupons.index') }}">کدهای تخفیف</a><a href="{{ route('admin.shipping.index') }}">روش‌های ارسال</a>
                 <a href="{{ route('admin.blog.index') }}">مجله</a><a href="{{ route('admin.pages.index') }}">صفحات سایت</a>
-                <a href="{{ route('admin.marketing.sections.index') }}">محتوای صفحه اصلی</a><a href="{{ route('admin.callbacks.index') }}">درخواست‌های تماس</a>
+                <a href="{{ route('admin.marketing.sections.index') }}">محتوای صفحه اصلی</a><a href="{{ route('admin.callbacks.index') }}">درخواست‌های تماس</a><a href="{{ route('admin.settings.edit') }}">تنظیمات و سئو</a>
             </nav>
         </details>
 
