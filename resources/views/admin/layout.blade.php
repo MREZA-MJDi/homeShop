@@ -61,5 +61,6 @@
         <footer class="admin-footer"><span>RezHome</span><span>مدیریت فروشگاه · زمان‌ها به تقویم شمسی</span></footer>
     </div>
 </div>
+    @stack('scripts')
 </body>
 </html>
