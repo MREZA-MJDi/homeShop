@@ -6,6 +6,7 @@ use App\Http\Controllers\Admin\Concerns\AuthorizesStoreAdmin;
 use App\Http\Controllers\Controller;
 use App\Models\Category;
 use App\Models\Product;
+use App\Support\Storefront\HtmlSanitizer;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -123,6 +124,7 @@ class ProductController extends Controller
         $data['slug'] = $normalizedSlug !== ''
             ? $normalizedSlug
             : ($product?->slug ?: 'product-'.Str::lower(Str::random(8)));
+        $data['description_html'] = HtmlSanitizer::clean($data['description_html'] ?? null);
         $data['is_active'] = $request->boolean('is_active');
         $data['is_featured'] = $request->boolean('is_featured');
         $data['published_at'] = $data['is_active'] ? ($product?->published_at ?? now()) : null;
