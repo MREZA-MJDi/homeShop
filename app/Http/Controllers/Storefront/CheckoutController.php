@@ -23,11 +23,11 @@ class CheckoutController extends Controller
             return redirect()->route('storefront.cart.index')->with('error', 'برای ادامه، ابتدا محصولی به سبد خرید اضافه کن.');
         }
 
-        $shippingMethods = ShippingMethod::query()->active()->get();
+        $shippingMethods = ShippingMethod::query()->active()->whereNotNull('price')->get();
         $selectedShipping = $shippingMethods->first();
         $summary = $cart->summary();
         $summary['shipping'] = (int) ($selectedShipping?->price ?? 0);
-        $summary['shipping_label'] = $selectedShipping?->price_label ?? 'روش ارسال هنوز تنظیم نشده است';
+        $summary['shipping_label'] = $selectedShipping?->price_label ?? 'روش ارسال با تعرفه معتبر هنوز تنظیم نشده است';
         $summary['total'] = max(0, $summary['subtotal'] - $summary['discount']) + $summary['shipping'];
 
         $paymentMethods = PaymentMethods::enabled();
