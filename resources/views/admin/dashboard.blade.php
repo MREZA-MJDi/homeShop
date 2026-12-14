@@ -4,101 +4,66 @@
 @php
     $money = fn ($value) => \App\Support\Storefront\Display::price($value);
     $count = fn ($value) => \App\Support\Storefront\Display::digits(number_format((int) $value));
+    $metrics = [
+        ['label' => 'فروش پرداخت‌شده', 'value' => $money($sales), 'note' => 'مجموع سفارش‌های تسویه‌شده', 'icon' => '₮', 'tone' => 'teal'],
+        ['label' => 'سفارش‌های پرداخت‌شده', 'value' => $count($paidCount), 'note' => 'در بازه انتخابی', 'icon' => '✓', 'tone' => 'blue'],
+        ['label' => 'میانگین مبلغ سفارش', 'value' => $money($averageOrderValue), 'note' => 'میانگین سفارش‌های تسویه‌شده', 'icon' => '↗', 'tone' => 'violet'],
+        ['label' => 'سفارش‌های در انتظار', 'value' => $count($pendingOrders), 'note' => 'نیازمند بررسی یا پردازش', 'icon' => '◷', 'tone' => 'amber'],
+        ['label' => 'درخواست تماس باز', 'value' => $count($openCallbacks), 'note' => 'نیازمند پیگیری', 'icon' => '☎', 'tone' => 'rose'],
+        ['label' => 'محصولات با موجودی کم', 'value' => $count($lowStockProducts), 'note' => 'موجودی ۵ عدد یا کمتر', 'icon' => '!', 'tone' => 'orange'],
+    ];
 @endphp
 
-<div class="mb-7 flex flex-wrap items-end justify-between gap-4">
-    <div>
-        <p class="text-sm text-slate-500">گزارش عملکرد فروشگاه</p>
-        <h1 class="mt-1 text-2xl font-black text-slate-900">داشبورد فروش</h1>
-        <p class="mt-1 text-sm text-slate-500">آمار بر اساس سفارش‌های پرداخت‌شده و بازه‌ی انتخابی</p>
-    </div>
-    <form method="get" class="flex flex-wrap items-end gap-3 rounded-xl border border-slate-200 bg-white p-3">
-        <label class="grid gap-1 text-sm text-slate-600">
-            <span>از تاریخ</span>
-            <input class="min-w-36 rounded-lg border-slate-300 text-sm" type="date" name="from" value="{{ $from->toDateString() }}" dir="ltr">
-        </label>
-        <label class="grid gap-1 text-sm text-slate-600">
-            <span>تا تاریخ</span>
-            <input class="min-w-36 rounded-lg border-slate-300 text-sm" type="date" name="to" value="{{ $to->toDateString() }}" dir="ltr">
-        </label>
-        <button class="rounded-lg bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white hover:bg-slate-700">اعمال بازه</button>
-    </form>
+<div class="admin-page-heading">
+    <div><span class="admin-eyebrow">نمای زنده کسب‌وکار</span><h1>داشبورد فروش</h1><p>خلاصه عملکرد فروشگاه، سفارش‌ها و موجودی انبار</p></div>
+    <div class="admin-date-chip"><span>بازه گزارش شمسی</span><strong>{{ \App\Support\Storefront\Display::jalali($from) }} تا {{ \App\Support\Storefront\Display::jalali($to) }}</strong></div>
 </div>
 
-<div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-    @foreach([
-        ['label' => 'فروش پرداخت‌شده', 'value' => $money($sales), 'note' => 'مجموع سفارش‌های تسویه‌شده'],
-        ['label' => 'تعداد سفارش پرداخت‌شده', 'value' => $count($paidCount), 'note' => 'در بازه‌ی انتخابی'],
-        ['label' => 'میانگین مبلغ سفارش', 'value' => $money($averageOrderValue), 'note' => 'میانگین سفارش‌های پرداخت‌شده'],
-        ['label' => 'سفارش‌های در انتظار', 'value' => $count($pendingOrders), 'note' => 'در انتظار بررسی یا پردازش'],
-        ['label' => 'درخواست تماس باز', 'value' => $count($openCallbacks), 'note' => 'نیازمند پیگیری'],
-        ['label' => 'محصولات با موجودی کم', 'value' => $count($lowStockProducts), 'note' => 'موجودی ۵ عدد یا کمتر'],
-    ] as $metric)
-        <section class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-            <p class="text-sm font-medium text-slate-500">{{ $metric['label'] }}</p>
-            <p class="mt-3 break-words text-2xl font-black leading-tight text-slate-900">{{ $metric['value'] }}</p>
-            <p class="mt-2 text-xs text-slate-400">{{ $metric['note'] }}</p>
+<form method="get" class="admin-filter-bar">
+    <label><span>از تاریخ</span><input lang="fa-IR" type="date" name="from" value="{{ $from->toDateString() }}" dir="ltr"></label>
+    <label><span>تا تاریخ</span><input lang="fa-IR" type="date" name="to" value="{{ $to->toDateString() }}" dir="ltr"></label>
+    <button type="submit">اعمال بازه گزارش <span>←</span></button>
+</form>
+
+<div class="admin-metric-grid">
+    @foreach($metrics as $index => $metric)
+        <section class="admin-metric admin-metric--{{ $metric['tone'] }}" style="--metric-order: {{ $index }}">
+            <div class="admin-metric-top"><span>{{ $metric['label'] }}</span><i aria-hidden="true">{{ $metric['icon'] }}</i></div>
+            <strong class="admin-metric-value">{{ $metric['value'] }}</strong>
+            <small>{{ $metric['note'] }}</small><span class="admin-metric-orb" aria-hidden="true"></span>
         </section>
     @endforeach
 </div>
 
-<section class="mt-7 rounded-xl border border-slate-200 bg-white p-5">
-    <div class="flex flex-wrap items-center justify-between gap-2">
-        <div>
-            <h2 class="font-bold text-slate-900">روند فروش روزانه</h2>
-            <p class="mt-1 text-xs text-slate-500">مقایسه‌ی مبلغ فروش هر روز در بازه‌ی انتخابی</p>
-        </div>
-        <span class="text-xs text-slate-500">مبالغ به تومان</span>
-    </div>
-    <div class="mt-5 grid gap-3">
+<section class="admin-panel admin-chart-panel">
+    <div class="admin-panel-heading"><div><span class="admin-eyebrow">گزارش فروش</span><h2>روند فروش روزانه</h2><p>مقایسه مبلغ فروش هر روز در بازه انتخابی</p></div><span class="admin-unit-chip">مبالغ به تومان</span></div>
+    <div class="admin-chart-list">
         @forelse($chart as $point)
-            <div class="grid grid-cols-[5.5rem_minmax(0,1fr)] items-center gap-3 text-xs sm:grid-cols-[6.5rem_minmax(0,1fr)_auto]">
-                <span class="whitespace-nowrap text-slate-500">{{ $point['label'] }}</span>
-                <div class="h-3 overflow-hidden rounded-full bg-slate-100">
-                    <div class="h-full rounded-full bg-teal-700 transition-all" style="width: {{ $maxDailySales > 0 ? min(100, ($point['amount'] / $maxDailySales) * 100) : 0 }}%"></div>
-                </div>
-                <span class="col-span-2 font-semibold tabular-nums text-slate-700 sm:col-span-1">{{ $money($point['amount']) }}</span>
-            </div>
+            <div class="admin-chart-row"><span class="admin-chart-date">{{ $point['label'] }}</span><div class="admin-chart-track"><div class="admin-chart-bar" style="width: {{ $maxDailySales > 0 ? min(100, ($point['amount'] / $maxDailySales) * 100) : 0 }}%"></div></div><strong>{{ $money($point['amount']) }}</strong></div>
         @empty
-            <p class="py-4 text-sm text-slate-500">در این بازه فروش پرداخت‌شده‌ای ثبت نشده است.</p>
+            <p class="admin-empty">در این بازه فروش پرداخت‌شده‌ای ثبت نشده است.</p>
         @endforelse
     </div>
 </section>
 
-<div class="mt-7 grid gap-5 xl:grid-cols-2">
-    <section class="rounded-xl border border-slate-200 bg-white p-5">
-        <h2 class="font-bold text-slate-900">محصولات پرفروش</h2>
-        <p class="mt-1 text-xs text-slate-500">بر اساس تعداد فروخته‌شده در بازه‌ی انتخابی</p>
-        <div class="mt-4 divide-y divide-slate-100">
+<div class="admin-data-grid">
+    <section class="admin-panel">
+        <div class="admin-panel-heading"><div><span class="admin-eyebrow">عملکرد کاتالوگ</span><h2>محصولات پرفروش</h2><p>بر اساس تعداد فروخته‌شده در بازه انتخابی</p></div></div>
+        <div class="admin-data-list">
             @forelse($topProducts as $product)
-                <div class="flex flex-wrap items-center justify-between gap-3 py-3 text-sm">
-                    <span class="font-medium text-slate-800">{{ $product->product_name }}</span>
-                    <div class="text-left">
-                        <span class="block font-semibold text-slate-800">{{ $count($product->units) }} عدد</span>
-                        <span class="mt-1 block text-xs text-slate-500">{{ $money($product->revenue) }}</span>
-                    </div>
-                </div>
+                <div class="admin-data-row"><span class="admin-data-index">{{ $loop->iteration }}</span><strong>{{ $product->product_name }}</strong><span class="admin-data-meta">{{ $count($product->units) }} عدد</span><b>{{ $money($product->revenue) }}</b></div>
             @empty
-                <p class="py-4 text-sm text-slate-500">هنوز فروش پرداخت‌شده‌ای برای نمایش وجود ندارد.</p>
+                <p class="admin-empty">هنوز فروش پرداخت‌شده‌ای برای نمایش وجود ندارد.</p>
             @endforelse
         </div>
     </section>
-
-    <section class="rounded-xl border border-slate-200 bg-white p-5">
-        <h2 class="font-bold text-slate-900">آخرین سفارش‌ها</h2>
-        <p class="mt-1 text-xs text-slate-500">آخرین سفارش‌های ثبت‌شده، مستقل از بازه‌ی گزارش</p>
-        <div class="mt-4 divide-y divide-slate-100">
+    <section class="admin-panel">
+        <div class="admin-panel-heading"><div><span class="admin-eyebrow">پیگیری عملیات</span><h2>آخرین سفارش‌ها</h2><p>آخرین سفارش‌های ثبت‌شده، مستقل از بازه گزارش</p></div><a class="admin-panel-link" href="{{ route('admin.orders.index') }}">همه سفارش‌ها ←</a></div>
+        <div class="admin-data-list">
             @forelse($recentOrders as $order)
-                <div class="flex flex-wrap items-center justify-between gap-3 py-3 text-sm">
-                    <div class="min-w-0">
-                        <strong class="text-slate-800">{{ $order->number }}</strong>
-                        <p class="mt-1 text-xs text-slate-500">{{ $order->recipient_name }} · {{ \App\Support\Storefront\Display::jalali($order->created_at, true) }}</p>
-                        <p class="mt-1 text-xs text-slate-500">{{ $order->status_label }}</p>
-                    </div>
-                    <span class="shrink-0 font-semibold tabular-nums text-slate-800">{{ $money($order->total) }}</span>
-                </div>
+                <div class="admin-order-row"><div><strong>{{ $order->number }}</strong><small>{{ $order->recipient_name }} · {{ \App\Support\Storefront\Display::jalali($order->created_at, true) }}</small><small>{{ $order->status_label }}</small></div><b>{{ $money($order->total) }}</b></div>
             @empty
-                <p class="py-4 text-sm text-slate-500">هنوز سفارشی ثبت نشده است.</p>
+                <p class="admin-empty">هنوز سفارشی ثبت نشده است.</p>
             @endforelse
         </div>
     </section>

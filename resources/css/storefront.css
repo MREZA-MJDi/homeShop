@@ -6,4 +6,16 @@
 @import './storefront/design-refinements.css';
 @import './storefront/responsive-refinements.css';
 @import './storefront/pages.css';
-@import './storefront/rozhome-polish.css';
+@import './storefront/experience-system.css';
+
+/* Inner pages keep a true sticky header: it stays in document flow and never jumps on scroll. */
+.av-site-header--inner {
+    position: sticky;
+    top: 0;
+    inset: auto;
+    z-index: 40;
+    color: #fff;
+    background: var(--deep);
+    box-shadow: 0 8px 24px rgba(3, 37, 39, .10);
+}
+.av-site-header--inner .av-header-inner { border-bottom-color: rgba(255,255,255,.08); }

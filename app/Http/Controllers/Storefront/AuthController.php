@@ -39,7 +39,25 @@ class AuthController extends Controller
 
         Auth::login($user, $request->boolean('remember'));
         $request->session()->regenerate();
-        return redirect()->intended(route('storefront.account.index'))->with('success', 'با موفقیت وارد حساب کاربری شدی.');
+
+        $adminEmail = mb_strtolower(trim((string) $user->email));
+        $adminEmails = config('storefront_admin.emails', []);
+        $isStoreAdmin = $user->hasVerifiedEmail()
+            && $adminEmail !== ''
+            && in_array($adminEmail, $adminEmails, true);
+
+        if ($isStoreAdmin) {
+            return redirect()->intended(route('admin.dashboard'))
+                ->with('success', 'با موفقیت وارد پنل مدیریت رزهوم شدی.');
+        }
+
+        $intendedPath = parse_url((string) $request->session()->get('url.intended'), PHP_URL_PATH);
+        if (is_string($intendedPath) && str_starts_with($intendedPath, '/admin')) {
+            $request->session()->forget('url.intended');
+        }
+
+        return redirect()->intended(route('storefront.account.index'))
+            ->with('success', 'با موفقیت وارد حساب کاربری شدی.');
     }
 
     public function register(Request $request)
