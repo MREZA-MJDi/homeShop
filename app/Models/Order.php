@@ -19,7 +19,7 @@ class Order extends Model
     public const PAYMENT_REFUNDED = 'refunded';
 
     protected $fillable = [
-        'number', 'user_id', 'status', 'payment_status', 'payment_method', 'shipping_method_id',
+        'number', 'user_id', 'status', 'payment_status', 'payment_method', 'payment_instructions', 'shipping_method_id',
         'shipping_method_name', 'shipping_cost', 'subtotal', 'discount_total', 'total', 'coupon_code',
         'recipient_name', 'phone', 'province', 'city', 'address', 'postal_code', 'unit', 'customer_note',
         'tracking_code', 'placed_at',
