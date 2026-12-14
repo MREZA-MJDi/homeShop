@@ -56,14 +56,15 @@ class BrandController extends Controller
         $this->authorizeStoreAdmin();
 
         $data = $this->validatedData($request, $brand);
+        $oldLogo = $brand->logo_path;
         if ($request->hasFile('logo')) {
-            if ($brand->logo_path) {
-                Storage::disk('public')->delete($brand->logo_path);
-            }
             $data['logo_path'] = $request->file('logo')->store('brands', 'public');
         }
         unset($data['logo']);
         $brand->update($data);
+        if ($request->hasFile('logo') && $oldLogo) {
+            Storage::disk('public')->delete($oldLogo);
+        }
 
         return redirect()->route('admin.brands.index')->with('success', 'اطلاعات برند به‌روزرسانی شد.');
     }
