@@ -18,6 +18,7 @@ class AdminCommerceManagementTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
+        Illuminate\Support\Facades\Cache::flush();
         config(['storefront_admin.emails' => ['owner@rezhome.test']]);
         $this->actingAs(User::factory()->create(['email' => 'owner@rezhome.test']));
     }
