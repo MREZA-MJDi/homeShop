@@ -23,7 +23,7 @@ class CartService
     {
         $this->assertPurchasable($product, $quantity);
         $variant = $this->resolveVariant($product, $variantId);
-        $availableStock = (int) data_get($variant, 'stock', $product->stock);
+        $availableStock = (int) (data_get($variant, 'stock') ?? $product->stock);
         $key = $this->itemKey($product->id, $variantId);
         $cart = $this->raw();
         $nextQuantity = (int) ($cart[$key]['quantity'] ?? 0) + $quantity;
@@ -106,7 +106,7 @@ class CartService
             $quantity = max(1, min((int) $line['quantity'], $availableStock));
             $normalizedLine = array_merge($line, ['quantity' => $quantity, 'variant_label' => data_get($variant, 'label', $line['variant_label'] ?? null)]);
             $validCart[$key] = $normalizedLine;
-            $unitPrice = (int) data_get($variant, 'price', $product->price);
+            $unitPrice = (int) (data_get($variant, 'price') ?? $product->price);
             $items[] = [
                 'id' => $key,
                 'product_id' => $product->id,
