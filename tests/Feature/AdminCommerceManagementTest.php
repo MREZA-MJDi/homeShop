@@ -6,6 +6,7 @@ use App\Models\Coupon;
 use App\Models\ShippingMethod;
 use App\Models\StoreSetting;
 use App\Models\User;
+use App\Support\Storefront\PaymentMethods;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -104,4 +105,44 @@ class AdminCommerceManagementTest extends TestCase
         $this->delete(route('admin.coupons.destroy', $coupon))->assertRedirect();
         $this->assertDatabaseHas('coupons', ['id' => $coupon->id, 'is_active' => false]);
     }
+
+    public function test_admin_can_enable_manual_transfer_without_online_gateway(): void
+    {
+        $this->put(route('admin.settings.update'), [
+            'seo_title' => 'رزهوم',
+            'seo_description' => 'فروشگاه لوازم خانه',
+            'cod_enabled' => '0',
+            'manual_transfer_enabled' => '1',
+            'manual_transfer_instructions' => 'شماره شبا: IR000000000000000000000000',
+        ])->assertRedirect();
+
+        $methods = PaymentMethods::enabled()->keyBy('key');
+        $this->assertFalse($methods->has('cod'));
+        $this->assertTrue($methods->has('manual_transfer'));
+        $this->assertSame('شماره شبا: IR000000000000000000000000', $methods->get('manual_transfer')['description']);
+    }
+
+    public function test_store_contact_details_are_visible_on_contact_page_and_footer(): void
+    {
+        $this->put(route('admin.settings.update'), [
+            'seo_title' => 'رزهوم',
+            'seo_description' => 'فروشگاه لوازم خانه',
+            'contact_phone' => '02112345678',
+            'contact_email' => 'hello@rezhome.test',
+            'contact_address' => 'تهران، خیابان نمونه',
+            'contact_hours' => 'شنبه تا پنجشنبه ۹ تا ۱۸',
+        ])->assertRedirect();
+
+        $this->get(route('storefront.contact'))
+            ->assertOk()
+            ->assertSee('02112345678')
+            ->assertSee('hello@rezhome.test')
+            ->assertSee('شنبه تا پنجشنبه ۹ تا ۱۸');
+
+        $this->get(route('storefront.home'))
+            ->assertOk()
+            ->assertSee('02112345678')
+            ->assertSee('hello@rezhome.test');
+    }
+
 }
