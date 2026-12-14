@@ -7,6 +7,7 @@ use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\CouponController;
 use App\Http\Controllers\Admin\ShippingMethodController;
 use App\Http\Controllers\Admin\StoreSettingController;
+use App\Http\Controllers\Admin\TestimonialController;
 use App\Http\Controllers\Admin\CustomerController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\MarketingSectionController;
@@ -145,6 +146,7 @@ Route::middleware(['auth', 'store.admin'])->prefix('admin')->name('admin.')->gro
     Route::resource('brands', BrandController::class)->except(['show']);
     Route::resource('coupons', CouponController::class)->except(['show']);
     Route::resource('shipping', ShippingMethodController::class)->except(['show'])->parameters(['shipping' => 'shippingMethod']);
+    Route::resource('testimonials', TestimonialController::class)->except(['show']);
     Route::get('/settings', [StoreSettingController::class, 'edit'])->name('settings.edit');
     Route::put('/settings', [StoreSettingController::class, 'update'])->name('settings.update');
     Route::get('/orders', [OrderController::class, 'index'])->name('orders.index');
