@@ -1,5 +1,5 @@
 @extends('layouts.storefront')
-@section('title', data_get($product, 'name', 'جزئیات محصول').' | آوند')
+@section('title', data_get($product, 'name', 'جزئیات محصول').' | رزهوم')
 @section('content')
 @php
     $productName = data_get($product, 'name', 'محصول');
