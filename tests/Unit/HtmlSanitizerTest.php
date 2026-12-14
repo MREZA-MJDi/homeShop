@@ -3,7 +3,7 @@
 namespace Tests\Unit;
 
 use App\Support\Storefront\HtmlSanitizer;
-use PHPUnit\Framework\TestCase;
+use Tests\TestCase;
 
 class HtmlSanitizerTest extends TestCase
 {
