@@ -73,6 +73,18 @@ class OrderController extends Controller
             $newStatus = $data['status'];
             $newPayment = $data['payment_status'];
 
+            $allowedNextStatuses = match ($oldStatus) {
+                Order::STATUS_PENDING => [Order::STATUS_PENDING, Order::STATUS_PROCESSING, Order::STATUS_CANCELLED],
+                Order::STATUS_PROCESSING => [Order::STATUS_PROCESSING, Order::STATUS_SHIPPED, Order::STATUS_CANCELLED],
+                Order::STATUS_SHIPPED => [Order::STATUS_SHIPPED, Order::STATUS_DELIVERED],
+                Order::STATUS_DELIVERED => [Order::STATUS_DELIVERED],
+                Order::STATUS_CANCELLED => [Order::STATUS_CANCELLED],
+                default => [],
+            };
+            if (!in_array($newStatus, $allowedNextStatuses, true)) {
+                throw ValidationException::withMessages(['status' => 'این تغییر وضعیت با گردش کار سفارش سازگار نیست.']);
+            }
+
             if ($oldStatus === Order::STATUS_CANCELLED && $newStatus !== Order::STATUS_CANCELLED) {
                 throw ValidationException::withMessages(['status' => 'سفارش لغوشده قابل فعال‌سازی مجدد نیست؛ برای خرید دوباره باید سفارش جدید ثبت شود.']);
             }
@@ -85,10 +97,19 @@ class OrderController extends Controller
                 throw ValidationException::withMessages(['status' => 'وضعیت سفارش تحویل‌شده از این بخش قابل بازگشت نیست.']);
             }
 
+            if ($locked->payment_status === Order::PAYMENT_PAID && $newPayment === Order::PAYMENT_UNPAID) {
+                throw ValidationException::withMessages(['payment_status' => 'وضعیت پرداخت‌شده قابل بازگشت به پرداخت‌نشده نیست.']);
+            }
+            if ($locked->payment_status === Order::PAYMENT_REFUNDED && $newPayment !== Order::PAYMENT_REFUNDED) {
+                throw ValidationException::withMessages(['payment_status' => 'وضعیت بازپرداخت‌شده قابل بازگشت نیست.']);
+            }
             if ($newPayment === Order::PAYMENT_REFUNDED && $locked->payment_status !== Order::PAYMENT_PAID) {
                 throw ValidationException::withMessages(['payment_status' => 'فقط پرداختی که قبلاً ثبت شده باشد می‌تواند به‌عنوان مستردشده ثبت شود.']);
             }
 
+            if ($newStatus === Order::STATUS_CANCELLED && $locked->payment_status === Order::PAYMENT_PAID && $newPayment !== Order::PAYMENT_REFUNDED) {
+                throw ValidationException::withMessages(['payment_status' => 'پیش از لغو سفارش پرداخت‌شده، بازپرداخت واقعی وجه را انجام و وضعیت مستردشده را ثبت کن.']);
+            }
             if ($newStatus === Order::STATUS_CANCELLED && $newPayment === Order::PAYMENT_PAID) {
                 throw ValidationException::withMessages(['payment_status' => 'برای لغو سفارش، وضعیت پرداخت نباید پرداخت‌شده باقی بماند. اگر وجه واقعاً بازگردانده شده، وضعیت مستردشده را انتخاب کنید.']);
             }
