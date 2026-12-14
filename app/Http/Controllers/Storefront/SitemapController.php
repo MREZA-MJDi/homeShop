@@ -46,17 +46,17 @@ class SitemapController extends Controller
                 $urls->push(['loc' => route('storefront.products.show', $record->slug), 'lastmod' => $record->updated_at ?? now()]);
             }
         });
-        Category::query()->where('is_active', true)->select(['slug', 'updated_at'])->chunkById(500, function ($records) use ($urls): void {
+        Category::query()->where('is_active', true)->select(['id', 'slug', 'updated_at'])->chunkById(500, function ($records) use ($urls): void {
             foreach ($records as $record) {
                 $urls->push(['loc' => route('storefront.categories.show', $record->slug), 'lastmod' => $record->updated_at ?? now()]);
             }
         });
-        BlogPost::query()->where('is_published', true)->whereNotNull('published_at')->select(['slug', 'updated_at'])->chunkById(500, function ($records) use ($urls): void {
+        BlogPost::query()->where('is_published', true)->whereNotNull('published_at')->select(['id', 'slug', 'updated_at'])->chunkById(500, function ($records) use ($urls): void {
             foreach ($records as $record) {
                 $urls->push(['loc' => route('storefront.blog.show', $record->slug), 'lastmod' => $record->updated_at ?? now()]);
             }
         });
-        StorePage::query()->where('is_published', true)->select(['slug', 'updated_at'])->chunkById(500, function ($records) use ($urls): void {
+        StorePage::query()->where('is_published', true)->select(['id', 'slug', 'updated_at'])->chunkById(500, function ($records) use ($urls): void {
             foreach ($records as $record) {
                 $urls->push(['loc' => route('storefront.pages.show', $record->slug), 'lastmod' => $record->updated_at ?? now()]);
             }
