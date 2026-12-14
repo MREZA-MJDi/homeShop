@@ -144,6 +144,9 @@ class ProductController extends Controller
         $data['description_html'] = HtmlSanitizer::clean($data['description_html'] ?? null);
         $data['highlights'] = collect(preg_split('/\r\n|\r|\n/', (string) ($data['highlights_text'] ?? '')))->map(fn ($value) => trim($value))->filter()->values()->all();
         $data['variants'] = $this->decodeJsonList($data['variants_json'] ?? null, 'variants_json', ['id', 'label']);
+        if ($data['variants'] && collect($data['variants'])->every(fn ($variant) => array_key_exists('stock', $variant))) {
+            $data['stock'] = (int) collect($data['variants'])->sum(fn ($variant) => (int) $variant['stock']);
+        }
         $data['specifications'] = $this->decodeJsonList($data['specifications_json'] ?? null, 'specifications_json');
         $data['is_active'] = $request->boolean('is_active');
         $data['is_featured'] = $request->boolean('is_featured');
