@@ -4,7 +4,7 @@
 <div class="mb-7"><p class="text-sm text-slate-500">بدون نیاز به ویرایش کد</p><h1 class="mt-1 text-2xl font-black">بخش‌های صفحه اصلی</h1><p class="mt-2 text-sm text-slate-600">عنوان، توضیح، ترتیب و وضعیت نمایش هر بخش را کنترل کنید. ساختار JSON برای تنظیمات اختصاصی همان بخش است.</p></div>
 <div class="grid gap-5">
 @forelse($sections as $section)
-    <form method="post" action="{{ route('admin.marketing.sections.update', $section) }}" class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+    <form method="post" enctype="multipart/form-data" action="{{ route('admin.marketing.sections.update', $section) }}" class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
         @csrf @method('PATCH')
         <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
             <div><p class="text-xs text-slate-500">{{ $section->section_key }}</p><h2 class="font-bold">{{ $section->title ?: 'بخش بدون عنوان' }}</h2></div>
