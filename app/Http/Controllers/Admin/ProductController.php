@@ -78,6 +78,7 @@ class ProductController extends Controller
 
         $data = $this->validatedData($request, $product);
         $oldImage = $product->image_path;
+        $removedGallery = collect($request->input('remove_gallery', []))->intersect((array) ($product->gallery ?? []));
         if ($request->hasFile('image')) {
             $data['image_path'] = $request->file('image')->store('products', 'public');
         }
@@ -85,6 +86,9 @@ class ProductController extends Controller
         unset($data['image'], $data['gallery_images'], $data['remove_gallery'], $data['highlights_text'], $data['variants_json'], $data['specifications_json']);
 
         $product->update($data);
+        foreach ($removedGallery as $removedPath) {
+            Storage::disk('public')->delete($removedPath);
+        }
         if ($request->hasFile('image') && $oldImage) {
             Storage::disk('public')->delete($oldImage);
         }
@@ -148,12 +152,6 @@ class ProductController extends Controller
     private function storeGallery(Request $request, array $existing = []): array
     {
         $remove = collect($request->input('remove_gallery', []));
-        foreach ($existing as $path) {
-            if ($remove->contains($path)) {
-                Storage::disk('public')->delete($path);
-            }
-        }
-
         $gallery = collect($existing)->reject(fn ($path) => $remove->contains($path))->values();
         $uploads = $request->file('gallery_images', []);
         if ($gallery->count() + count($uploads) > 8) {
