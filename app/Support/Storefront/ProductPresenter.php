@@ -78,6 +78,6 @@ class ProductPresenter
             return 'پیشنهاد ویژه';
         }
 
-        return $product->is_featured ? 'منتخب آوند' : null;
+        return $product->is_featured ? 'منتخب رزهوم' : null;
     }
 }
