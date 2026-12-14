@@ -1,5 +1,5 @@
 @extends('layouts.storefront')
-@section('title', data_get($category, 'name', 'دسته‌بندی').' | آوند')
+@section('title', data_get($category, 'name', 'دسته‌بندی').' | رزهوم')
 @section('content')
     @include('storefront.shop.listing', [
         'pageTitle' => data_get($category, 'name', 'دسته‌بندی محصولات'),
