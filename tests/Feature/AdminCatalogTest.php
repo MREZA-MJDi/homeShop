@@ -148,4 +148,30 @@ class AdminCatalogTest extends TestCase
             ->assertSee('specifications_json');
     }
 
+
+    public function test_admin_can_upload_category_and_brand_images(): void
+    {
+        \Illuminate\Support\Facades\Storage::fake('public');
+
+        $this->post(route('admin.categories.store'), [
+            'name' => 'دکور خانه',
+            'slug' => 'home-decor',
+            'sort_order' => 3,
+            'is_active' => '1',
+            'image' => \Illuminate\Http\UploadedFile::fake()->image('category.webp'),
+        ])->assertRedirect(route('admin.categories.index'));
+
+        $this->post(route('admin.brands.store'), [
+            'name' => 'برند نمونه',
+            'slug' => 'sample-brand',
+            'is_active' => '1',
+            'logo' => \Illuminate\Http\UploadedFile::fake()->image('brand.webp'),
+        ])->assertRedirect(route('admin.brands.index'));
+
+        $category = Category::query()->where('slug', 'home-decor')->firstOrFail();
+        $brand = Brand::query()->where('slug', 'sample-brand')->firstOrFail();
+        \Illuminate\Support\Facades\Storage::disk('public')->assertExists($category->image_path);
+        \Illuminate\Support\Facades\Storage::disk('public')->assertExists($brand->logo_path);
+    }
+
 }
