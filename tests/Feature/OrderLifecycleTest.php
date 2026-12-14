@@ -120,4 +120,29 @@ class OrderLifecycleTest extends TestCase
 
         return $order;
     }
+
+    public function test_cancellation_restores_selected_variant_stock(): void
+    {
+        $product = Product::query()->create([
+            'name' => 'لیوان تنوع‌دار',
+            'slug' => 'variant-cup',
+            'price' => 100000,
+            'stock' => 1,
+            'variants' => [['id' => 'green', 'label' => 'سبز', 'stock' => 0]],
+            'is_active' => true,
+        ]);
+        $order = $this->makeOrder($product);
+        $order->items()->firstOrFail()->update(['quantity' => 1, 'variant_id' => 'green']);
+
+        $this->patch(route('admin.orders.update', $order), [
+            'status' => Order::STATUS_CANCELLED,
+            'payment_status' => Order::PAYMENT_UNPAID,
+            'tracking_code' => null,
+        ])->assertSessionHasNoErrors();
+
+        $fresh = $product->fresh();
+        $this->assertSame(2, $fresh->stock);
+        $this->assertSame(1, $fresh->variants[0]['stock']);
+    }
+
 }
