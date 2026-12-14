@@ -74,6 +74,8 @@ class StorePageController extends Controller
             'title' => ['required', 'string', 'max:220'],
             'slug' => ['required', 'string', 'max:120', Rule::unique('store_pages', 'slug')->ignore($page?->id)],
             'excerpt' => ['nullable', 'string', 'max:500'],
+            'seo_title' => ['nullable', 'string', 'max:180'],
+            'seo_description' => ['nullable', 'string', 'max:320'],
             'body_html' => ['nullable', 'string', 'max:100000'],
             'is_published' => ['nullable', 'boolean'],
         ]);
