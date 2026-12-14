@@ -18,6 +18,7 @@ return new class extends Migration {
         foreach ([
             'storefront_sections' => ['eyebrow', 'title', 'description', 'content'],
             'storefront_testimonials' => ['customer_label', 'body'],
+            'faqs' => ['question', 'answer'],
             'store_pages' => ['title', 'excerpt', 'body_html'],
             'blog_posts' => ['title', 'excerpt', 'body_html'],
         ] as $table => $columns) {
