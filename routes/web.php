@@ -146,7 +146,7 @@ Route::middleware(['auth', 'store.admin'])->prefix('admin')->name('admin.')->gro
     Route::resource('categories', CategoryController::class)->except(['show']);
     Route::resource('brands', BrandController::class)->except(['show']);
     Route::resource('coupons', CouponController::class)->except(['show']);
-    Route::resource('shipping', ShippingMethodController::class)->except(['show']);
+    Route::resource('shipping', ShippingMethodController::class)->except(['show'])->parameters(['shipping' => 'shippingMethod']);
     Route::get('/settings', [StoreSettingController::class, 'edit'])->name('settings.edit');
     Route::put('/settings', [StoreSettingController::class, 'update'])->name('settings.update');
     Route::get('/orders', [OrderController::class, 'index'])->name('orders.index');
