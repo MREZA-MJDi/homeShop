@@ -87,6 +87,8 @@ class BlogPostController extends Controller
             'title' => ['required', 'string', 'max:220'],
             'slug' => ['nullable', 'string', 'max:240', Rule::unique('blog_posts', 'slug')->ignore($post?->id)],
             'excerpt' => ['nullable', 'string', 'max:500'],
+            'seo_title' => ['nullable', 'string', 'max:180'],
+            'seo_description' => ['nullable', 'string', 'max:320'],
             'body_html' => ['required', 'string', 'max:100000'],
             'cover' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
             'is_published' => ['nullable', 'boolean'],
