@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Admin\Concerns\AuthorizesStoreAdmin;
 use App\Http\Controllers\Controller;
 use App\Models\BlogPost;
+use App\Support\Storefront\HtmlSanitizer;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -94,6 +95,7 @@ class BlogPostController extends Controller
 
         $slug = Str::slug((string) ($data['slug'] ?? ''));
         $data['slug'] = $slug !== '' ? $slug : ($post?->slug ?: 'article-'.Str::lower(Str::random(8)));
+        $data['body_html'] = HtmlSanitizer::clean($data['body_html'] ?? null);
         $data['is_published'] = $request->boolean('is_published');
         $data['published_at'] = $data['is_published'] ? ($data['published_at'] ?? $post?->published_at ?? now()) : null;
 
