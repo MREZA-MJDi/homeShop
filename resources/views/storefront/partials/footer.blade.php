@@ -3,7 +3,7 @@
         <div class="av-footer-grid">
             <div class="av-footer-about">
                 <a class="av-brand" href="{{ url('/') }}" aria-label="صفحه اصلی رزهوم">
-                    <span class="av-brand-mark"><x-storefront.icon name="rozhome" size="30" /></span>
+                    <span class="av-brand-mark"><x-storefront.icon name="logo" size="30" /></span>
                     <span class="av-brand-name"><strong>{{ config('app.store_name', 'رزهوم') }}</strong><small>خانه، با سلیقه تو</small></span>
                 </a>
                 <p>انتخاب‌هایی کاربردی و خوش‌ساخت برای خانه؛ از آشپزخانه و لوازم برقی تا جزئیات کوچک دکور.</p>
