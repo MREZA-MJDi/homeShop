@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\Coupon;
 use App\Models\ShippingMethod;
+use App\Models\StorefrontSection;
 use App\Models\StoreSetting;
 use App\Models\User;
 use App\Support\Storefront\PaymentMethods;
@@ -145,4 +146,23 @@ class AdminCommerceManagementTest extends TestCase
             ->assertSee('hello@rezhome.test');
     }
 
+    public function test_homepage_hero_uses_admin_managed_section_content(): void
+    {
+        StorefrontSection::query()->create([
+            'section_key' => 'hero',
+            'eyebrow' => 'خانه با نگاه تازه',
+            'title' => 'انتخابی برای هر روز',
+            'description' => 'متن معرفی سفارشی فروشگاه',
+            'content' => ['headline_emphasis' => 'جزئیات ماندگار', 'primary_label' => 'دیدن مجموعه'],
+            'sort_order' => 1,
+            'is_active' => true,
+        ]);
+
+        $this->get(route('storefront.home'))
+            ->assertOk()
+            ->assertSee('خانه با نگاه تازه')
+            ->assertSee('انتخابی برای هر روز')
+            ->assertSee('جزئیات ماندگار')
+            ->assertSee('دیدن مجموعه');
+    }
 }
