@@ -97,6 +97,8 @@ class CategoryController extends Controller
             'slug' => ['nullable', 'string', 'max:180', Rule::unique('categories', 'slug')->ignore($category?->id)],
             'parent_id' => ['nullable', 'integer', 'exists:categories,id', Rule::notIn([$category?->id])],
             'description' => ['nullable', 'string', 'max:5000'],
+            'seo_title' => ['nullable', 'string', 'max:180'],
+            'seo_description' => ['nullable', 'string', 'max:320'],
             'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:3072'],
             'icon' => ['nullable', 'string', 'max:60'],
             'sort_order' => ['required', 'integer', 'min:0', 'max:65535'],
