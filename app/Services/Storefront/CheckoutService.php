@@ -162,7 +162,7 @@ class CheckoutService
     private function newOrderNumber(): string
     {
         do {
-            $number = 'AV-'.now()->format('ymd').'-'.Str::upper(Str::random(6));
+            $number = 'RZ-'.now()->format('ymd').'-'.Str::upper(Str::random(6));
         } while (Order::query()->where('number', $number)->exists());
 
         return $number;
