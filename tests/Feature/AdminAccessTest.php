@@ -54,6 +54,22 @@ class AdminAccessTest extends TestCase
         ])->assertRedirect(route('storefront.account.index'));
     }
 
+    public function test_customer_cannot_be_sent_back_to_admin_after_login(): void
+    {
+        config(['storefront_admin.emails' => ['owner@rezhome.test']]);
+        User::factory()->create([
+            'email' => 'customer@rezhome.test',
+            'password' => Hash::make('Password123!'),
+        ]);
+
+        $this->withSession(['url.intended' => route('admin.dashboard')])
+            ->post(route('login.store'), [
+                'login' => 'customer@rezhome.test',
+                'password' => 'Password123!',
+            ])
+            ->assertRedirect(route('storefront.account.index'));
+    }
+
     public function test_allowlisted_verified_admin_can_open_dashboard_and_catalog(): void
     {
         config(['storefront_admin.emails' => ['owner@rezhome.test']]);
