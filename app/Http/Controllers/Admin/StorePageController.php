@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Admin\Concerns\AuthorizesStoreAdmin;
 use App\Http\Controllers\Controller;
 use App\Models\StorePage;
+use App\Support\Storefront\HtmlSanitizer;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
@@ -73,11 +74,14 @@ class StorePageController extends Controller
             'title' => ['required', 'string', 'max:220'],
             'slug' => ['required', 'string', 'max:120', Rule::unique('store_pages', 'slug')->ignore($page?->id)],
             'excerpt' => ['nullable', 'string', 'max:500'],
+            'seo_title' => ['nullable', 'string', 'max:180'],
+            'seo_description' => ['nullable', 'string', 'max:320'],
             'body_html' => ['nullable', 'string', 'max:100000'],
             'is_published' => ['nullable', 'boolean'],
         ]);
 
         $data['slug'] = Str::slug($data['slug']);
+        $data['body_html'] = HtmlSanitizer::clean($data['body_html'] ?? null);
         $data['is_published'] = $request->boolean('is_published');
 
         return $data;

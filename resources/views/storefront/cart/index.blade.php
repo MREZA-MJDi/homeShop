@@ -1,5 +1,5 @@
 @extends('layouts.storefront')
-@section('title', 'سبد خرید | آوند')
+@section('title', 'سبد خرید | رزهوم')
 @section('content')
 <section class="av-page-hero"><div class="av-container av-page-hero__inner"><div><x-storefront.breadcrumb :items="[['label'=>'سبد خرید']]"/><span class="av-page-kicker">پیش از ثبت سفارش</span><h1 class="av-page-title">سبد خرید شما</h1><p class="av-page-description">محصولات انتخاب‌شده را بررسی کن و در صورت نیاز تعداد آن‌ها را تغییر بده.</p></div><a href="{{ url('/shop') }}" class="av-btn av-btn-secondary">ادامه خرید <x-storefront.icon name="arrow-left" size="15"/></a></div></section>
 <section class="av-page-body"><div class="av-container">

@@ -4,6 +4,9 @@ use App\Http\Controllers\Admin\BlogPostController;
 use App\Http\Controllers\Admin\BrandController;
 use App\Http\Controllers\Admin\CallbackRequestController;
 use App\Http\Controllers\Admin\CategoryController;
+use App\Http\Controllers\Admin\CouponController;
+use App\Http\Controllers\Admin\ShippingMethodController;
+use App\Http\Controllers\Admin\StoreSettingController;
 use App\Http\Controllers\Admin\CustomerController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\MarketingSectionController;
@@ -24,6 +27,7 @@ use App\Http\Controllers\Storefront\ContentController;
 use App\Http\Controllers\Storefront\EmailVerificationController;
 use App\Http\Controllers\Storefront\HomeController;
 use App\Http\Controllers\Storefront\NewsletterController;
+use App\Http\Controllers\Storefront\SitemapController;
 use App\Http\Controllers\Storefront\ProductController as StoreProductController;
 use App\Http\Controllers\Storefront\WishlistController;
 use Illuminate\Support\Facades\Route;
@@ -59,6 +63,8 @@ Route::middleware('auth')->group(function (): void {
 */
 Route::name('storefront.')->group(function (): void {
     Route::get('/', HomeController::class)->name('home');
+    Route::get('/robots.txt', [SitemapController::class, 'robots'])->name('robots');
+    Route::get('/sitemap.xml', [SitemapController::class, 'sitemap'])->name('sitemap');
     Route::get('/shop', [CatalogController::class, 'shop'])->name('shop.index');
     Route::get('/search', [CatalogController::class, 'search'])->name('search');
     Route::get('/categories', [CatalogController::class, 'categories'])->name('categories.index');
@@ -137,6 +143,10 @@ Route::middleware(['auth', 'store.admin'])->prefix('admin')->name('admin.')->gro
     Route::resource('products', ProductController::class)->except(['show']);
     Route::resource('categories', CategoryController::class)->except(['show']);
     Route::resource('brands', BrandController::class)->except(['show']);
+    Route::resource('coupons', CouponController::class)->except(['show']);
+    Route::resource('shipping', ShippingMethodController::class)->except(['show'])->parameters(['shipping' => 'shippingMethod']);
+    Route::get('/settings', [StoreSettingController::class, 'edit'])->name('settings.edit');
+    Route::put('/settings', [StoreSettingController::class, 'update'])->name('settings.update');
     Route::get('/orders', [OrderController::class, 'index'])->name('orders.index');
     Route::get('/orders/{order}', [OrderController::class, 'show'])->name('orders.show');
     Route::patch('/orders/{order}', [OrderController::class, 'update'])->name('orders.update');

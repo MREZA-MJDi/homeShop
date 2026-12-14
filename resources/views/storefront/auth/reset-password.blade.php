@@ -1,8 +1,8 @@
 @extends('layouts.storefront')
-@section('title', 'تنظیم رمز عبور جدید | آوند')
+@section('title', 'تنظیم رمز عبور جدید | رزهوم')
 @section('content')
 <section class="av-auth-wrap"><div class="av-auth-card av-surface">
-    <a class="av-auth-brand" href="{{ url('/') }}"><span class="av-brand-mark"><x-storefront.icon name="logo" size="30"/></span><span class="av-brand-name"><strong>آوند</strong><small>خانه‌ای برای زندگی بهتر</small></span></a>
+    <a class="av-auth-brand" href="{{ url('/') }}"><span class="av-brand-mark"><x-storefront.icon name="logo" size="30"/></span><span class="av-brand-name"><strong>رزهوم</strong><small>خانه‌ای برای زندگی بهتر</small></span></a>
     <h1>تنظیم رمز عبور جدید</h1><p>برای امنیت حساب، یک رمز عبور تازه و غیرقابل حدس انتخاب کن.</p>
     <form class="av-auth-form" action="{{ url('/password/reset') }}" method="POST">@csrf
         <input type="hidden" name="token" value="{{ $token }}">

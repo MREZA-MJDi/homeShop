@@ -3,13 +3,13 @@
         <div class="av-footer-grid">
             <div class="av-footer-about">
                 <a class="av-brand" href="{{ url('/') }}" aria-label="صفحه اصلی رزهوم">
-                    <span class="av-brand-mark"><x-storefront.icon name="rozhome" size="30" /></span>
+                    <span class="av-brand-mark"><x-storefront.icon name="logo" size="30" /></span>
                     <span class="av-brand-name"><strong>{{ config('app.store_name', 'رزهوم') }}</strong><small>خانه، با سلیقه تو</small></span>
                 </a>
                 <p>انتخاب‌هایی کاربردی و خوش‌ساخت برای خانه؛ از آشپزخانه و لوازم برقی تا جزئیات کوچک دکور.</p>
                 <div class="av-socials">
-                    @if(config('storefront.social.instagram'))<a href="{{ config('storefront.social.instagram') }}" aria-label="اینستاگرام"><x-storefront.icon name="instagram" size="16" /></a>@endif
-                    @if(config('storefront.social.telegram'))<a href="{{ config('storefront.social.telegram') }}" aria-label="تلگرام"><x-storefront.icon name="send" size="16" /></a>@endif
+                    @if(\App\Models\StoreSetting::value('instagram_url', config('storefront.social.instagram')))<a href="{{ \App\Models\StoreSetting::value('instagram_url', config('storefront.social.instagram')) }}" aria-label="اینستاگرام"><x-storefront.icon name="instagram" size="16" /></a>@endif
+                    @if(\App\Models\StoreSetting::value('telegram_url', config('storefront.social.telegram')))<a href="{{ \App\Models\StoreSetting::value('telegram_url', config('storefront.social.telegram')) }}" aria-label="تلگرام"><x-storefront.icon name="send" size="16" /></a>@endif
                 </div>
             </div>
             <div>
@@ -34,9 +34,9 @@
             </div>
             <div class="av-footer-contact">
                 <h3 class="av-footer-title">ارتباط با رزهوم</h3>
-                @if(config('storefront.contact.phone'))<p>تلفن: {{ config('storefront.contact.phone') }}</p>@endif
-                @if(config('storefront.contact.email'))<p>ایمیل: {{ config('storefront.contact.email') }}</p>@endif
-                @if(config('storefront.contact.address'))<p>{{ config('storefront.contact.address') }}</p>@endif
+                @if(\App\Models\StoreSetting::value('contact_phone', config('storefront.contact.phone')))<p>تلفن: {{ \App\Models\StoreSetting::value('contact_phone', config('storefront.contact.phone')) }}</p>@endif
+                @if(\App\Models\StoreSetting::value('contact_email', config('storefront.contact.email')))<p>ایمیل: {{ \App\Models\StoreSetting::value('contact_email', config('storefront.contact.email')) }}</p>@endif
+                @if(\App\Models\StoreSetting::value('contact_address', config('storefront.contact.address')))<p>{{ \App\Models\StoreSetting::value('contact_address', config('storefront.contact.address')) }}</p>@endif
                 <a class="av-text-link" href="{{ url('/contact') }}">تماس با پشتیبانی <x-storefront.icon name="arrow-left" size="14" /></a>
             </div>
         </div>

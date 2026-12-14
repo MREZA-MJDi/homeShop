@@ -2,7 +2,7 @@
 @section('title', 'ورود به حساب کاربری | رزهوم')
 @section('content')
 <section class="av-auth-wrap"><div class="av-auth-card av-surface">
-    <a class="av-auth-brand" href="{{ url('/') }}"><span class="av-brand-mark"><x-storefront.icon name="rozhome" size="30"/></span><span class="av-brand-name"><strong>رزهوم</strong><small>خانه، با سلیقه تو</small></span></a>
+    <a class="av-auth-brand" href="{{ url('/') }}"><span class="av-brand-mark"><x-storefront.icon name="logo" size="30"/></span><span class="av-brand-name"><strong>رزهوم</strong><small>خانه، با سلیقه تو</small></span></a>
     <h1>خوش برگشتی</h1><p>برای مشاهده سفارش‌ها و ادامه خرید، وارد حساب کاربری خودت شو.</p>
     <form class="av-auth-form" action="{{ url('/login') }}" method="POST">@csrf
         <div class="av-field"><label class="av-label" for="login">شماره موبایل یا ایمیل</label><input class="av-input" id="login" name="login" value="{{ old('login') }}" autocomplete="username" required autofocus>@error('login')<small class="av-field__error">{{ $message }}</small>@enderror</div>

@@ -10,7 +10,7 @@ use Illuminate\Database\Eloquent\Builder;
 class Product extends Model
 {
     protected $fillable = [
-        'category_id', 'brand_id', 'name', 'slug', 'sku', 'short_description', 'description_html',
+        'category_id', 'brand_id', 'name', 'slug', 'sku', 'short_description', 'description_html', 'seo_title', 'seo_description',
         'image_path', 'gallery', 'highlights', 'variants', 'specifications', 'price',
         'compare_at_price', 'stock', 'is_featured', 'is_active', 'published_at',
     ];

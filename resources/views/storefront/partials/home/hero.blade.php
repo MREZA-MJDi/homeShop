@@ -1,17 +1,16 @@
-<section class="av-hero" id="home" aria-label="معرفی فروشگاه" tabindex="-1">
-    <img class="av-hero-image" data-hero-image src="{{ Vite::asset('resources/images/storefront/hero-kitchen.webp') }}" alt="چیدمان ظروف، قابلمه‌ها و ابزار آشپزی روی پس‌زمینه‌ی فیروزه‌ای" fetchpriority="high">
-    <div class="av-hero-content">
-        <div class="av-hero-copy">
-            <span class="av-eyebrow">برای خانه‌ای که دوستش دارید</span>
-            <h1>انتخاب‌های سنجیده، <em>خانه‌ای دلنشین‌تر</em></h1>
-            <p class="av-hero-desc">از ابزارهای آشپزی تا لوازم برقی و جزئیات دکور؛ برای هر گوشه‌ی خانه انتخاب‌هایی کاربردی، خوش‌ساخت و ماندگار پیدا کنید.</p>
-            <div class="av-hero-actions">
-                <a class="av-btn av-btn-primary" href="{{ url('/shop') }}">دیدن محصولات <x-storefront.icon name="arrow-left" size="16" /></a>
-                <a class="av-btn av-btn-ghost" href="{{ url('/categories') }}">کاوش دسته‌بندی‌ها</a>
-            </div>
-            <div class="av-hero-note">کیفیت انتخاب، در جزئیات پیداست</div>
+<section class="rz-home-hero" id="home" aria-label="معرفی فروشگاه">
+    <div class="rz-home-hero__copy">
+        <span class="rz-home-hero__kicker">اشیای خانه، با نگاه دقیق‌تر</span>
+        <h1 class="rz-home-hero__title">خانه از انتخاب‌های کوچک ساخته می‌شود.<em>انتخابی که می‌ماند.</em></h1>
+        <p class="rz-home-hero__description">از ابزارهای آشپزی تا ظروف پذیرایی و جزئیات دکور؛ مجموعه‌ای سنجیده از وسایلی که زیبایی را با کارایی روزمره همراه می‌کنند.</p>
+        <div class="rz-home-hero__actions">
+            <a class="av-btn av-btn-primary" href="{{ route('storefront.shop.index') }}">ورود به مجموعه <x-storefront.icon name="arrow-left" size="16" /></a>
+            <a class="av-btn av-btn-ghost" href="{{ route('storefront.categories.index') }}">مرور دسته‌ها</a>
         </div>
+        <span class="rz-home-hero__index">REZHOME — OBJECTS FOR EVERYDAY LIVING / 01</span>
     </div>
-    <div class="av-hero-stamp" aria-hidden="true"><div><strong>AVAND</strong><span>CURATED FOR HOME</span><small>انتخاب‌های ماندگار</small></div></div>
-    <a class="av-hero-scroll" href="#categories"><span>کشف بیشتر</span><span class="av-scroll-line"></span></a>
+    <div class="rz-home-hero__visual">
+        <img data-hero-image src="{{ Vite::asset('resources/images/storefront/hero-kitchen.webp') }}" alt="چیدمان منتخب ظروف و ابزار آشپزخانه برای خانه" fetchpriority="high">
+        <div class="rz-home-hero__visual-note"><strong>01</strong><span>منتخب برای زندگی روزمره</span></div>
+    </div>
 </section>

@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Admin\Concerns\AuthorizesStoreAdmin;
 use App\Http\Controllers\Controller;
 use App\Models\BlogPost;
+use App\Support\Storefront\HtmlSanitizer;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -86,6 +87,8 @@ class BlogPostController extends Controller
             'title' => ['required', 'string', 'max:220'],
             'slug' => ['nullable', 'string', 'max:240', Rule::unique('blog_posts', 'slug')->ignore($post?->id)],
             'excerpt' => ['nullable', 'string', 'max:500'],
+            'seo_title' => ['nullable', 'string', 'max:180'],
+            'seo_description' => ['nullable', 'string', 'max:320'],
             'body_html' => ['required', 'string', 'max:100000'],
             'cover' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
             'is_published' => ['nullable', 'boolean'],
@@ -94,6 +97,7 @@ class BlogPostController extends Controller
 
         $slug = Str::slug((string) ($data['slug'] ?? ''));
         $data['slug'] = $slug !== '' ? $slug : ($post?->slug ?: 'article-'.Str::lower(Str::random(8)));
+        $data['body_html'] = HtmlSanitizer::clean($data['body_html'] ?? null);
         $data['is_published'] = $request->boolean('is_published');
         $data['published_at'] = $data['is_published'] ? ($data['published_at'] ?? $post?->published_at ?? now()) : null;
 

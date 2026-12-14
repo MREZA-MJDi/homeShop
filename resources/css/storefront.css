@@ -7,6 +7,7 @@
 @import './storefront/responsive-refinements.css';
 @import './storefront/pages.css';
 @import './storefront/experience-system.css';
+@import './storefront/rezhome-editorial.css';
 
 /* Inner pages keep a true sticky header: it stays in document flow and never jumps on scroll. */
 .av-site-header--inner {

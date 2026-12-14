@@ -6,7 +6,7 @@
 <label class="grid gap-1 text-sm font-semibold">نام برند<input required name="name" value="{{ old('name',$brand->name) }}" class="rounded-xl border-slate-300 font-normal"></label>
 <label class="grid gap-1 text-sm font-semibold">نامک (لاتین)<input required name="slug" value="{{ old('slug',$brand->slug) }}" dir="ltr" class="rounded-xl border-slate-300 font-normal"></label>
 <label class="grid gap-1 text-sm font-semibold md:col-span-2">توضیحات<textarea name="description" rows="3" class="rounded-xl border-slate-300 font-normal">{{ old('description',$brand->description) }}</textarea></label>
-<label class="grid gap-1 text-sm font-semibold">لوگو<input type="file" name="logo" accept="image/jpeg,image/png,image/webp" class="rounded-xl border border-slate-300 p-2 font-normal">@if($brand->logo_path)<span class="text-xs text-slate-500">{{ $brand->logo_path }}</span>@endif</label>
+<label class="grid gap-1 text-sm font-semibold">لوگو<input type="file" name="logo" accept="image/jpeg,image/png,image/webp" class="rounded-xl border border-slate-300 p-2 font-normal">@if($brand->logo_path)<img src="{{ asset('storage/'.$brand->logo_path) }}" alt="لوگوی برند" class="mt-2 h-20 w-20 object-contain">@endif</label>
 <label class="flex items-center gap-2 text-sm"><input type="checkbox" name="is_active" value="1" @checked(old('is_active',$brand->is_active ?? true))> برند فعال باشد</label>
 <div class="md:col-span-2"><button class="rounded-xl bg-teal-800 px-6 py-3 font-bold text-white">ذخیره برند</button></div></form>
 @endsection

@@ -9,6 +9,7 @@ use App\Models\ShippingMethod;
 use App\Services\Storefront\CartService;
 use App\Services\Storefront\CheckoutService;
 use App\Support\Storefront\PhoneNumber;
+use App\Support\Storefront\PaymentMethods;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\View\View;
@@ -22,14 +23,14 @@ class CheckoutController extends Controller
             return redirect()->route('storefront.cart.index')->with('error', 'برای ادامه، ابتدا محصولی به سبد خرید اضافه کن.');
         }
 
-        $shippingMethods = ShippingMethod::query()->active()->get();
+        $shippingMethods = ShippingMethod::query()->active()->whereNotNull('price')->get();
         $selectedShipping = $shippingMethods->first();
         $summary = $cart->summary();
         $summary['shipping'] = (int) ($selectedShipping?->price ?? 0);
-        $summary['shipping_label'] = $selectedShipping?->price_label ?? 'روش ارسال هنوز تنظیم نشده است';
+        $summary['shipping_label'] = $selectedShipping?->price_label ?? 'روش ارسال با تعرفه معتبر هنوز تنظیم نشده است';
         $summary['total'] = max(0, $summary['subtotal'] - $summary['discount']) + $summary['shipping'];
 
-        $paymentMethods = collect(config('storefront.payment_methods', []))->filter(fn ($method) => (bool) ($method['enabled'] ?? false))->values();
+        $paymentMethods = PaymentMethods::enabled();
         $addresses = Auth::check() ? CustomerAddress::query()->where('user_id', Auth::id())->orderByDesc('is_default')->latest()->get() : collect();
 
         return view('storefront.checkout.index', [

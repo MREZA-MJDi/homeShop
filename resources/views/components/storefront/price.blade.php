@@ -12,6 +12,6 @@
     };
 @endphp
 <div {{ $attributes->class(['av-price', 'av-price--'.$size]) }}>
-    @if($compareAt && $compareAt > $value)<del>{{ $formatPrice($compareAt) }} {{ $unit }}</del>@endif
-    <strong>{{ $formatPrice($value) }} <small>{{ $unit }}</small></strong>
+    @if($compareAt && $compareAt > $value)<del data-compare-value="{{ (int) $compareAt }}">{{ $formatPrice($compareAt) }} {{ $unit }}</del>@endif
+    <strong data-price-value="{{ (int) $value }}">{{ $formatPrice($value) }} <small>{{ $unit }}</small></strong>
 </div>

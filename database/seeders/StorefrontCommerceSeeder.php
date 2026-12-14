@@ -26,7 +26,7 @@ class StorefrontCommerceSeeder extends Seeder
         ]);
 
         // A clearly marked demo coupon for local checkout testing. Disable/change before production.
-        $coupon = Coupon::query()->firstOrNew(['code' => 'AVAND10']);
+        $coupon = Coupon::query()->firstOrNew(['code' => 'REZHOME10']);
         $this->createWhenMissing($coupon, [
             'type' => 'percent',
             'value' => 10,
@@ -36,7 +36,7 @@ class StorefrontCommerceSeeder extends Seeder
             'used_count' => 0,
             'starts_at' => Carbon::now()->subDay(),
             'expires_at' => Carbon::now()->addMonths(3),
-            'is_active' => true,
+            'is_active' => false,
         ]);
     }
 }

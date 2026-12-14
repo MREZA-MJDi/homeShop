@@ -1,5 +1,5 @@
 @extends('layouts.storefront')
-@section('title', !empty($address) ? 'ویرایش نشانی | آوند' : 'افزودن نشانی | آوند')
+@section('title', !empty($address) ? 'ویرایش نشانی | رزهوم' : 'افزودن نشانی | رزهوم')
 @section('content')
 <section class="av-page-hero"><div class="av-container"><x-storefront.breadcrumb :items="[['label'=>'حساب کاربری','url'=>url('/account')],['label'=>'نشانی‌ها','url'=>url('/account/addresses')],['label'=>!empty($address)?'ویرایش نشانی':'افزودن نشانی']]"/><span class="av-page-kicker">مدیریت نشانی</span><h1 class="av-page-title">{{ !empty($address) ? 'ویرایش نشانی' : 'ثبت نشانی جدید' }}</h1></div></section>
 <section class="av-page-body"><div class="av-container av-account-layout">@include('storefront.account.partials.sidebar')<form class="av-surface av-checkout-section" method="POST" action="{{ !empty($address) ? url('/account/addresses/'.data_get($address,'id')) : url('/account/addresses') }}">@csrf @if(!empty($address))@method('PUT')@endif

@@ -1,5 +1,5 @@
 @extends('layouts.storefront')
-@section('title', 'نتایج جستجو | آوند')
+@section('title', 'نتایج جستجو | رزهوم')
 @section('content')
     @include('storefront.shop.listing', [
         'pageTitle' => 'نتایج جستجو',
