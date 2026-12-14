@@ -53,7 +53,8 @@ class ProductController extends Controller
 
         $data = $this->validatedData($request);
         $data['image_path'] = $request->file('image')?->store('products', 'public');
-        unset($data['image']);
+        $data['gallery'] = $this->storeGallery($request);
+        unset($data['image'], $data['gallery_images'], $data['remove_gallery'], $data['highlights_text'], $data['variants_json'], $data['specifications_json']);
 
         Product::query()->create($data);
 
@@ -76,15 +77,17 @@ class ProductController extends Controller
         $this->authorizeStoreAdmin();
 
         $data = $this->validatedData($request, $product);
+        $oldImage = $product->image_path;
         if ($request->hasFile('image')) {
-            if ($product->image_path) {
-                Storage::disk('public')->delete($product->image_path);
-            }
             $data['image_path'] = $request->file('image')->store('products', 'public');
         }
-        unset($data['image']);
+        $data['gallery'] = $this->storeGallery($request, (array) ($product->gallery ?? []));
+        unset($data['image'], $data['gallery_images'], $data['remove_gallery'], $data['highlights_text'], $data['variants_json'], $data['specifications_json']);
 
         $product->update($data);
+        if ($request->hasFile('image') && $oldImage) {
+            Storage::disk('public')->delete($oldImage);
+        }
 
         return redirect()->route('admin.products.index')->with('success', 'اطلاعات محصول به‌روزرسانی شد.');
     }
@@ -116,6 +119,13 @@ class ProductController extends Controller
             'compare_at_price' => ['nullable', 'integer', 'min:0', 'gt:price'],
             'stock' => ['required', 'integer', 'min:0'],
             'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
+            'gallery_images' => ['nullable', 'array', 'max:8'],
+            'gallery_images.*' => ['image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
+            'remove_gallery' => ['nullable', 'array'],
+            'remove_gallery.*' => ['string', 'max:255'],
+            'highlights_text' => ['nullable', 'string', 'max:5000'],
+            'variants_json' => ['nullable', 'string', 'max:12000'],
+            'specifications_json' => ['nullable', 'string', 'max:12000'],
             'is_active' => ['nullable', 'boolean'],
             'is_featured' => ['nullable', 'boolean'],
         ]);
@@ -125,10 +135,55 @@ class ProductController extends Controller
             ? $normalizedSlug
             : ($product?->slug ?: 'product-'.Str::lower(Str::random(8)));
         $data['description_html'] = HtmlSanitizer::clean($data['description_html'] ?? null);
+        $data['highlights'] = collect(preg_split('/\\r\\n|\\r|\\n/', (string) ($data['highlights_text'] ?? '')))->map(fn ($value) => trim($value))->filter()->values()->all();
+        $data['variants'] = $this->decodeJsonList($data['variants_json'] ?? null, 'variants_json', ['id', 'label']);
+        $data['specifications'] = $this->decodeJsonList($data['specifications_json'] ?? null, 'specifications_json');
         $data['is_active'] = $request->boolean('is_active');
         $data['is_featured'] = $request->boolean('is_featured');
         $data['published_at'] = $data['is_active'] ? ($product?->published_at ?? now()) : null;
 
         return $data;
+    }
+
+    private function storeGallery(Request $request, array $existing = []): array
+    {
+        $remove = collect($request->input('remove_gallery', []));
+        foreach ($existing as $path) {
+            if ($remove->contains($path)) {
+                Storage::disk('public')->delete($path);
+            }
+        }
+
+        $gallery = collect($existing)->reject(fn ($path) => $remove->contains($path))->values();
+        foreach ($request->file('gallery_images', []) as $image) {
+            $gallery->push($image->store('products/gallery', 'public'));
+        }
+
+        return $gallery->take(8)->values()->all();
+    }
+
+    private function decodeJsonList(?string $json, string $field, array $requiredKeys = []): array
+    {
+        if (blank($json)) {
+            return [];
+        }
+
+        try {
+            $items = json_decode($json, true, 32, JSON_THROW_ON_ERROR);
+        } catch (\\JsonException) {
+            throw \\Illuminate\\Validation\\ValidationException::withMessages([$field => 'ساختار JSON معتبر نیست.']);
+        }
+
+        if (!is_array($items) || !array_is_list($items)) {
+            throw \\Illuminate\\Validation\\ValidationException::withMessages([$field => 'مقدار باید یک آرایه JSON باشد.']);
+        }
+
+        foreach ($items as $item) {
+            if (!is_array($item) || collect($requiredKeys)->contains(fn ($key) => blank($item[$key] ?? null))) {
+                throw \\Illuminate\\Validation\\ValidationException::withMessages([$field => 'ساختار هر ردیف کامل و معتبر نیست.']);
+            }
+        }
+
+        return $items;
     }
 }
