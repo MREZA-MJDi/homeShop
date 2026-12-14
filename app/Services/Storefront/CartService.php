@@ -23,11 +23,12 @@ class CartService
     {
         $this->assertPurchasable($product, $quantity);
         $variant = $this->resolveVariant($product, $variantId);
+        $availableStock = (int) data_get($variant, 'stock', $product->stock);
         $key = $this->itemKey($product->id, $variantId);
         $cart = $this->raw();
         $nextQuantity = (int) ($cart[$key]['quantity'] ?? 0) + $quantity;
 
-        if ($nextQuantity > $product->stock) {
+        if ($nextQuantity > $availableStock) {
             throw ValidationException::withMessages(['quantity' => 'تعداد درخواستی از موجودی کالا بیشتر است.']);
         }
 
@@ -50,7 +51,9 @@ class CartService
 
         $product = Product::published()->findOrFail($cart[$itemId]['product_id']);
         $this->assertPurchasable($product, $quantity);
-        if ($quantity > $product->stock) {
+        $variant = $this->resolveVariant($product, $cart[$itemId]['variant_id'] ?? null);
+        $availableStock = (int) data_get($variant, 'stock', $product->stock);
+        if ($quantity > $availableStock) {
             throw ValidationException::withMessages(['quantity' => 'تعداد درخواستی از موجودی کالا بیشتر است.']);
         }
 
@@ -91,8 +94,13 @@ class CartService
                 continue;
             }
 
-            $quantity = max(1, min((int) $line['quantity'], $product->stock));
-            $normalizedLine = array_merge($line, ['quantity' => $quantity]);
+            $variant = $this->resolveVariant($product, $line['variant_id'] ?? null);
+            $availableStock = (int) data_get($variant, 'stock', $product->stock);
+            if ($availableStock < 1) {
+                continue;
+            }
+            $quantity = max(1, min((int) $line['quantity'], $availableStock));
+            $normalizedLine = array_merge($line, ['quantity' => $quantity, 'variant_label' => data_get($variant, 'label', $line['variant_label'] ?? null)]);
             $validCart[$key] = $normalizedLine;
             $unitPrice = (int) $product->price;
             $items[] = [
