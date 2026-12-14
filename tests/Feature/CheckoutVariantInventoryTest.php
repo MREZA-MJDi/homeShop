@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Models\OrderItem;
 use App\Models\Product;
 use App\Models\ShippingMethod;
+use App\Models\StoreSetting;
 use App\Services\Storefront\CartService;
 use App\Services\Storefront\CheckoutService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -104,4 +105,38 @@ class CheckoutVariantInventoryTest extends TestCase
             ],
         ], $overrides));
     }
+
+    public function test_manual_transfer_instructions_are_snapshotted_on_order(): void
+    {
+        config(['storefront.payment_methods' => [
+            ['key' => 'cod', 'name' => 'پرداخت هنگام تحویل', 'enabled' => false],
+            ['key' => 'manual_transfer', 'name' => 'واریز بانکی', 'enabled' => false],
+        ]]);
+        StoreSetting::put('payment_manual_transfer_enabled', '1');
+        StoreSetting::put('payment_manual_transfer_instructions', 'شبا: IR000000000000000000000000');
+
+        $product = $this->product(['variants' => []]);
+        $shipping = ShippingMethod::query()->create([
+            'name' => 'ارسال تست',
+            'description' => 'روش آزمایشی',
+            'price' => 0,
+            'is_active' => true,
+            'sort_order' => 1,
+        ]);
+        app(CartService::class)->add($product, 1);
+
+        $order = app(CheckoutService::class)->place([
+            'shipping_method_id' => $shipping->id,
+            'payment_method' => 'manual_transfer',
+            'recipient_name' => 'مشتری تست',
+            'phone' => '09120000000',
+            'province' => 'تهران',
+            'city' => 'تهران',
+            'address' => 'نشانی تست',
+            'postal_code' => '1234567890',
+        ], null);
+
+        $this->assertSame('شبا: IR000000000000000000000000', $order->payment_instructions);
+    }
+
 }
