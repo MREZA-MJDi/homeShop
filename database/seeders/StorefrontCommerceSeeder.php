@@ -21,7 +21,7 @@ class StorefrontCommerceSeeder extends Seeder
             'price' => config('storefront.standard_shipping_price') === null || config('storefront.standard_shipping_price') === ''
                 ? null
                 : (int) config('storefront.standard_shipping_price'),
-            'is_active' => false,
+            'is_active' => true,
             'sort_order' => 1,
         ]);
 
@@ -36,7 +36,7 @@ class StorefrontCommerceSeeder extends Seeder
             'used_count' => 0,
             'starts_at' => Carbon::now()->subDay(),
             'expires_at' => Carbon::now()->addMonths(3),
-            'is_active' => true,
+            'is_active' => false,
         ]);
     }
 }
