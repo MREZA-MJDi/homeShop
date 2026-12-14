@@ -103,6 +103,9 @@ class ProductController extends Controller
         if ($product->image_path) {
             Storage::disk('public')->delete($product->image_path);
         }
+        foreach ((array) ($product->gallery ?? []) as $galleryImage) {
+            Storage::disk('public')->delete($galleryImage);
+        }
 
         $product->delete();
 
