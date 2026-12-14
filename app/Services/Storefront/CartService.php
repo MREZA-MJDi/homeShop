@@ -94,7 +94,11 @@ class CartService
                 continue;
             }
 
-            $variant = $this->resolveVariant($product, $line['variant_id'] ?? null);
+            try {
+                $variant = $this->resolveVariant($product, $line['variant_id'] ?? null);
+            } catch (ValidationException) {
+                continue;
+            }
             $availableStock = (int) data_get($variant, 'stock', $product->stock);
             if ($availableStock < 1) {
                 continue;
