@@ -122,7 +122,19 @@ class OrderController extends Controller
                     }
                     $product = Product::query()->whereKey($item->product_id)->lockForUpdate()->first();
                     if ($product) {
-                        $product->increment('stock', $item->quantity);
+                        $variants = $product->variants ?? [];
+                        if ($item->variant_id) {
+                            foreach ($variants as &$storedVariant) {
+                                if ((string) data_get($storedVariant, 'id') === (string) $item->variant_id && array_key_exists('stock', $storedVariant)) {
+                                    $storedVariant['stock'] = (int) $storedVariant['stock'] + $item->quantity;
+                                    break;
+                                }
+                            }
+                            unset($storedVariant);
+                        }
+                        $product->stock = (int) $product->stock + $item->quantity;
+                        $product->variants = $variants;
+                        $product->save();
                     }
                 }
 
