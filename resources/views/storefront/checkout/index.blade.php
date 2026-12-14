@@ -22,11 +22,11 @@
                 </section>
                 <section class="av-checkout-section">
                     <h2 class="av-checkout-section__head"><span><x-storefront.icon name="truck" size="16"/></span>روش ارسال</h2>
-                    <div class="av-form-grid">@forelse(($shippingMethods ?? []) as $method)<label class="av-choice-card"><input type="radio" name="shipping_method_id" value="{{ data_get($method,'id') }}" @checked($loop->first) required><span><strong>{{ data_get($method,'name') }}</strong><small>{{ data_get($method,'description') }} · {{ data_get($method,'price_label') }}</small></span></label>@empty<p class="av-muted av-small">روش‌های ارسال پس از اتصال تنظیمات فروشگاه نمایش داده می‌شوند.</p>@endforelse</div>
+                    <div class="av-form-grid">@forelse(($shippingMethods ?? []) as $method)<label class="av-choice-card"><input type="radio" name="shipping_method_id" value="{{ data_get($method,'id') }}" @checked($loop->first) required><span><strong>{{ data_get($method,'name') }}</strong><small>{{ data_get($method,'description') }} · {{ data_get($method,'price_label') }}</small></span></label>@empty<p class="av-muted av-small">هنوز روش ارسال فعال با تعرفه مشخص نشده است؛ فروشگاه باید ابتدا روش ارسال را تنظیم کند.</p>@endforelse</div>
                 </section>
                 <section class="av-checkout-section">
                     <h2 class="av-checkout-section__head"><span><x-storefront.icon name="credit-card" size="16"/></span>روش پرداخت</h2>
-                    <div class="av-form-grid">@forelse(($paymentMethods ?? []) as $method)<label class="av-choice-card"><input type="radio" name="payment_method" value="{{ data_get($method,'key') }}" @checked($loop->first) required><span><strong>{{ data_get($method,'name') }}</strong><small>{{ data_get($method,'description') }}</small></span></label>@empty<p class="av-muted av-small">در حال حاضر روش پرداخت فعالی برای فروشگاه تعریف نشده است.</p>@endforelse</div>
+                    <div class="av-form-grid">@forelse(($paymentMethods ?? []) as $method)<label class="av-choice-card"><input type="radio" name="payment_method" value="{{ data_get($method,'key') }}" @checked($loop->first) required><span><strong>{{ data_get($method,'name') }}</strong><small>{{ data_get($method,'description') }}</small></span></label>@empty<p class="av-muted av-small">در حال حاضر روش پرداخت فعالی برای فروشگاه تعریف نشده است؛ لطفاً با پشتیبانی تماس بگیر.</p>@endforelse</div>
                 </section>
                 <section class="av-checkout-section"><label class="av-label" for="customer_note">توضیحات سفارش (اختیاری)</label><textarea class="av-textarea" id="customer_note" name="customer_note" placeholder="نکته‌ای درباره زمان یا نحوه تحویل داری؟">{{ old('customer_note') }}</textarea></section>
             </div>
@@ -39,7 +39,7 @@
                     <div class="av-summary-line"><span>تخفیف</span><strong>{{ number_format(data_get($cartSummary,'discount',0)) }} تومان</strong></div>
                     <div class="av-summary-line"><span>ارسال</span><strong>{{ data_get($cartSummary,'shipping_label','محاسبه پس از انتخاب روش ارسال') }}</strong></div>
                     <div class="av-summary-total"><span>مبلغ نهایی</span><strong>{{ number_format(data_get($cartSummary,'total',data_get($cartSummary,'subtotal',0))) }} <small>تومان</small></strong></div>
-                    <button class="av-btn av-btn-primary av-btn-block" type="submit">ثبت و ادامه پرداخت <x-storefront.icon name="arrow-left" size="16"/></button>
+                    @if(count($shippingMethods) && count($paymentMethods))<button class="av-btn av-btn-primary av-btn-block" type="submit">ثبت سفارش <x-storefront.icon name="arrow-left" size="16"/></button>@else<button class="av-btn av-btn-primary av-btn-block" type="button" disabled>ثبت سفارش پس از تنظیم روش ارسال و پرداخت فعال می‌شود</button>@endif
                     <p class="av-summary-note"><x-storefront.icon name="shield-check" size="16"/>با ثبت سفارش، شرایط خرید و حریم خصوصی را می‌پذیری.</p>
                 </div>
             </aside>
