@@ -7,7 +7,7 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', \App\Models\StoreSetting::value('seo_title', 'رزهوم | انتخاب‌های سنجیده برای خانه'))</title>
     <meta name="description" content="@yield('meta_description', \App\Models\StoreSetting::value('seo_description', 'فروشگاه رزهوم؛ انتخاب‌های کاربردی و خوش‌ساخت برای خانه و آشپزخانه.'))">
-    <meta name="robots" content="{{ AppModelsStoreSetting::value('seo_index_enabled', '0') === '1' ? 'index,follow' : 'noindex,nofollow' }}">
+    <meta name="robots" content="{{ \App\Models\StoreSetting::value('seo_index_enabled', '0') === '1' ? 'index,follow' : 'noindex,nofollow' }}">
     @stack('meta')
     @vite(['resources/css/storefront.css', 'resources/js/storefront.js'])
     @stack('styles')
