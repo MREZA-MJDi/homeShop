@@ -37,10 +37,10 @@
                 <div class="av-product-spec-list">@foreach(data_get($product,'highlights') as $highlight)<div class="av-product-spec"><x-storefront.icon name="check-circle" size="16"/>{{ $highlight }}</div>@endforeach</div>
             @endif
             @if(!empty(data_get($product,'variants')))
-                <div class="av-product-variants"><strong class="av-label">انتخاب ویژگی</strong><div class="av-variant-list">@foreach(data_get($product,'variants') as $variant)<label class="av-variant"><input type="radio" name="variant_id" value="{{ data_get($variant,'id') }}" form="addProductForm" @checked($loop->first)><span>{{ data_get($variant,'label') }}</span></label>@endforeach</div></div>
+                <div class="av-product-variants"><strong class="av-label">انتخاب ویژگی</strong><div class="av-variant-list">@foreach(data_get($product,'variants') as $variant)<label class="av-variant"><input type="radio" name="variant_id" value="{{ data_get($variant,'id') }}" form="addProductForm" data-variant-price="{{ data_get($variant,'price', $productPrice) }}" data-variant-compare-at="{{ data_get($variant,'compare_at_price', data_get($product,'compare_at_price')) }}" data-variant-stock="{{ data_get($variant,'stock', data_get($product,'stock')) }}" @checked($loop->first)><span>{{ data_get($variant,'label') }}</span></label>@endforeach</div></div>
             @endif
             <div class="av-product-buybox">
-                <div class="av-product-buybox__top"><div><small class="av-muted">قیمت نهایی</small><x-storefront.price :value="$productPrice" :compare-at="data_get($product,'compare_at_price')" /></div><span class="av-muted av-small">{{ data_get($product,'shipping_note','هزینه ارسال در مرحله بعد محاسبه می‌شود.') }}</span></div>
+                <div class="av-product-buybox__top"><div><small class="av-muted">قیمت نهایی</small><div data-product-price><x-storefront.price :value="$productPrice" :compare-at="data_get($product,'compare_at_price')" /></div></div><span class="av-muted av-small">{{ data_get($product,'shipping_note','هزینه ارسال در مرحله بعد محاسبه می‌شود.') }}</span></div>
                 @if(data_get($product,'is_available',true))
                     <form id="addProductForm" method="POST" action="{{ url('/cart/items') }}" class="av-product-buybox__actions" data-cart-add-form>
                         @csrf<input type="hidden" name="product_id" value="{{ data_get($product,'id') }}">
@@ -85,3 +85,49 @@
     @endif
 </div></section>
 @endsection
+
+@push('scripts')
+<script>
+(function () {
+    const updateVariant = (option) => {
+        if (!option) return;
+        const root = document.querySelector('[data-product-price]');
+        const price = root?.querySelector('[data-price-value]');
+        const strong = price;
+        if (strong) {
+            const amount = Number(option.dataset.variantPrice || 0);
+            const unit = strong.querySelector('small')?.textContent || 'تومان';
+            strong.dataset.priceValue = String(amount);
+            strong.firstChild.textContent = new Intl.NumberFormat('fa-IR').format(amount) + ' ';
+            let compare = root.querySelector('[data-compare-value]');
+            const compareAmount = Number(option.dataset.variantCompareAt || 0);
+            if (compareAmount > amount) {
+                if (!compare) {
+                    compare = document.createElement('del');
+                    const priceBox = root.querySelector('.av-price');
+                    priceBox?.insertBefore(compare, strong);
+                }
+                compare.dataset.compareValue = String(compareAmount);
+                compare.textContent = new Intl.NumberFormat('fa-IR').format(compareAmount) + ' ' + unit;
+            } else {
+                compare?.remove();
+            }
+        }
+
+        const max = Math.max(0, Number(option.dataset.variantStock || 0));
+        const quantity = document.querySelector('#addProductForm input[name="quantity"]');
+        if (quantity) {
+            quantity.max = String(max);
+            quantity.value = max > 0 ? String(Math.min(Number(quantity.value || 1), max)) : '1';
+        }
+        const submit = document.querySelector('#addProductForm button[type="submit"]');
+        if (submit) submit.disabled = max < 1;
+    };
+
+    document.addEventListener('change', (event) => {
+        if (event.target.matches('input[name="variant_id"][data-variant-price]')) updateVariant(event.target);
+    });
+    updateVariant(document.querySelector('input[name="variant_id"][data-variant-price]:checked'));
+})();
+</script>
+@endpush
