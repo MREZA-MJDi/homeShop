@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Admin\Concerns\AuthorizesStoreAdmin;
 use App\Http\Controllers\Controller;
 use App\Models\StorePage;
+use App\Support\Storefront\HtmlSanitizer;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
@@ -78,6 +79,7 @@ class StorePageController extends Controller
         ]);
 
         $data['slug'] = Str::slug($data['slug']);
+        $data['body_html'] = HtmlSanitizer::clean($data['body_html'] ?? null);
         $data['is_published'] = $request->boolean('is_published');
 
         return $data;
