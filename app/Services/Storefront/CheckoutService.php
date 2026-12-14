@@ -41,12 +41,12 @@ class CheckoutService
                 if (!empty($line['variant_id']) && !$variant) {
                     throw ValidationException::withMessages(['cart' => 'یکی از ویژگی‌های انتخاب‌شده دیگر برای این محصول موجود نیست.']);
                 }
-                $availableStock = (int) data_get($variant, 'stock', $product->stock);
+                $availableStock = (int) (data_get($variant, 'stock') ?? $product->stock);
                 if ($quantity < 1 || $quantity > min($product->stock, $availableStock)) {
                     throw ValidationException::withMessages(['cart' => 'موجودی یکی از محصولات یا تنوع‌های آن تغییر کرده است. تعداد سبد خرید را بررسی کن.']);
                 }
 
-                $unitPrice = (int) data_get($variant, 'price', $product->price);
+                $unitPrice = (int) (data_get($variant, 'price') ?? $product->price);
                 $lineTotal = $unitPrice * $quantity;
                 $subtotal += $lineTotal;
                 $lines[] = ['product' => $product, 'line' => $line, 'variant' => $variant, 'quantity' => $quantity, 'unit_price' => $unitPrice, 'line_total' => $lineTotal];
