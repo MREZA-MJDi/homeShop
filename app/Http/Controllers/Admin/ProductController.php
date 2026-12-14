@@ -179,12 +179,12 @@ class ProductController extends Controller
         }
 
         if (!is_array($items) || !array_is_list($items)) {
-            throw \\Illuminate\\Validation\\ValidationException::withMessages([$field => 'مقدار باید یک آرایه JSON باشد.']);
+            throw \Illuminate\Validation\ValidationException::withMessages([$field => 'مقدار باید یک آرایه JSON باشد.']);
         }
 
         foreach ($items as $item) {
             if (!is_array($item) || collect($requiredKeys)->contains(fn ($key) => blank($item[$key] ?? null))) {
-                throw \\Illuminate\\Validation\\ValidationException::withMessages([$field => 'ساختار هر ردیف کامل و معتبر نیست.']);
+                throw \Illuminate\Validation\ValidationException::withMessages([$field => 'ساختار هر ردیف کامل و معتبر نیست.']);
             }
         }
 
