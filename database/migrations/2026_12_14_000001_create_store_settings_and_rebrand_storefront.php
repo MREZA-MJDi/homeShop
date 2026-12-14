@@ -34,6 +34,14 @@ return new class extends Migration {
             }
         }
 
+        if (Schema::hasTable('coupons') && DB::table('coupons')->where('code', 'AVAND10')->exists()) {
+            if (!DB::table('coupons')->where('code', 'REZHOME10')->exists()) {
+                DB::table('coupons')->where('code', 'AVAND10')->update(['code' => 'REZHOME10', 'is_active' => false]);
+            } else {
+                DB::table('coupons')->where('code', 'AVAND10')->update(['is_active' => false]);
+            }
+        }
+
         DB::table('store_settings')->insert([
             ['key' => 'seo_title', 'value' => 'رزهوم | انتخاب‌های سنجیده برای خانه', 'created_at' => now(), 'updated_at' => now()],
             ['key' => 'seo_description', 'value' => 'فروشگاه رزهوم؛ انتخاب‌های کاربردی و خوش‌ساخت برای خانه و آشپزخانه.', 'created_at' => now(), 'updated_at' => now()],
