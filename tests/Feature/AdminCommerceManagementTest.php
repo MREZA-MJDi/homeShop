@@ -203,4 +203,23 @@ class AdminCommerceManagementTest extends TestCase
         $response->assertSee(route('storefront.pages.show', $page->slug));
     }
 
+    public function test_admin_can_create_real_customer_testimonial(): void
+    {
+        $this->get(route('admin.testimonials.index'))->assertOk();
+        $this->post(route('admin.testimonials.store'), [
+            'customer_name' => 'مشتری واقعی',
+            'customer_label' => 'سفارش ظروف پذیرایی',
+            'body' => 'سفارش به‌موقع رسید و بسته‌بندی مناسب بود.',
+            'rating' => 5,
+            'sort_order' => 1,
+            'is_active' => '1',
+        ])->assertRedirect(route('admin.testimonials.index'));
+
+        $this->assertDatabaseHas('storefront_testimonials', [
+            'customer_name' => 'مشتری واقعی',
+            'is_demo' => false,
+            'is_active' => true,
+        ]);
+    }
+
 }
