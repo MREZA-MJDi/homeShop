@@ -50,6 +50,9 @@ body.av-storefront { background:var(--rz-paper); color:var(--rz-ink); }
 .av-btn-secondary { color:var(--rz-forest); border:1px solid var(--rz-line); background:transparent; }
 .av-category-card,.av-product-card,.av-surface,.av-panel,.av-content-surface,.av-article-card,.av-address-card,.av-contact-card { border-radius:2px; box-shadow:none; }
 .av-category-card { border-color:var(--rz-line); background:#f8f6f0; }
+.av-category-art { overflow:hidden; background:#e9e7dd; }
+.av-category-art img { width:100%; height:100%; object-fit:cover; transition:transform .5s ease; }
+.av-category-card:hover .av-category-art img { transform:scale(1.035); }
 .av-category-card:hover,.av-product-card:hover { border-color:#a9aa99; box-shadow:none; transform:translateY(-3px); }
 .av-product-card { border-color:var(--rz-line); background:#faf9f5; }
 .av-product-image { background:#e9e7dd; }
