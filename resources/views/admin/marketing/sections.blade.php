@@ -20,6 +20,9 @@
             <label class="grid gap-1 text-sm">متن دکمه / لینک<input name="button" value="{{ old('button', data_get($section->content,'button')) }}" class="rounded-lg border-slate-300"></label>
             <label class="grid gap-1 text-sm md:col-span-2">یادداشت کوتاه<input name="note" value="{{ old('note', data_get($section->content,'note')) }}" class="rounded-lg border-slate-300"></label>
             <label class="grid gap-1 text-sm">ترتیب نمایش<input type="number" min="0" max="65535" name="sort_order" value="{{ old('sort_order', $section->sort_order) }}" class="rounded-lg border-slate-300"></label>
+            @if($section->section_key === 'hero')
+            <label class="grid gap-2 text-sm font-bold md:col-span-2">تصویر اصلی Hero<input type="file" name="image" accept="image/jpeg,image/png,image/webp" class="border border-slate-300 p-3 font-normal">@if(data_get($section->content,'image'))<img src="{{ \Illuminate\Support\Facades\Storage::disk('public')->url(data_get($section->content,'image')) }}" alt="تصویر اصلی صفحه" class="mt-2 h-48 w-full object-cover object-center">@endif<small class="font-normal text-slate-500">تصویر افقی با کیفیت مناسب انتخاب کن؛ حداکثر ۵ مگابایت.</small></label>
+            @endif
             <div class="md:col-span-2">
                 <details class="border border-slate-200 bg-stone-50 p-3">
                     <summary class="cursor-pointer text-sm font-bold text-slate-700">تنظیمات پیشرفته این بخش (JSON)</summary>
