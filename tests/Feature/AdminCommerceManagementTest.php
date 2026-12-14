@@ -165,4 +165,42 @@ class AdminCommerceManagementTest extends TestCase
             ->assertSee('جزئیات ماندگار')
             ->assertSee('دیدن مجموعه');
     }
+    public function test_sitemap_includes_published_products_categories_articles_and_pages(): void
+    {
+        \App\Models\StoreSetting::put('seo_index_enabled', '1');
+        $product = \App\Models\Product::query()->create([
+            'name' => 'محصول نقشه',
+            'slug' => 'sitemap-product',
+            'price' => 100000,
+            'stock' => 4,
+            'is_active' => true,
+            'published_at' => now(),
+        ]);
+        $category = \App\Models\Category::query()->create([
+            'name' => 'دسته نقشه',
+            'slug' => 'sitemap-category',
+            'is_active' => true,
+            'sort_order' => 1,
+        ]);
+        $article = \App\Models\BlogPost::query()->create([
+            'title' => 'مقاله نقشه',
+            'slug' => 'sitemap-article',
+            'body_html' => '<p>متن</p>',
+            'is_published' => true,
+            'published_at' => now(),
+        ]);
+        $page = \App\Models\StorePage::query()->create([
+            'title' => 'صفحه نقشه',
+            'slug' => 'sitemap-page',
+            'body_html' => '<p>متن</p>',
+            'is_published' => true,
+        ]);
+
+        $response = $this->get(route('storefront.sitemap'))->assertOk();
+        $response->assertSee(route('storefront.products.show', $product->slug));
+        $response->assertSee(route('storefront.categories.show', $category->slug));
+        $response->assertSee(route('storefront.blog.show', $article->slug));
+        $response->assertSee(route('storefront.pages.show', $page->slug));
+    }
+
 }
