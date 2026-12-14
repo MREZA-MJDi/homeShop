@@ -106,7 +106,7 @@ class CartService
             $quantity = max(1, min((int) $line['quantity'], $availableStock));
             $normalizedLine = array_merge($line, ['quantity' => $quantity, 'variant_label' => data_get($variant, 'label', $line['variant_label'] ?? null)]);
             $validCart[$key] = $normalizedLine;
-            $unitPrice = (int) $product->price;
+            $unitPrice = (int) data_get($variant, 'price', $product->price);
             $items[] = [
                 'id' => $key,
                 'product_id' => $product->id,
