@@ -122,6 +122,8 @@ class ProductController extends Controller
             'brand_id' => ['nullable', 'integer', 'exists:brands,id'],
             'short_description' => ['nullable', 'string', 'max:500'],
             'description_html' => ['nullable', 'string', 'max:50000'],
+            'seo_title' => ['nullable', 'string', 'max:180'],
+            'seo_description' => ['nullable', 'string', 'max:320'],
             'price' => ['required', 'integer', 'min:0'],
             'compare_at_price' => ['nullable', 'integer', 'min:0', 'gt:price'],
             'stock' => ['required', 'integer', 'min:0'],
