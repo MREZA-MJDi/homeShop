@@ -37,13 +37,19 @@ class CheckoutService
                 if (!$product || !$product->is_active || ($product->published_at && $product->published_at->isFuture())) {
                     throw ValidationException::withMessages(['cart' => 'یکی از محصولات سبد دیگر قابل سفارش نیست. سبد خرید را بازبینی کن.']);
                 }
-                if ($quantity < 1 || $quantity > $product->stock) {
-                    throw ValidationException::withMessages(['cart' => 'موجودی یکی از محصولات تغییر کرده است. تعداد سبد خرید را بررسی کن.']);
+                $variant = collect($product->variants ?? [])->first(fn ($variant) => (string) data_get($variant, 'id') === (string) ($line['variant_id'] ?? ''));
+                if (!empty($line['variant_id']) && !$variant) {
+                    throw ValidationException::withMessages(['cart' => 'یکی از ویژگی‌های انتخاب‌شده دیگر برای این محصول موجود نیست.']);
+                }
+                $availableStock = (int) data_get($variant, 'stock', $product->stock);
+                if ($quantity < 1 || $quantity > min($product->stock, $availableStock)) {
+                    throw ValidationException::withMessages(['cart' => 'موجودی یکی از محصولات یا تنوع‌های آن تغییر کرده است. تعداد سبد خرید را بررسی کن.']);
                 }
 
-                $lineTotal = ((int) $product->price) * $quantity;
+                $unitPrice = (int) data_get($variant, 'price', $product->price);
+                $lineTotal = $unitPrice * $quantity;
                 $subtotal += $lineTotal;
-                $lines[] = ['product' => $product, 'line' => $line, 'quantity' => $quantity, 'line_total' => $lineTotal];
+                $lines[] = ['product' => $product, 'line' => $line, 'variant' => $variant, 'quantity' => $quantity, 'unit_price' => $unitPrice, 'line_total' => $lineTotal];
             }
 
             $shipping = ShippingMethod::query()->active()->whereKey($data['shipping_method_id'])->lockForUpdate()->first();
@@ -109,7 +115,7 @@ class CheckoutService
             foreach ($lines as $item) {
                 /** @var Product $product */
                 $product = $item['product'];
-                $variant = collect($product->variants ?? [])->first(fn ($variant) => (string) data_get($variant, 'id') === (string) ($item['line']['variant_id'] ?? ''));
+                $variant = $item['variant'];
                 OrderItem::query()->create([
                     'order_id' => $order->id,
                     'product_id' => $product->id,
@@ -120,10 +126,22 @@ class CheckoutService
                     'variant_id' => $item['line']['variant_id'] ?? null,
                     'variant_label' => data_get($variant, 'label', $item['line']['variant_label'] ?? null),
                     'quantity' => $item['quantity'],
-                    'unit_price' => $product->price,
+                    'unit_price' => $item['unit_price'],
                     'line_total' => $item['line_total'],
                 ]);
-                $product->decrement('stock', $item['quantity']);
+                $variants = $product->variants ?? [];
+                if ($variant && array_key_exists('stock', $variant)) {
+                    foreach ($variants as &$storedVariant) {
+                        if ((string) data_get($storedVariant, 'id') === (string) data_get($variant, 'id')) {
+                            $storedVariant['stock'] = max(0, (int) $storedVariant['stock'] - $item['quantity']);
+                            break;
+                        }
+                    }
+                    unset($storedVariant);
+                }
+                $product->stock = max(0, $product->stock - $item['quantity']);
+                $product->variants = $variants;
+                $product->save();
             }
 
             if ($coupon) {
