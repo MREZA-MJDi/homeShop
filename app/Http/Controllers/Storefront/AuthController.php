@@ -51,6 +51,11 @@ class AuthController extends Controller
                 ->with('success', 'با موفقیت وارد پنل مدیریت رزهوم شدی.');
         }
 
+        $intendedPath = parse_url((string) $request->session()->get('url.intended'), PHP_URL_PATH);
+        if (is_string($intendedPath) && str_starts_with($intendedPath, '/admin')) {
+            $request->session()->forget('url.intended');
+        }
+
         return redirect()->intended(route('storefront.account.index'))
             ->with('success', 'با موفقیت وارد حساب کاربری شدی.');
     }
