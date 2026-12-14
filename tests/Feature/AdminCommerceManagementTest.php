@@ -222,4 +222,35 @@ class AdminCommerceManagementTest extends TestCase
         ]);
     }
 
+    public function test_admin_can_upload_and_publish_homepage_hero_image(): void
+    {
+        \Illuminate\Support\Facades\Storage::fake('public');
+        $section = StorefrontSection::query()->create([
+            'section_key' => 'hero',
+            'eyebrow' => 'خانه',
+            'title' => 'انتخاب',
+            'description' => 'توضیح',
+            'content' => [],
+            'sort_order' => 1,
+            'is_active' => true,
+        ]);
+
+        $this->patch(route('admin.marketing.sections.update', $section), [
+            'eyebrow' => 'خانه با نگاه تازه',
+            'title' => 'انتخاب‌های سنجیده',
+            'description' => 'تصویر و متن مدیریت‌پذیر',
+            'headline_emphasis' => 'برای زندگی روزمره',
+            'primary_label' => 'دیدن محصولات',
+            'secondary_label' => 'دسته‌ها',
+            'sort_order' => 1,
+            'is_active' => '1',
+            'image' => \Illuminate\Http\UploadedFile::fake()->image('hero.jpg'),
+        ])->assertRedirect();
+
+        $section->refresh();
+        $this->assertNotEmpty(data_get($section->content, 'image'));
+        \Illuminate\Support\Facades\Storage::disk('public')->assertExists(data_get($section->content, 'image'));
+        $this->get(route('storefront.home'))->assertOk()->assertSee('برای زندگی روزمره');
+    }
+
 }
