@@ -135,7 +135,7 @@ class ProductController extends Controller
             ? $normalizedSlug
             : ($product?->slug ?: 'product-'.Str::lower(Str::random(8)));
         $data['description_html'] = HtmlSanitizer::clean($data['description_html'] ?? null);
-        $data['highlights'] = collect(preg_split('/\\r\\n|\\r|\\n/', (string) ($data['highlights_text'] ?? '')))->map(fn ($value) => trim($value))->filter()->values()->all();
+        $data['highlights'] = collect(preg_split('/\r\n|\r|\n/', (string) ($data['highlights_text'] ?? '')))->map(fn ($value) => trim($value))->filter()->values()->all();
         $data['variants'] = $this->decodeJsonList($data['variants_json'] ?? null, 'variants_json', ['id', 'label']);
         $data['specifications'] = $this->decodeJsonList($data['specifications_json'] ?? null, 'specifications_json');
         $data['is_active'] = $request->boolean('is_active');
@@ -155,7 +155,11 @@ class ProductController extends Controller
         }
 
         $gallery = collect($existing)->reject(fn ($path) => $remove->contains($path))->values();
-        foreach ($request->file('gallery_images', []) as $image) {
+        $uploads = $request->file('gallery_images', []);
+        if ($gallery->count() + count($uploads) > 8) {
+            throw \Illuminate\Validation\ValidationException::withMessages(['gallery_images' => 'گالری هر محصول حداکثر ۸ تصویر دارد.']);
+        }
+        foreach ($uploads as $image) {
             $gallery->push($image->store('products/gallery', 'public'));
         }
 
@@ -170,8 +174,8 @@ class ProductController extends Controller
 
         try {
             $items = json_decode($json, true, 32, JSON_THROW_ON_ERROR);
-        } catch (\\JsonException) {
-            throw \\Illuminate\\Validation\\ValidationException::withMessages([$field => 'ساختار JSON معتبر نیست.']);
+        } catch (\JsonException) {
+            throw \Illuminate\Validation\ValidationException::withMessages([$field => 'ساختار JSON معتبر نیست.']);
         }
 
         if (!is_array($items) || !array_is_list($items)) {
