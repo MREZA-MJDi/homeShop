@@ -1,5 +1,5 @@
 @extends('layouts.storefront')
-@section('title', 'تکمیل سفارش | آوند')
+@section('title', 'تکمیل سفارش | رزهوم')
 @section('content')
 <section class="av-page-hero"><div class="av-container"><x-storefront.breadcrumb :items="[['label'=>'سبد خرید','url'=>url('/cart')],['label'=>'تکمیل سفارش']]"/><span class="av-page-kicker">یک قدم تا نهایی‌شدن خرید</span><h1 class="av-page-title">تکمیل سفارش</h1><p class="av-page-description">اطلاعات گیرنده، روش ارسال و پرداخت را بررسی و تکمیل کن.</p></div></section>
 <section class="av-page-body"><div class="av-container">
@@ -26,7 +26,7 @@
                 </section>
                 <section class="av-checkout-section">
                     <h2 class="av-checkout-section__head"><span><x-storefront.icon name="credit-card" size="16"/></span>روش پرداخت</h2>
-                    <div class="av-form-grid">@forelse(($paymentMethods ?? []) as $method)<label class="av-choice-card"><input type="radio" name="payment_method" value="{{ data_get($method,'key') }}" @checked($loop->first) required><span><strong>{{ data_get($method,'name') }}</strong><small>{{ data_get($method,'description') }}</small></span></label>@empty<p class="av-muted av-small">روش‌های پرداخت پس از اتصال درگاه فروشگاه نمایش داده می‌شوند.</p>@endforelse</div>
+                    <div class="av-form-grid">@forelse(($paymentMethods ?? []) as $method)<label class="av-choice-card"><input type="radio" name="payment_method" value="{{ data_get($method,'key') }}" @checked($loop->first) required><span><strong>{{ data_get($method,'name') }}</strong><small>{{ data_get($method,'description') }}</small></span></label>@empty<p class="av-muted av-small">در حال حاضر روش پرداخت فعالی برای فروشگاه تعریف نشده است.</p>@endforelse</div>
                 </section>
                 <section class="av-checkout-section"><label class="av-label" for="customer_note">توضیحات سفارش (اختیاری)</label><textarea class="av-textarea" id="customer_note" name="customer_note" placeholder="نکته‌ای درباره زمان یا نحوه تحویل داری؟">{{ old('customer_note') }}</textarea></section>
             </div>
