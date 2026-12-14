@@ -41,7 +41,7 @@ class SitemapController extends Controller
             ['loc' => route('storefront.pages.privacy'), 'lastmod' => now()],
         ]);
 
-        Product::query()->published()->select(['slug', 'updated_at'])->chunkById(500, function ($records) use ($urls): void {
+        Product::query()->published()->select(['id', 'slug', 'updated_at'])->chunkById(500, function ($records) use ($urls): void {
             foreach ($records as $record) {
                 $urls->push(['loc' => route('storefront.products.show', $record->slug), 'lastmod' => $record->updated_at ?? now()]);
             }
