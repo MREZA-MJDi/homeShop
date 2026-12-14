@@ -87,20 +87,21 @@ class CartService
 
         foreach ($raw as $key => $line) {
             $product = $products->get((int) $line['product_id']);
-            if (!$product) {
+            if (!$product || $product->stock < 1) {
                 continue;
             }
 
-            $quantity = max(1, min((int) $line['quantity'], max(1, $product->stock)));
-            $validCart[$key] = $line;
+            $quantity = max(1, min((int) $line['quantity'], $product->stock));
+            $normalizedLine = array_merge($line, ['quantity' => $quantity]);
+            $validCart[$key] = $normalizedLine;
             $unitPrice = (int) $product->price;
             $items[] = [
                 'id' => $key,
                 'product_id' => $product->id,
-                'product' => array_merge($this->presenter->card($product), ['variant_label' => $line['variant_label'] ?? null]),
+                'product' => array_merge($this->presenter->card($product), ['variant_label' => $normalizedLine['variant_label'] ?? null]),
                 'quantity' => $quantity,
-                'variant_id' => $line['variant_id'] ?? null,
-                'variant_label' => $line['variant_label'] ?? null,
+                'variant_id' => $normalizedLine['variant_id'] ?? null,
+                'variant_label' => $normalizedLine['variant_label'] ?? null,
                 'unit_price' => $unitPrice,
                 'line_total' => $unitPrice * $quantity,
             ];
