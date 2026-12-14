@@ -187,6 +187,16 @@ class ProductController extends Controller
             if (!is_array($item) || collect($requiredKeys)->contains(fn ($key) => blank($item[$key] ?? null))) {
                 throw \Illuminate\Validation\ValidationException::withMessages([$field => 'ساختار هر ردیف کامل و معتبر نیست.']);
             }
+            if ($field === 'variants_json') {
+                if (mb_strlen((string) $item['id']) > 100 || mb_strlen((string) $item['label']) > 160) {
+                    throw \Illuminate\Validation\ValidationException::withMessages([$field => 'شناسه تنوع یا عنوان آن بیش از حد طولانی است.']);
+                }
+                foreach (['stock', 'price', 'compare_at_price'] as $numericField) {
+                    if (array_key_exists($numericField, $item) && (!is_numeric($item[$numericField]) || (float) $item[$numericField] < 0)) {
+                        throw \Illuminate\Validation\ValidationException::withMessages([$field => 'موجودی و قیمت هر تنوع باید عددی و نامنفی باشد.']);
+                    }
+                }
+            }
         }
 
         return $items;
