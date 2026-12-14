@@ -65,8 +65,6 @@ Route::name('storefront.')->group(function (): void {
     Route::get('/', HomeController::class)->name('home');
     Route::get('/robots.txt', [SitemapController::class, 'robots'])->name('robots');
     Route::get('/sitemap.xml', [SitemapController::class, 'sitemap'])->name('sitemap');
-    Route::get('/robots.txt', [SitemapController::class, 'robots'])->name('robots');
-    Route::get('/sitemap.xml', [SitemapController::class, 'sitemap'])->name('sitemap');
     Route::get('/shop', [CatalogController::class, 'shop'])->name('shop.index');
     Route::get('/search', [CatalogController::class, 'search'])->name('search');
     Route::get('/categories', [CatalogController::class, 'categories'])->name('categories.index');
