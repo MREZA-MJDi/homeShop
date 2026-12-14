@@ -1,0 +1,9 @@
+@extends('admin.layout')
+@section('title','دیدگاه مشتریان | رزهوم')
+@section('content')
+<div class="admin-page-heading"><div><span class="admin-eyebrow">اعتماد و تجربه خرید</span><h1>دیدگاه مشتریان</h1><p>دیدگاه‌های واقعی را ثبت و نمایش آن‌ها را کنترل کن. موارد نمونه با برچسب مشخص شده‌اند.</p></div><a href="{{ route('admin.testimonials.create') }}" class="bg-teal-800 px-5 py-3 text-sm font-bold text-white">ثبت دیدگاه جدید</a></div>
+<div class="overflow-x-auto border border-slate-200 bg-white"><table class="w-full min-w-[760px] text-right text-sm"><thead><tr><th class="p-4">نام مشتری</th><th class="p-4">متن دیدگاه</th><th class="p-4">امتیاز</th><th class="p-4">نوع</th><th class="p-4">وضعیت</th><th class="p-4">عملیات</th></tr></thead><tbody class="divide-y divide-slate-100">
+@forelse($testimonials as $testimonial)<tr><td class="p-4 font-bold">{{ $testimonial->customer_name }}<div class="mt-1 text-xs font-normal text-slate-500">{{ $testimonial->customer_label }}</div></td><td class="max-w-md p-4 text-xs leading-7">{{ $testimonial->body }}</td><td class="p-4">{{ \App\Support\Storefront\Display::digits($testimonial->rating) }} از ۵</td><td class="p-4">{{ $testimonial->is_demo ? 'نمونه نمایشی' : 'ثبت‌شده توسط مدیر' }}</td><td class="p-4">{{ $testimonial->is_active ? 'فعال' : 'غیرفعال' }}</td><td class="p-4"><div class="flex gap-3"><a class="font-bold text-teal-800" href="{{ route('admin.testimonials.edit',$testimonial) }}">ویرایش</a><form method="post" action="{{ route('admin.testimonials.destroy',$testimonial) }}" onsubmit="return confirm('این دیدگاه حذف شود؟')">@csrf @method('DELETE')<button class="text-rose-700">حذف</button></form></div></td></tr>
+@empty<tr><td colspan="6" class="p-8 text-center text-slate-500">هنوز دیدگاهی ثبت نشده است.</td></tr>@endforelse
+</tbody></table></div><div class="mt-5">{{ $testimonials->links() }}</div>
+@endsection
