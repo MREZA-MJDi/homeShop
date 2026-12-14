@@ -1,18 +1,18 @@
 <?php
 
-namespace App\\Http\\Controllers\\Admin;
+namespace App\Http\Controllers\Admin;
 
-use App\\Http\\Controllers\\Admin\\Concerns\\AuthorizesStoreAdmin;
-use App\\Http\\Controllers\\Controller;
-use App\\Models\\Coupon;
-use App\\Models\\Order;
-use App\\Models\\Product;
-use Illuminate\\Http\\RedirectResponse;
-use Illuminate\\Http\\Request;
-use Illuminate\\Support\\Facades\\DB;
-use Illuminate\\Validation\\Rule;
-use Illuminate\\Validation\\ValidationException;
-use Illuminate\\View\\View;
+use App\Http\Controllers\Admin\Concerns\AuthorizesStoreAdmin;
+use App\Http\Controllers\Controller;
+use App\Models\Coupon;
+use App\Models\Order;
+use App\Models\Product;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\Rule;
+use Illuminate\Validation\ValidationException;
+use Illuminate\View\View;
 
 class OrderController extends Controller
 {
@@ -68,7 +68,6 @@ class OrderController extends Controller
         ]);
 
         DB::transaction(function () use ($order, $data): void {
-            /** @var Order $locked */
             $locked = Order::query()->whereKey($order->id)->lockForUpdate()->firstOrFail();
             $oldStatus = $locked->status;
             $newStatus = $data['status'];
