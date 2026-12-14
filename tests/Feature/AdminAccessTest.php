@@ -2,6 +2,7 @@
 namespace Tests\Feature;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Hash;
 use Tests\TestCase;
 class AdminAccessTest extends TestCase
 {
@@ -24,6 +25,35 @@ class AdminAccessTest extends TestCase
         $unverified = User::factory()->unverified()->create(['email' => 'owner@rezhome.test']);
         $this->actingAs($unverified)->get('/admin')->assertForbidden();
     }
+    public function test_allowlisted_verified_admin_is_redirected_to_dashboard_after_login(): void
+    {
+        config(['storefront_admin.emails' => ['owner@rezhome.test']]);
+        User::factory()->create([
+            'email' => 'owner@rezhome.test',
+            'email_verified_at' => now(),
+            'password' => Hash::make('Password123!'),
+        ]);
+
+        $this->post(route('login.store'), [
+            'login' => 'owner@rezhome.test',
+            'password' => 'Password123!',
+        ])->assertRedirect(route('admin.dashboard'));
+    }
+
+    public function test_customer_login_stays_in_customer_account(): void
+    {
+        config(['storefront_admin.emails' => ['owner@rezhome.test']]);
+        User::factory()->create([
+            'email' => 'customer@rezhome.test',
+            'password' => Hash::make('Password123!'),
+        ]);
+
+        $this->post(route('login.store'), [
+            'login' => 'customer@rezhome.test',
+            'password' => 'Password123!',
+        ])->assertRedirect(route('storefront.account.index'));
+    }
+
     public function test_allowlisted_verified_admin_can_open_dashboard_and_catalog(): void
     {
         config(['storefront_admin.emails' => ['owner@rezhome.test']]);
