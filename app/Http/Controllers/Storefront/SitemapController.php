@@ -19,7 +19,9 @@ class SitemapController extends Controller
             ? ['User-agent: *', 'Allow: /', 'Disallow: /admin', 'Disallow: /account', 'Disallow: /cart', 'Disallow: /checkout', 'Disallow: /login', 'Disallow: /register']
             : ['User-agent: *', 'Disallow: /'];
 
-        $lines[] = 'Sitemap: '.route('storefront.sitemap');
+        if ($indexEnabled) {
+            $lines[] = 'Sitemap: '.route('storefront.sitemap');
+        }
 
         return response(implode("\n", $lines)."\n", 200, ['Content-Type' => 'text/plain; charset=UTF-8']);
     }
