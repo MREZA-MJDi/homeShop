@@ -29,6 +29,8 @@ class ProductPresenter
             'price' => (int) $product->price,
             'compare_at_price' => $compareAt,
             'short_description' => $product->short_description,
+            'seo_title' => $product->seo_title,
+            'seo_description' => $product->seo_description,
             'rating' => $rating === null ? null : round((float) $rating, 1),
             'reviews_count' => (int) $reviewsCount,
             'badge' => $this->badge($product),
