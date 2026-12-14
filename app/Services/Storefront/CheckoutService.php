@@ -8,6 +8,7 @@ use App\Models\Order;
 use App\Models\OrderItem;
 use App\Models\Product;
 use App\Models\ShippingMethod;
+use App\Support\Storefront\PaymentMethods;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
@@ -60,9 +61,8 @@ class CheckoutService
                 throw ValidationException::withMessages(['shipping_method_id' => 'تعرفه این روش ارسال هنوز توسط فروشگاه تنظیم نشده است.']);
             }
 
-            $paymentMethods = collect(config('storefront.payment_methods', []))->keyBy('key');
-            $payment = $paymentMethods->get($data['payment_method']);
-            if (!$payment || !($payment['enabled'] ?? false)) {
+            $payment = PaymentMethods::findEnabled($data['payment_method']);
+            if (!$payment) {
                 throw ValidationException::withMessages(['payment_method' => 'روش پرداخت انتخاب‌شده فعال نیست.']);
             }
 
