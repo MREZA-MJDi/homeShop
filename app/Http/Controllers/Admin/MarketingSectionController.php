@@ -34,9 +34,14 @@ class MarketingSectionController extends Controller
             'sort_order' => ['required', 'integer', 'min:0', 'max:65535'],
             'is_active' => ['sometimes', 'boolean'],
             'content_json' => ['nullable', 'string', 'max:20000'],
+            'headline_emphasis' => ['nullable', 'string', 'max:180'],
+            'primary_label' => ['nullable', 'string', 'max:100'],
+            'secondary_label' => ['nullable', 'string', 'max:100'],
+            'button' => ['nullable', 'string', 'max:100'],
+            'note' => ['nullable', 'string', 'max:240'],
         ]);
 
-        $content = null;
+        $content = $section->content ?? [];
         if (filled($data['content_json'] ?? null)) {
             try {
                 $content = json_decode($data['content_json'], true, 32, JSON_THROW_ON_ERROR);
@@ -50,6 +55,16 @@ class MarketingSectionController extends Controller
                 throw ValidationException::withMessages([
                     'content_json' => 'محتوای تکمیلی باید یک شیء یا آرایه JSON باشد.',
                 ]);
+            }
+        }
+
+        foreach (['headline_emphasis', 'primary_label', 'secondary_label', 'button', 'note'] as $contentKey) {
+            if (array_key_exists($contentKey, $data)) {
+                if (filled($data[$contentKey])) {
+                    $content[$contentKey] = trim($data[$contentKey]);
+                } else {
+                    unset($content[$contentKey]);
+                }
             }
         }
 
