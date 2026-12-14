@@ -9,8 +9,6 @@ use App\Models\Product;
 use App\Models\StorePage;
 use App\Models\StoreSetting;
 use Illuminate\Http\Response;
-use Illuminate\Support\Carbon;
-use Illuminate\Support\Facades\Route;
 
 class SitemapController extends Controller
 {
@@ -23,7 +21,7 @@ class SitemapController extends Controller
 
         $lines[] = 'Sitemap: '.route('storefront.sitemap');
 
-        return response(implode("\\n", $lines)."\\n", 200, ['Content-Type' => 'text/plain; charset=UTF-8']);
+        return response(implode("\n", $lines)."\n", 200, ['Content-Type' => 'text/plain; charset=UTF-8']);
     }
 
     public function sitemap(): Response
