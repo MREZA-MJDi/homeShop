@@ -65,7 +65,9 @@ return [
     |
     */
 
-    'timezone' => 'UTC',
+    'timezone' => env('APP_TIMEZONE', 'UTC'),
+
+    'store_name' => env('STORE_NAME', 'رزهوم شاپ'),
 
     /*
     |--------------------------------------------------------------------------
