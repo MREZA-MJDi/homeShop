@@ -10,9 +10,9 @@
 @endphp
 <header class="av-site-header" id="siteHeader">
     <div class="av-container av-header-inner">
-        <a class="av-brand" href="{{ url('/') }}" aria-label="صفحه اصلی رزهوم">
+        <a class="av-brand" href="{{ url('/') }}" aria-label="صفحه اصلی رزهوم شاپ">
             <span class="av-brand-mark"><x-storefront.icon name="logo" size="26" /></span>
-            <span class="av-brand-name"><strong>{{ config('app.store_name', 'رزهوم') }}</strong><small>خانه، با سلیقه تو</small></span>
+            <span class="av-brand-name"><strong>{{ config('app.store_name', 'رزهوم شاپ') }}</strong><small>خانه، با سلیقه تو</small></span>
         </a>
         <nav class="av-main-nav" aria-label="ناوبری اصلی">
             @foreach($nav as $item)
