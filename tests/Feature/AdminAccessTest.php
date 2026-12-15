@@ -74,6 +74,32 @@ class AdminAccessTest extends TestCase
             ->assertRedirect(route('storefront.account.index'));
     }
 
+
+    public function test_admin_dashboard_exposes_working_cms_shortcuts_and_testimonials_module(): void
+    {
+        config(['storefront_admin.emails' => ['owner@rezhome.test']]);
+        $admin = User::factory()->create(['email' => 'owner@rezhome.test']);
+
+        $this->actingAs($admin)->get('/admin')
+            ->assertOk()
+            ->assertSee(route('admin.products.create'))
+            ->assertSee(route('admin.orders.index'))
+            ->assertSee(route('admin.marketing.sections.index'))
+            ->assertSee(route('admin.settings.edit'))
+            ->assertSee(route('admin.testimonials.index'));
+
+        $this->actingAs($admin)->get('/admin/testimonials')->assertOk();
+    }
+
+    public function test_dashboard_rejects_malformed_report_dates(): void
+    {
+        config(['storefront_admin.emails' => ['owner@rezhome.test']]);
+        $admin = User::factory()->create(['email' => 'owner@rezhome.test']);
+
+        $this->actingAs($admin)->get('/admin?from=not-a-date')
+            ->assertSessionHasErrors('from');
+    }
+
     public function test_allowlisted_verified_admin_can_open_dashboard_and_catalog(): void
     {
         config(['storefront_admin.emails' => ['owner@rezhome.test']]);
