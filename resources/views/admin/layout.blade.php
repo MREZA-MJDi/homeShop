@@ -26,6 +26,7 @@
             <a class="admin-nav-link {{ request()->routeIs('admin.pages.*') ? 'is-active' : '' }}" href="{{ route('admin.pages.index') }}"><span>▤</span> صفحات سایت</a>
             <a class="admin-nav-link {{ request()->routeIs('admin.marketing.*') ? 'is-active' : '' }}" href="{{ route('admin.marketing.sections.index') }}"><span>✦</span> محتوای صفحه اصلی</a>
             <a class="admin-nav-link {{ request()->routeIs('admin.callbacks.*') ? 'is-active' : '' }}" href="{{ route('admin.callbacks.index') }}"><span>☎</span> درخواست‌های تماس</a>
+            <a class="admin-nav-link {{ request()->routeIs('admin.testimonials.*') ? 'is-active' : '' }}" href="{{ route('admin.testimonials.index') }}"><span>★</span> دیدگاه مشتریان</a>
             <div class="admin-nav-divider">تنظیمات فروشگاه</div>
             <a class="admin-nav-link {{ request()->routeIs('admin.settings.*') ? 'is-active' : '' }}" href="{{ route('admin.settings.edit') }}"><span>⚙</span> تنظیمات و سئو</a>
         </nav>
@@ -49,7 +50,7 @@
                 <a href="{{ route('admin.categories.index') }}">دسته‌بندی‌ها</a><a href="{{ route('admin.brands.index') }}">برندها</a>
                 <a href="{{ route('admin.orders.index') }}">سفارش‌ها</a><a href="{{ route('admin.customers.index') }}">مشتریان</a><a href="{{ route('admin.coupons.index') }}">کدهای تخفیف</a><a href="{{ route('admin.shipping.index') }}">روش‌های ارسال</a>
                 <a href="{{ route('admin.blog.index') }}">مجله</a><a href="{{ route('admin.pages.index') }}">صفحات سایت</a>
-                <a href="{{ route('admin.marketing.sections.index') }}">محتوای صفحه اصلی</a><a href="{{ route('admin.callbacks.index') }}">درخواست‌های تماس</a><a href="{{ route('admin.settings.edit') }}">تنظیمات و سئو</a>
+                <a href="{{ route('admin.marketing.sections.index') }}">محتوای صفحه اصلی</a><a href="{{ route('admin.callbacks.index') }}">درخواست‌های تماس</a><a href="{{ route('admin.testimonials.index') }}">دیدگاه مشتریان</a><a href="{{ route('admin.settings.edit') }}">تنظیمات و سئو</a>
             </nav>
         </details>
 
