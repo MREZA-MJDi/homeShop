@@ -4,7 +4,7 @@
             <div class="av-footer-about">
                 <a class="av-brand" href="{{ url('/') }}" aria-label="صفحه اصلی رزهوم">
                     <span class="av-brand-mark"><x-storefront.icon name="logo" size="30" /></span>
-                    <span class="av-brand-name"><strong>{{ config('app.store_name', 'رزهوم') }}</strong><small>خانه، با سلیقه تو</small></span>
+                    <span class="av-brand-name"><strong>{{ config('storefront.name', 'رزهوم شاپ') }}</strong><small>لوازم خانه، انتخاب هوشمند</small></span>
                 </a>
                 <p>انتخاب‌هایی کاربردی و خوش‌ساخت برای خانه؛ از آشپزخانه و لوازم برقی تا جزئیات کوچک دکور.</p>
                 <div class="av-socials">
@@ -33,7 +33,7 @@
                 </div>
             </div>
             <div class="av-footer-contact">
-                <h3 class="av-footer-title">ارتباط با رزهوم</h3>
+                <h3 class="av-footer-title">ارتباط با رزهوم شاپ</h3>
                 @if(\App\Models\StoreSetting::value('contact_phone', config('storefront.contact.phone')))<p>تلفن: {{ \App\Models\StoreSetting::value('contact_phone', config('storefront.contact.phone')) }}</p>@endif
                 @if(\App\Models\StoreSetting::value('contact_email', config('storefront.contact.email')))<p>ایمیل: {{ \App\Models\StoreSetting::value('contact_email', config('storefront.contact.email')) }}</p>@endif
                 @if(\App\Models\StoreSetting::value('contact_address', config('storefront.contact.address')))<p>{{ \App\Models\StoreSetting::value('contact_address', config('storefront.contact.address')) }}</p>@endif

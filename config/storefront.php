@@ -1,6 +1,7 @@
 <?php
 
 return [
+    'name' => env('STOREFRONT_NAME', 'رزهوم شاپ'),
     'popular_searches' => ['قابلمه استیل', 'سرویس چای‌خوری', 'لوازم برقی آشپزخانه'],
     'contact' => [
         'phone' => env('STOREFRONT_CONTACT_PHONE'),
