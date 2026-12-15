@@ -15,7 +15,7 @@
             <a class="av-btn av-btn-primary" href="{{ route('storefront.shop.index') }}">{{ data_get($heroContent, 'primary_label', 'ورود به مجموعه') }} <x-storefront.icon name="arrow-left" size="16" /></a>
             <a class="av-btn av-btn-ghost" href="{{ route('storefront.categories.index') }}">{{ data_get($heroContent, 'secondary_label', 'مرور دسته‌ها') }}</a>
         </div>
-        <span class="rz-home-hero__index">REZHOME — OBJECTS FOR EVERYDAY LIVING / 01</span>
+        <span class="rz-home-hero__index">ROZHOME SHOP — HOME APPLIANCES & LIVING / 01</span>
     </div>
     <div class="rz-home-hero__visual">
         <img data-hero-image src="{{ $heroImageUrl }}" alt="{{ data_get($heroSection, 'title', 'چیدمان منتخب برای خانه') }}" fetchpriority="high">
