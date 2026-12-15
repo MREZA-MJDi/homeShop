@@ -449,3 +449,24 @@
     .admin-main { padding:20px 14px 28px; }
     .admin-main table thead th,.admin-main table tbody td { padding:12px 10px; }
 }
+
+
+/* Module identity tokens: one coherent system, a distinct operational accent per area. */
+.admin-main { --module-accent: #c13275; }
+.admin-main[data-admin-module="products"] { --module-accent:#c13275; }
+.admin-main[data-admin-module="categories"] { --module-accent:#3477a8; }
+.admin-main[data-admin-module="brands"] { --module-accent:#7658a8; }
+.admin-main[data-admin-module="orders"] { --module-accent:#b5792d; }
+.admin-main[data-admin-module="customers"] { --module-accent:#27816f; }
+.admin-main[data-admin-module="coupons"] { --module-accent:#b44c70; }
+.admin-main[data-admin-module="shipping"] { --module-accent:#397e9a; }
+.admin-main[data-admin-module="blog"] { --module-accent:#6e65a8; }
+.admin-main[data-admin-module="pages"] { --module-accent:#64727e; }
+.admin-main[data-admin-module="marketing"] { --module-accent:#bd6b39; }
+.admin-main[data-admin-module="callbacks"] { --module-accent:#23827f; }
+.admin-main[data-admin-module="testimonials"] { --module-accent:#9b7835; }
+.admin-main[data-admin-module="settings"] { --module-accent:#62616d; }
+.admin-main .admin-eyebrow { color:var(--module-accent); }
+.admin-main .admin-panel { border-top:2px solid color-mix(in srgb,var(--module-accent),transparent 72%); }
+.admin-main .admin-date-chip { border-color:color-mix(in srgb,var(--module-accent),white 78%); }
+.admin-main .admin-unit-chip { color:var(--module-accent); background:color-mix(in srgb,var(--module-accent),white 93%); }
