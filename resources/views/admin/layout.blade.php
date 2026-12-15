@@ -54,7 +54,7 @@
             </nav>
         </details>
 
-        <main class="admin-main">
+        <main class="admin-main" data-admin-module="{{ explode('.', request()->route()?->getName() ?? 'admin.dashboard')[1] ?? 'dashboard' }}">
             @if(session('success'))<div class="admin-alert admin-alert--success"><span>✓</span>{{ session('success') }}</div>@endif
             @if($errors->any())<div class="admin-alert admin-alert--error"><span>!</span><ul>@foreach($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul></div>@endif
             @yield('content')
