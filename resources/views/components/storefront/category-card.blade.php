@@ -7,10 +7,9 @@
     $image = data_get($category, 'image_url');
     $href = data_get($category, 'url', url('/categories/'. $slug));
 @endphp
-<a class="av-category-card av-reveal" href="{{ $href }}">
-    <span class="av-category-index">{{ strtr(sprintf('%02d', $index), '0123456789', '۰۱۲۳۴۵۶۷۸۹') }}</span>
-    <div class="av-category-art">@if($image)<img src="{{ $image }}" alt="{{ $name }}" loading="lazy">@else<x-storefront.icon :name="$icon" size="64" />@endif</div>
+<a class="av-category-card" href="{{ $href }}">
+    <span class="av-category-art" aria-hidden="true">@if($image)<img src="{{ $image }}" alt="" loading="lazy">@else<x-storefront.icon :name="$icon" size="64" />@endif</span>
     <strong>{{ $name }}</strong>
-    @if(!is_null($count))<small>{{ number_format($count) }} محصول</small>@endif
-    <span class="av-category-arrow"><x-storefront.icon name="arrow-left" size="13" /></span>
+    @if(!is_null($count))<small>{{ \App\Support\Storefront\Display::digits($count) }} محصول</small>@endif
+    <span class="av-category-arrow" aria-hidden="true"><x-storefront.icon name="arrow-left" size="16" /></span>
 </a>

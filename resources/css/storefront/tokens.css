@@ -1,0 +1,61 @@
+/* RezHome design tokens — the single source of truth. Nothing else in the storefront defines colors, sizes or radii. */
+:root {
+  color-scheme: light;
+
+  /* Color: teal from the hero photograph, copper from the cookware, mint + peach as quiet tints */
+  --teal-950: #022b33;
+  --teal-900: #053f4a;
+  --teal-800: #0a5260;
+  --teal-700: #0f6a7a;
+  --teal-200: #bbdfd5;
+  --teal-100: #d9eee9;
+  --teal-50:  #eef7f5;
+  --copper-700: #8f4627;
+  --copper-600: #a9552f;
+  --copper-100: #f7e5da;
+  --peach-300: #f0b59d;
+  --ink: #10242a;
+  --ink-2: #35494f;
+  --muted: #5b6e73;
+  --line: #d9e2e1;
+  --line-strong: #b9c8c7;
+  --paper: #f4f7f6;
+  --white: #fff;
+  --danger: #b3261e;
+  --danger-bg: #fdeceb;
+  --success: #17684f;
+  --success-bg: #e6f5ee;
+  --warn: #8a5a00;
+  --warn-bg: #fff4dc;
+
+  /* Type: one family. Persian never gets letter-spacing (it breaks the joins). */
+  --font: 'IRANYekanX', Vazirmatn, Tahoma, Arial, sans-serif;
+  --fs-xs: .8125rem;
+  --fs-sm: .9375rem;
+  --fs-base: 1rem;
+  --fs-md: 1.125rem;
+  --fs-lg: 1.375rem;
+  --fs-xl: clamp(1.5rem, 2.2vw, 1.875rem);
+  --fs-2xl: clamp(1.75rem, 3vw, 2.5rem);
+  --fs-display: clamp(2rem, 3.7vw, 3.25rem);
+  --lh-body: 1.9;
+  --lh-tight: 1.45;
+
+  /* Shape: three radii with distinct jobs */
+  --r-control: 10px;   /* buttons, inputs */
+  --r-card: 16px;      /* cards, panels */
+  --r-pill: 999px;     /* chips, badges, search */
+
+  /* Elevation: two levels only */
+  --shadow-1: 0 1px 2px rgba(5,63,74,.06), 0 4px 14px rgba(5,63,74,.06);
+  --shadow-2: 0 10px 40px rgba(2,43,51,.16);
+
+  /* Layout */
+  --container: 1240px;
+  --gutter: clamp(16px, 3vw, 40px);
+  --section-y: clamp(56px, 7vw, 96px);
+  --header-h: 76px;
+  --bottom-nav-h: 64px;
+  --focus: 0 0 0 3px #fff, 0 0 0 5px var(--teal-700);
+}
+@media (max-width: 900px) { :root { --header-h: 64px; } }

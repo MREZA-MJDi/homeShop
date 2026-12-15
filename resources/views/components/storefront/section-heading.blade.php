@@ -1,5 +1,5 @@
 @props(['eyebrow' => null, 'title', 'description' => null, 'link' => null, 'linkLabel' => null])
-<div {{ $attributes->class(['av-section-head', 'av-reveal']) }}>
+<div {{ $attributes->class(['av-section-head']) }}>
     <div>
         @if($eyebrow)<span class="av-section-kicker">{{ $eyebrow }}</span>@endif
         <h2 class="av-section-title">{{ $title }}</h2>

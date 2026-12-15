@@ -1,0 +1,5 @@
+/* IRANYekanX — only the weights the design uses (400 body, 500 UI, 700 headings, 800 display). */
+@font-face { font-family:'IRANYekanX'; src:url('../../iranyekanx/IRANYekanX-Regular.woff2') format('woff2'); font-weight:400; font-style:normal; font-display:swap; }
+@font-face { font-family:'IRANYekanX'; src:url('../../iranyekanx/IRANYekanX-Medium.woff2') format('woff2'); font-weight:500; font-style:normal; font-display:swap; }
+@font-face { font-family:'IRANYekanX'; src:url('../../iranyekanx/IRANYekanX-Bold.woff2') format('woff2'); font-weight:700; font-style:normal; font-display:swap; }
+@font-face { font-family:'IRANYekanX'; src:url('../../iranyekanx/IRANYekanX-ExtraBold.woff2') format('woff2'); font-weight:800; font-style:normal; font-display:swap; }

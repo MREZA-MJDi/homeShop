@@ -11,9 +11,8 @@ let previousFocus = null;
 
 function updateScrollChrome() {
     const top = window.scrollY || document.documentElement.scrollTop;
-    // Inner-page header is sticky in normal flow; only the home header becomes fixed over the hero.
-    const isInnerHeader = header?.classList.contains('av-site-header--inner');
-    header?.classList.toggle('av-scrolled', top > 45 && !isInnerHeader);
+    // One header behaviour on every page: sticky, with a shadow once the page has scrolled.
+    header?.classList.toggle('av-scrolled', top > 8);
     if (progress) {
         const max = document.documentElement.scrollHeight - window.innerHeight;
         const ratio = max > 0 ? Math.min(1, Math.max(0, top / max)) : 0;

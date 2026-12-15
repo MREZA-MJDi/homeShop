@@ -57,7 +57,7 @@
     </div>
     <div class="av-product-tabs av-surface" data-tabs>
         <div class="av-tab-list" role="tablist"><button class="av-tab-button is-active" type="button" data-tab-target="description" role="tab" aria-selected="true">معرفی محصول</button><button class="av-tab-button" type="button" data-tab-target="specifications" role="tab" aria-selected="false">مشخصات فنی</button><button class="av-tab-button" type="button" data-tab-target="reviews" role="tab" aria-selected="false">دیدگاه‌ها ({{ count((array) data_get($product,'reviews',[])) }})</button><button class="av-tab-button" type="button" data-tab-target="shipping" role="tab" aria-selected="false">ارسال و بازگشت</button></div>
-        <section class="av-tab-panel" data-tab-panel="description">{!! AppSupportStorefrontHtmlSanitizer::clean(data_get($product,'description_html') ?: '<p>توضیحات تکمیلی این محصول پس از اتصال محتوای محصول نمایش داده می‌شود.</p>') !!}</section>
+        <section class="av-tab-panel" data-tab-panel="description">{!! \App\Support\Storefront\HtmlSanitizer::clean(data_get($product,'description_html') ?: '<p>توضیحات تکمیلی این محصول پس از اتصال محتوای محصول نمایش داده می‌شود.</p>') !!}</section>
         <section class="av-tab-panel" data-tab-panel="specifications" hidden><table class="av-spec-table"><tbody>@forelse(data_get($product,'specifications',[]) as $spec)<tr><th>{{ data_get($spec,'label') }}</th><td>{{ data_get($spec,'value') }}</td></tr>@empty<tr><td colspan="2">مشخصات فنی ثبت نشده است.</td></tr>@endforelse</tbody></table></section>
         <section class="av-tab-panel" data-tab-panel="reviews" hidden>
             @forelse(data_get($product,'reviews',[]) as $review)

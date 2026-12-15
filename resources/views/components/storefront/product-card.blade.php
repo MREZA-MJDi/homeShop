@@ -19,14 +19,14 @@
             @csrf
             @if($inWishlist) @method('DELETE') @else <input type="hidden" name="product_id" value="{{ $id }}"> @endif
             <button class="av-wish-button {{ $inWishlist ? 'is-active' : '' }}" type="submit" aria-label="{{ $inWishlist ? 'حذف '.$name.' از علاقه‌مندی‌ها' : 'افزودن '.$name.' به علاقه‌مندی‌ها' }}" data-wishlist-toggle>
-                <x-storefront.icon name="heart" size="17" />
+                <x-storefront.icon name="heart" size="18" />
             </button>
         </form>
         <form method="POST" action="{{ url('/compare/items') }}" class="av-product-compare-form">
             @csrf
             <input type="hidden" name="product_id" value="{{ $id }}">
             <button class="av-compare-button" type="submit" aria-label="مقایسه {{ $name }}" title="افزودن به مقایسه">
-                <x-storefront.icon name="compare" size="17" />
+                <x-storefront.icon name="compare" size="18" />
             </button>
         </form>
         <a href="{{ $url }}" class="av-product-image__link" tabindex="-1" aria-hidden="true">
@@ -51,10 +51,9 @@
                 <input type="hidden" name="product_id" value="{{ $id }}">
                 <input type="hidden" name="quantity" value="1">
                 <button class="av-add-button" type="submit" @disabled(!$available) aria-label="افزودن {{ $name }} به سبد خرید">
-                    @if($available)<x-storefront.icon name="plus" size="18" />@else<x-storefront.icon name="close" size="18" />@endif
+                    @if($available)<x-storefront.icon name="cart" size="18" /><span>افزودن به سبد</span>@else<span>ناموجود</span>@endif
                 </button>
             </form>
         </div>
-        @unless($available)<small class="av-product-unavailable">ناموجود</small>@endunless
     </div>
 </article>
