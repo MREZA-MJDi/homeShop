@@ -169,3 +169,53 @@
 .admin-main .bg-teal-800{background:#183d34}.admin-main .bg-teal-800:hover{background:#ad6547}
 @media(max-width:980px){.admin-shell{grid-template-columns:1fr}.admin-sidebar{display:none}.admin-mobile-menu{display:block;margin:10px 18px 0;border:1px solid #dcd8cc;background:#faf9f5}.admin-mobile-menu summary{padding:12px 15px;color:#183d34;font-size:12px;font-weight:800;cursor:pointer}.admin-mobile-menu nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;border-top:1px solid #dcd8cc}.admin-mobile-menu nav a{padding:11px 14px;color:#45544a;background:#f3f1e9;font-size:11px}}
 @media(max-width:560px){.admin-topbar{min-height:64px;padding-inline:15px}.admin-user-email{display:none}.admin-main{padding:17px 14px 28px}.admin-page-heading{align-items:flex-start;flex-direction:column}.admin-metric-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.admin-metric{padding:12px}.admin-footer{flex-direction:column}}
+
+
+/* Rozhome Shop brand system — white / black / pink. */
+.admin-body {
+    --rz-pink: #e94f91;
+    --rz-pink-deep: #d83d80;
+    --rz-ink: #171717;
+    --rz-muted: #77727a;
+    --admin-ink: var(--rz-ink);
+    --admin-line: #ece8eb;
+    color: var(--rz-ink);
+    background: radial-gradient(circle at 92% 0%, rgba(233,79,145,.055), transparent 25rem), #fff;
+}
+.admin-sidebar { color:#f8f8f8; background:linear-gradient(165deg,#171717 0%,#222024 58%,#111 100%); box-shadow:8px 0 28px rgba(17,17,17,.08); }
+.admin-brand-mark { color:#fff; border:1px solid rgba(233,79,145,.65); border-radius:12px; background:linear-gradient(145deg,rgba(233,79,145,.24),rgba(255,255,255,.035)); }
+.admin-brand small,.admin-sidebar-caption,.admin-nav-divider { color:#aaa3aa; }
+.admin-nav-link { color:#dedade; border-radius:10px; }
+.admin-nav-link>span { color:#f18bb7; border-radius:8px; }
+.admin-nav-link:hover { color:#fff; background:rgba(255,255,255,.075); }
+.admin-nav-link.is-active { color:#fff; border-color:rgba(233,79,145,.28); background:linear-gradient(90deg,rgba(233,79,145,.18),rgba(255,255,255,.055)); box-shadow:inset -3px 0 #e94f91; }
+.admin-nav-link.is-active>span { color:#fff; background:#e94f91; }
+.admin-sidebar-foot a,.admin-footer span:first-child { color:#e94f91; }
+.admin-topbar { border-color:#eee9ed; background:rgba(255,255,255,.94); }
+.admin-topbar-title strong,.admin-page-heading h1,.admin-panel-heading h2,.admin-metric-value { color:#171717; }
+.admin-live-dot { background:#e94f91; box-shadow:0 0 0 5px rgba(233,79,145,.12); }
+.admin-store-link,.admin-logout { border-color:#ece8eb; border-radius:9px; color:#222; }
+.admin-store-link:hover { border-color:#ef9fc2; background:#fff5f9; }
+.admin-main { max-width:1560px; }
+.admin-panel,.admin-filter-bar,.admin-date-chip,.admin-metric { border-color:#ece8eb; border-radius:12px; background:#fff; box-shadow:0 5px 22px rgba(23,23,23,.035); }
+.admin-date-chip { background:linear-gradient(135deg,#fff,#fff6fa); }
+.admin-date-chip strong,.admin-eyebrow,.admin-panel-link { color:#d83d80; }
+.admin-filter-bar input,.admin-body input,.admin-body select,.admin-body textarea { border-color:#e7e1e6; border-radius:9px; }
+.admin-filter-bar button,.admin-main .bg-teal-800,.admin-main button[class*="bg-teal"] { color:#fff; border-radius:9px; background:#e94f91; box-shadow:0 6px 16px rgba(233,79,145,.18); }
+.admin-filter-bar button:hover,.admin-main .bg-teal-800:hover,.admin-main button[class*="bg-teal"]:hover { background:#d83d80; }
+.admin-metric--teal,.admin-metric--blue,.admin-metric--violet,.admin-metric--amber,.admin-metric--orange { --metric-bg:#fff; --metric-border:#ece8eb; --metric-accent:#292529; --metric-icon:#f3f0f2; }
+.admin-metric--rose { --metric-bg:#fff5f9; --metric-border:#f4d5e3; --metric-accent:#d83d80; --metric-icon:#fce3ee; }
+.admin-metric-top { color:#77727a; }
+.admin-chart-track { background:#f2eef1; }
+.admin-chart-bar { background:linear-gradient(90deg,#f6a6c8,#e94f91); box-shadow:0 2px 8px rgba(233,79,145,.18); }
+.admin-data-index { color:#bd3470; background:#fff0f6; }
+.admin-data-row>b,.admin-order-row b { color:#d83d80; }
+.admin-unit-chip { color:#bd3470; background:#fff0f6; }
+.admin-mobile-menu { border-color:#ece8eb; border-radius:11px; background:#fff; }
+.admin-mobile-menu summary { color:#171717; }
+.admin-mobile-menu nav a { color:#3a3439; background:#faf7f9; }
+.admin-main .rounded-xl,.admin-main .rounded-2xl,.admin-main .rounded-lg { border-radius:10px!important; }
+.admin-main :focus-visible { outline:3px solid rgba(233,79,145,.28); outline-offset:2px; }
+.admin-body :focus-visible { outline-color:rgba(233,79,145,.42); }
+@media(max-width:760px) { .admin-sidebar{display:none}.admin-mobile-menu{display:block}.admin-metric-grid{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media(max-width:390px) { .admin-metric-grid{grid-template-columns:1fr} }
