@@ -3,10 +3,10 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <meta name="theme-color" content="#07383b">
+    <meta name="theme-color" content="#171717">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', \App\Models\StoreSetting::value('seo_title', 'رزهوم | انتخاب‌های سنجیده برای خانه'))</title>
-    <meta name="description" content="@yield('meta_description', \App\Models\StoreSetting::value('seo_description', 'فروشگاه رزهوم؛ انتخاب‌های کاربردی و خوش‌ساخت برای خانه و آشپزخانه.'))">
+    <title>@yield('title', \App\Models\StoreSetting::value('seo_title', 'رزهوم شاپ | انتخاب‌های سنجیده برای خانه'))</title>
+    <meta name="description" content="@yield('meta_description', \App\Models\StoreSetting::value('seo_description', 'فروشگاه رزهوم شاپ؛ انتخاب‌های کاربردی و خوش‌ساخت برای خانه و آشپزخانه.'))">
     <meta name="robots" content="{{ \App\Models\StoreSetting::value('seo_index_enabled', '0') === '1' ? 'index,follow' : 'noindex,nofollow' }}">
     @stack('meta')
     @vite(['resources/css/storefront.css', 'resources/js/storefront.js'])
