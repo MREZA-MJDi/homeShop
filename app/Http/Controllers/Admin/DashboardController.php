@@ -19,11 +19,25 @@ class DashboardController extends Controller
     {
         $this->authorizeStoreAdmin();
 
-        $from = $request->date('from')?->startOfDay() ?? now()->subDays(29)->startOfDay();
-        $to = $request->date('to')?->endOfDay() ?? now()->endOfDay();
+        $filters = $request->validate([
+            'from' => ['nullable', 'date_format:Y-m-d'],
+            'to' => ['nullable', 'date_format:Y-m-d'],
+        ]);
+
+        $from = isset($filters['from'])
+            ? $request->date('from')->startOfDay()
+            : now()->subDays(29)->startOfDay();
+        $to = isset($filters['to'])
+            ? $request->date('to')->endOfDay()
+            : now()->endOfDay();
 
         if ($from->greaterThan($to)) {
             [$from, $to] = [$to->copy()->startOfDay(), $from->copy()->endOfDay()];
+        }
+
+        // Keep dashboard reports bounded to one year to avoid unbounded chart queries.
+        if ($from->diffInDays($to) > 365) {
+            $from = $to->copy()->subDays(365)->startOfDay();
         }
 
         $orders = Order::query()->whereBetween('created_at', [$from, $to]);
