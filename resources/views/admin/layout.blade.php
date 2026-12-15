@@ -3,14 +3,14 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#073b3d">
+    <meta name="theme-color" content="#171717">
     <title>@yield('title', 'مدیریت رزهوم')</title>
     @vite(['resources/css/app.css'])
 </head>
 <body class="admin-body min-h-screen text-slate-900">
 <div class="admin-shell">
     <aside class="admin-sidebar">
-        <a href="{{ route('admin.dashboard') }}" class="admin-brand"><span class="admin-brand-mark">R</span><span><strong>رزهوم</strong><small>مرکز مدیریت فروشگاه</small></span></a>
+        <a href="{{ route('admin.dashboard') }}" class="admin-brand"><span class="admin-brand-mark">R</span><span><strong>رزهوم شاپ</strong><small>مدیریت فروشگاه</small></span></a>
         <div class="admin-sidebar-caption">مدیریت فروشگاه</div>
         <nav class="admin-nav" aria-label="منوی مدیریت">
             <a class="admin-nav-link {{ request()->routeIs('admin.dashboard') ? 'is-active' : '' }}" href="{{ route('admin.dashboard') }}"><span>▦</span> نمای کلی</a>
@@ -29,12 +29,12 @@
             <div class="admin-nav-divider">تنظیمات فروشگاه</div>
             <a class="admin-nav-link {{ request()->routeIs('admin.settings.*') ? 'is-active' : '' }}" href="{{ route('admin.settings.edit') }}"><span>⚙</span> تنظیمات و سئو</a>
         </nav>
-        <div class="admin-sidebar-foot"><a href="{{ route('storefront.home') }}">↗ مشاهده فروشگاه</a><span>RezHome · مدیریت</span></div>
+        <div class="admin-sidebar-foot"><a href="{{ route('storefront.home') }}">↗ مشاهده فروشگاه</a><span>Rozhome Shop · مدیریت</span></div>
     </aside>
 
     <div class="admin-workspace">
         <header class="admin-topbar">
-            <div class="admin-topbar-title"><span class="admin-live-dot"></span><div><small>پنل مدیریت رزهوم</small><strong>@yield('title', 'داشبورد فروشگاه')</strong></div></div>
+            <div class="admin-topbar-title"><span class="admin-live-dot"></span><div><small>پنل مدیریت رزهوم شاپ</small><strong>@yield('title', 'داشبورد فروشگاه')</strong></div></div>
             <div class="admin-topbar-actions">
                 <span class="admin-user-email">{{ auth()->user()?->email }}</span>
                 <a href="{{ route('storefront.home') }}" class="admin-store-link">فروشگاه</a>
