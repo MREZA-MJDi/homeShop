@@ -10,9 +10,9 @@
     <div class="av-container">
         <div class="av-footer-grid">
             <div class="av-footer-about">
-                <a class="av-brand" href="{{ url('/') }}" aria-label="صفحه اصلی رزهوم">
+                <a class="av-brand" href="{{ url('/') }}" aria-label="صفحه اصلی رزهوم شاپ">
                     <span class="av-brand-mark"><x-storefront.icon name="logo" size="26" /></span>
-                    <span class="av-brand-name"><strong>{{ config('app.store_name', 'رزهوم') }}</strong><small>خانه، با سلیقه تو</small></span>
+                    <span class="av-brand-name"><strong>{{ config('app.store_name', 'رزهوم شاپ') }}</strong><small>خانه، با سلیقه تو</small></span>
                 </a>
                 <p>انتخاب‌هایی کاربردی و خوش‌ساخت برای خانه؛ از آشپزخانه و لوازم برقی تا جزئیات کوچک دکور.</p>
                 <div class="av-socials">
@@ -41,7 +41,7 @@
                 </div>
             </nav>
             <div class="av-footer-contact">
-                <h3 class="av-footer-title">ارتباط با رزهوم</h3>
+                <h3 class="av-footer-title">ارتباط با رزهوم شاپ</h3>
                 @if($phone)<p>تلفن: <span dir="ltr">{{ $phone }}</span></p>@endif
                 @if($email)<p>ایمیل: <span dir="ltr">{{ $email }}</span></p>@endif
                 @if($address)<p>{{ $address }}</p>@endif
@@ -49,7 +49,7 @@
             </div>
         </div>
         <div class="av-footer-bottom">
-            <span>© {{ \App\Support\Storefront\Display::digits(now()->year) }} رزهوم. تمامی حقوق محفوظ است.</span>
+            <span>© {{ \App\Support\Storefront\Display::digits(now()->year) }} رزهوم شاپ. تمامی حقوق محفوظ است.</span>
             <span>انتخاب‌های خوب، حال خوب خانه</span>
         </div>
     </div>
