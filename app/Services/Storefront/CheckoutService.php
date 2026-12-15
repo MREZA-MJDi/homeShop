@@ -94,7 +94,7 @@ class CheckoutService
                 'status' => Order::STATUS_PENDING,
                 'payment_status' => 'unpaid',
                 'payment_method' => $payment['key'],
-                'payment_instructions' => $payment['description'] ?? null,
+                'payment_instructions' => $payment['key'] === 'manual_transfer' ? ($payment['description'] ?? null) : null,
                 'shipping_method_id' => $shipping->id,
                 'shipping_method_name' => $shipping->name,
                 'shipping_cost' => $shipping->price,

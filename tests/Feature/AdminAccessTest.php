@@ -21,6 +21,7 @@ class AdminAccessTest extends TestCase
         $this->actingAs($customer)->get('/admin/coupons')->assertForbidden();
         $this->actingAs($customer)->get('/admin/shipping')->assertForbidden();
         $this->actingAs($customer)->get('/admin/settings')->assertForbidden();
+        $this->actingAs($customer)->get('/admin/testimonials')->assertForbidden();
     }
     public function test_allowlisted_but_unverified_email_cannot_open_admin(): void
     {
