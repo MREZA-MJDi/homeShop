@@ -35,6 +35,13 @@
     @endforeach
 </div>
 
+<nav class="admin-quick-actions" aria-label="دسترسی سریع مدیریت">
+    <a class="admin-quick-action" href="{{ route('admin.products.create') }}"><span>＋</span><span><strong>افزودن محصول</strong><small>ثبت کالای جدید</small></span></a>
+    <a class="admin-quick-action" href="{{ route('admin.orders.index') }}"><span>▤</span><span><strong>مدیریت سفارش‌ها</strong><small>بررسی و پردازش خریدها</small></span></a>
+    <a class="admin-quick-action" href="{{ route('admin.marketing.sections.index') }}"><span>✦</span><span><strong>صفحه اصلی فروشگاه</strong><small>مدیریت سکشن‌ها و کمپین‌ها</small></span></a>
+    <a class="admin-quick-action" href="{{ route('admin.settings.edit') }}"><span>⚙</span><span><strong>تنظیمات فروشگاه</strong><small>اطلاعات و سئوی سایت</small></span></a>
+</nav>
+
 <section class="admin-panel admin-chart-panel">
     <div class="admin-panel-heading"><div><span class="admin-eyebrow">گزارش فروش</span><h2>روند فروش روزانه</h2><p>مقایسه مبلغ فروش هر روز در بازه انتخابی</p></div><span class="admin-unit-chip">مبالغ به تومان</span></div>
     <div class="admin-chart-list">
