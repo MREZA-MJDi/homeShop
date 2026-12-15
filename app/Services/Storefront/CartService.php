@@ -99,7 +99,7 @@ class CartService
             } catch (ValidationException) {
                 continue;
             }
-            $availableStock = (int) data_get($variant, 'stock', $product->stock);
+            $availableStock = min((int) $product->stock, (int) data_get($variant, 'stock', $product->stock));
             if ($availableStock < 1) {
                 continue;
             }
