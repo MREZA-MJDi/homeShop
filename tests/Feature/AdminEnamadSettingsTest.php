@@ -46,7 +46,7 @@ class AdminEnamadSettingsTest extends TestCase
         $this->get(route('storefront.home'))
             ->assertOk()
             ->assertSee('https://trustseal.enamad.ir/?id=123456&Code=AbC123xyz_789')
-            ->assertSee('https://trustseal.enamad.ir/logo.aspx?id=123456&amp;Code=AbC123xyz_789');
+            ->assertSee('https://trustseal.enamad.ir/logo.aspx?id=123456&Code=AbC123xyz_789');
     }
 
     public function test_enamad_cannot_be_enabled_without_both_official_values(): void
