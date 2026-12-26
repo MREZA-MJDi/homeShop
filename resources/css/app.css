@@ -1,6 +1,5 @@
 @import '../iranyekanx/font-face.css';
 @import 'tailwindcss';
-@import './admin-theme.css';
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
@@ -248,3 +247,42 @@ body.admin-body {
 @media (prefers-reduced-motion: reduce) {
     .admin-body *, .admin-body *::before, .admin-body *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+
+/* Final admin visual overrides: warm retail theme. */
+:root{--admin-ink:#332f29;--admin-muted:#81786c;--admin-line:#e8e1d7;--admin-paper:#f7f5ef;--admin-surface:#fff;--admin-pink:#b86f4f;--admin-pink-dark:#99583e;--admin-pink-soft:#f7ede6;--admin-radius:12px;--admin-shadow:0 5px 20px rgba(51,47,41,.045)}
+body.admin-body{color:var(--admin-ink);background:var(--admin-paper)}
+.admin-sidebar{background:#344638;border-color:rgba(255,255,255,.09)}
+.admin-brand-mark{background:linear-gradient(145deg,#b87957,#99583e);box-shadow:0 8px 22px rgba(153,88,62,.22)}
+.admin-nav-link{color:#e0e7dc}.admin-nav-link:hover{color:#fff;background:rgba(255,255,255,.08)}
+.admin-nav-link .admin-nav-icon{color:#e2c6b4;background:rgba(255,255,255,.07)}
+.admin-nav-link.is-active{color:#fff;border-color:rgba(213,170,143,.22);background:linear-gradient(90deg,rgba(213,170,143,.18),rgba(213,170,143,.06));box-shadow:inset -3px 0 #d5aa8f}
+.admin-nav-link.is-active .admin-nav-icon{color:#fff;background:#99583e}
+.admin-live-dot{background:#b86f4f;box-shadow:0 0 0 5px rgba(184,111,79,.12)}
+.admin-sidebar-foot a{color:#f1d0bc}.admin-eyebrow{color:#99583e}
+.admin-page-heading h1{color:#332f29}
+.admin-panel,.admin-filter-bar,.admin-date-chip,.admin-metric{border-color:#e8e1d7;border-radius:12px;background:#fff;box-shadow:0 5px 20px rgba(51,47,41,.045)}
+.admin-filter-bar input,.admin-body input,.admin-body select,.admin-body textarea{border-color:#d4cabe;border-radius:9px;color:#332f29;background:#fff}
+.admin-filter-bar input:focus,.admin-body input:focus,.admin-body select:focus,.admin-body textarea:focus{border-color:#b86f4f;outline:3px solid rgba(184,111,79,.12)}
+.admin-filter-bar button,.admin-main button[type=submit]:not(.admin-logout),.admin-main a.bg-teal-800,.admin-main button.bg-teal-800{border-radius:9px;color:#fff;background:#b86f4f;box-shadow:0 5px 13px rgba(184,111,79,.14)}
+.admin-filter-bar button:hover,.admin-main button[type=submit]:not(.admin-logout):hover,.admin-main a.bg-teal-800:hover,.admin-main button.bg-teal-800:hover{background:#99583e}
+.admin-metric--teal,.admin-metric--blue,.admin-metric--violet,.admin-metric--amber,.admin-metric--rose,.admin-metric--orange{--metric-bg:#fff;--metric-border:#e8e1d7;--metric-accent:#99583e;--metric-icon:#f7ede6;background:#fff;border-color:#e8e1d7}
+.admin-metric-top i{color:#99583e;background:#f7ede6}
+.admin-chart-track{background:#eee9df}.admin-chart-bar{background:linear-gradient(90deg,#d9ac91,#b86f4f);box-shadow:0 2px 8px rgba(184,111,79,.18)}
+.admin-chart-row>strong,.admin-data-row>b,.admin-order-row>b{color:#99583e}
+.admin-data-index{color:#99583e;background:#f7ede6}
+.admin-data-row,.admin-order-row{border-color:#eee9df}
+.admin-main table{color:#3f3931;background:#fff}
+.admin-main table thead{color:#6e665b;background:#f3f0e9}
+.admin-main table tbody tr:nth-child(even){background:#fcfbf8}
+.admin-main table tbody tr:hover{background:#faf2ec}
+.admin-mobile-menu{border-color:#e8e1d7;background:#fff}
+.admin-mobile-menu nav a{color:#514a40;background:#f6f3ed}
+.admin-mobile-menu nav a:hover{color:#99583e;background:#f7ede6}
+.admin-quick-action{border-color:#e8e1d7;background:#fff;color:#332f29}
+.admin-quick-action:hover{border-color:#d9b8a5}
+.admin-quick-action>span:first-child{color:#99583e;background:#f7ede6}
+.admin-footer{border-color:#e8e1d7;color:#81786c}
+.admin-footer span:first-child{color:#99583e}
+.admin-main a:focus-visible,.admin-main button:focus-visible,.admin-main input:focus-visible,.admin-main select:focus-visible,.admin-main textarea:focus-visible{outline:3px solid rgba(184,111,79,.24);outline-offset:2px}
+.admin-main input[type=checkbox],.admin-main input[type=radio]{accent-color:#b86f4f}
