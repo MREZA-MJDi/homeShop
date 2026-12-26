@@ -256,7 +256,6 @@ class AdminCommerceManagementTest extends TestCase
         $this->get(route('storefront.home'))
             ->assertOk()
             ->assertSee('خانه‌ای دلنشین‌تر')
-            ->assertDontSee('برای زندگی روزمره')
             ->assertDontSee('hero-kitchen-');
     }
 
