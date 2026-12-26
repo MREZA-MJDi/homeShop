@@ -16,9 +16,10 @@
                 </a>
                 <p>انتخاب‌هایی کاربردی و خوش‌ساخت برای خانه؛ از آشپزخانه و لوازم برقی تا جزئیات کوچک دکور.</p>
                 <div class="av-socials">
-                    @if($instagram)<a href="{{ $instagram }}" aria-label="اینستاگرام" rel="noopener"><x-storefront.icon name="instagram" size="18" /></a>@endif
-                    @if($telegram)<a href="{{ $telegram }}" aria-label="تلگرام" rel="noopener"><x-storefront.icon name="send" size="18" /></a>@endif
+                    @if($instagram)<a href="{{ $instagram }}" aria-label="اینستاگرام" rel="noopener noreferrer" target="_blank"><x-storefront.icon name="instagram" size="18" /></a>@endif
+                    @if($telegram)<a href="{{ $telegram }}" aria-label="تلگرام" rel="noopener noreferrer" target="_blank"><x-storefront.icon name="send" size="18" /></a>@endif
                 </div>
+                @include('storefront.partials.enamad')
             </div>
             <nav aria-label="دسترسی سریع">
                 <h3 class="av-footer-title">دسترسی سریع</h3>

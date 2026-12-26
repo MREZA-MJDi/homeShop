@@ -1,0 +1,38 @@
+/* Semantic Persian typography. Keep scale and line-height consistent across all storefront pages. */
+body.av-storefront {
+  font-family: var(--font);
+  font-size: var(--fs-base);
+  line-height: var(--lh-body);
+  font-weight: 400;
+  font-kerning: normal;
+  text-rendering: optimizeLegibility;
+}
+.av-storefront h1,
+.av-storefront h2,
+.av-storefront h3,
+.av-storefront h4 {
+  color: var(--ink);
+  font-weight: 800;
+  line-height: var(--lh-tight);
+  letter-spacing: 0;
+  text-wrap: balance;
+}
+.av-storefront p { text-wrap: pretty; }
+.av-page-kicker,
+.av-section-kicker { font-size: var(--fs-xs); font-weight: 700; line-height: 1.7; }
+.av-page-title { font-size: clamp(2rem, 3.5vw, 3rem); line-height: 1.48; }
+.av-section-title { font-size: clamp(1.625rem, 2.6vw, 2.25rem); line-height: 1.5; }
+.av-section-subtitle,
+.av-page-description { font-size: var(--fs-base); line-height: 2; }
+.av-product-info h3 { font-size: var(--fs-base); line-height: 1.75; }
+.av-product-category,
+.av-product-unavailable,
+.av-field__error { font-size: var(--fs-xs); line-height: 1.7; }
+.av-label { font-size: var(--fs-sm); line-height: 1.7; }
+.av-breadcrumb { font-size: var(--fs-xs); }
+.av-footer-title { font-size: var(--fs-base); }
+.av-footer-links a,
+.av-footer-contact p,
+.av-footer-about p { font-size: var(--fs-sm); line-height: 1.9; }
+.av-storefront small { line-height: 1.7; }
+.av-storefront :lang(en) { letter-spacing: 0; }

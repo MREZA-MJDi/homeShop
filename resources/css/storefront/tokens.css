@@ -1,61 +1,97 @@
-/* RezHome design tokens — the single source of truth. Nothing else in the storefront defines colors, sizes or radii. */
+/* Rozhome Shop — single source of truth for the storefront design system. */
 :root {
   color-scheme: light;
 
-  /* Color: teal from the hero photograph, copper from the cookware, mint + peach as quiet tints */
-  --teal-950: #022b33;
-  --teal-900: #053f4a;
-  --teal-800: #0a5260;
-  --teal-700: #0f6a7a;
-  --teal-200: #bbdfd5;
-  --teal-100: #d9eee9;
-  --teal-50:  #eef7f5;
-  --copper-700: #8f4627;
-  --copper-600: #a9552f;
-  --copper-100: #f7e5da;
-  --peach-300: #f0b59d;
-  --ink: #10242a;
-  --ink-2: #35494f;
-  --muted: #5b6e73;
-  --line: #d9e2e1;
-  --line-strong: #b9c8c7;
-  --paper: #f4f7f6;
-  --white: #fff;
-  --danger: #b3261e;
-  --danger-bg: #fdeceb;
-  --success: #17684f;
-  --success-bg: #e6f5ee;
-  --warn: #8a5a00;
-  --warn-bg: #fff4dc;
+  /* Brand: ink / clean white / restrained raspberry. Legacy teal/copper names remain aliases
+     so existing Blade components keep working while the visual language is consolidated. */
+  --brand-ink: #17141a;
+  --brand-ink-soft: #302832;
+  --brand-muted: #766d78;
+  --brand-accent: #d83b83;
+  --brand-accent-strong: #b92b6b;
+  --brand-accent-soft: #fff1f7;
+  --brand-paper: #f7f5f7;
+  --brand-surface: #ffffff;
+  --brand-border: #e9e3e9;
 
-  /* Type: one family. Persian never gets letter-spacing (it breaks the joins). */
-  --font: 'IRANYekanX', Vazirmatn, Tahoma, Arial, sans-serif;
-  --fs-xs: .8125rem;
-  --fs-sm: .9375rem;
-  --fs-base: 1rem;
-  --fs-md: 1.125rem;
-  --fs-lg: 1.375rem;
-  --fs-xl: clamp(1.5rem, 2.2vw, 1.875rem);
-  --fs-2xl: clamp(1.75rem, 3vw, 2.5rem);
-  --fs-display: clamp(2rem, 3.7vw, 3.25rem);
+  --teal-950: #17141a;
+  --teal-900: #221c24;
+  --teal-800: #473b48;
+  --teal-700: #74546a;
+  --teal-200: #eadce4;
+  --teal-100: #f8e9f1;
+  --teal-50: #fbf5f8;
+  --copper-700: #b92b6b;
+  --copper-600: #d83b83;
+  --copper-100: #fff1f7;
+  --peach-300: #f2b9d1;
+
+  --ink: var(--brand-ink);
+  --ink-2: #514853;
+  --muted: var(--brand-muted);
+  --paper: var(--brand-paper);
+  --white: var(--brand-surface);
+  --line: var(--brand-border);
+  --line-strong: #d8cfd8;
+  --danger: #b4233b;
+  --danger-bg: #fff0f1;
+  --success: #16734a;
+  --success-bg: #eaf7ef;
+  --warn: #8a5a00;
+  --warn-bg: #fff6df;
+
+  --font: 'IRANYekanX', 'Vazirmatn', Tahoma, Arial, sans-serif;
+
+  /* Type scale: 12px minimum for useful secondary UI text. */
+  --fs-xs: .75rem;
+  --fs-sm: .875rem;
+  --fs-base: .9375rem;
+  --fs-md: 1rem;
+  --fs-lg: 1.25rem;
+  --fs-xl: clamp(1.375rem, 2vw, 1.75rem);
+  --fs-2xl: clamp(1.625rem, 2.7vw, 2.25rem);
+  --fs-display: clamp(2.125rem, 4vw, 3.5rem);
   --lh-body: 1.9;
   --lh-tight: 1.45;
 
-  /* Shape: three radii with distinct jobs */
-  --r-control: 10px;   /* buttons, inputs */
-  --r-card: 16px;      /* cards, panels */
-  --r-pill: 999px;     /* chips, badges, search */
+  /* Spacing scale, shared by sections, cards and controls. */
+  --space-1: .25rem;
+  --space-2: .5rem;
+  --space-3: .75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
 
-  /* Elevation: two levels only */
-  --shadow-1: 0 1px 2px rgba(5,63,74,.06), 0 4px 14px rgba(5,63,74,.06);
-  --shadow-2: 0 10px 40px rgba(2,43,51,.16);
+  --r-control: 10px;
+  --r-card: 14px;
+  --r-panel: 18px;
+  --r-pill: 999px;
+  --radius-sm: var(--r-control);
+  --radius-md: var(--r-card);
+  --radius-lg: var(--r-panel);
 
-  /* Layout */
-  --container: 1240px;
-  --gutter: clamp(16px, 3vw, 40px);
-  --section-y: clamp(56px, 7vw, 96px);
+  --shadow-1: 0 2px 8px rgba(23, 20, 26, .045), 0 8px 22px rgba(23, 20, 26, .035);
+  --shadow-2: 0 14px 36px rgba(23, 20, 26, .11);
+  --shadow-3: 0 24px 64px rgba(23, 20, 26, .15);
+
+  --content-width: 1280px;
+  --container: var(--content-width);
+  --gutter: clamp(16px, 3.2vw, 44px);
+  --section-y: clamp(48px, 6vw, 88px);
+  --section-space: var(--section-y);
   --header-h: 76px;
+  --announce-h: 38px;
   --bottom-nav-h: 64px;
-  --focus: 0 0 0 3px #fff, 0 0 0 5px var(--teal-700);
+  --focus: 0 0 0 3px rgba(216, 59, 131, .2);
 }
-@media (max-width: 900px) { :root { --header-h: 64px; } }
+
+@media (max-width: 900px) {
+  :root { --header-h: 64px; --section-y: clamp(42px, 7vw, 64px); --section-space: var(--section-y); }
+}
+@media (max-width: 760px) {
+  :root { --gutter: 17px; --announce-h: 34px; --bottom-nav-h: 62px; }
+}
