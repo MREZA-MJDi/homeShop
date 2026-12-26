@@ -39,11 +39,20 @@ class StoreSettingController extends Controller
             'contact_hours' => ['nullable', 'string', 'max:180'],
             'instagram_url' => ['nullable', 'url', 'max:255'],
             'telegram_url' => ['nullable', 'url', 'max:255'],
+            'enamad_enabled' => ['nullable', 'boolean'],
+            'enamad_id' => ['nullable', 'required_if:enamad_enabled,1', 'string', 'regex:/\A[0-9]{1,32}\z/'],
+            'enamad_code' => ['nullable', 'required_if:enamad_enabled,1', 'string', 'regex:/\A[A-Za-z0-9_-]{1,160}\z/'],
+        ], [
+            'enamad_id.required_if' => 'برای فعال‌سازی اینماد، شناسه نماد را وارد کنید.',
+            'enamad_id.regex' => 'شناسه اینماد باید فقط شامل عدد باشد.',
+            'enamad_code.required_if' => 'برای فعال‌سازی اینماد، کد رسمی دریافتی را وارد کنید.',
+            'enamad_code.regex' => 'فرمت کد اینماد معتبر نیست.',
         ]);
 
         $data['seo_index_enabled'] = $request->boolean('seo_index_enabled') ? '1' : '0';
         $data['cod_enabled'] = $request->boolean('cod_enabled') ? '1' : '0';
         $data['manual_transfer_enabled'] = $request->boolean('manual_transfer_enabled') ? '1' : '0';
+        $data['enamad_enabled'] = $request->boolean('enamad_enabled') ? '1' : '0';
 
         $keyMap = [
             'cod_enabled' => 'payment_cod_enabled',
@@ -55,6 +64,6 @@ class StoreSettingController extends Controller
             StoreSetting::put($keyMap[$key] ?? $key, $value);
         }
 
-        return back()->with('success', 'تنظیمات هویت، ارتباط، پرداخت و سئو ذخیره شد.');
+        return back()->with('success', 'تنظیمات فروشگاه، هویت، ارتباط، پرداخت، اینماد و سئو ذخیره شد.');
     }
 }

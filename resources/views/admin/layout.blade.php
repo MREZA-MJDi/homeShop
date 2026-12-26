@@ -2,8 +2,8 @@
 <html lang="fa-IR" dir="rtl">
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#073b3d">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#17141a">
     <title>@yield('title', 'مدیریت رزهوم شاپ')</title>
     @vite(['resources/css/app.css'])
 </head>

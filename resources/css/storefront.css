@@ -1,8 +1,11 @@
-/* RezHome storefront — one entry, strict order: tokens → base → shell → components → home → pages. */
+/* Rozhome storefront entrypoint — the only active stylesheet for public pages. */
 @import './storefront/fonts.css';
 @import './storefront/tokens.css';
 @import './storefront/base.css';
+@import './storefront/typography.css';
 @import './storefront/shell.css';
 @import './storefront/components.css';
 @import './storefront/home.css';
 @import './storefront/pages.css';
+@import './storefront/design-system.css';
+@import './storefront/responsive.css';
