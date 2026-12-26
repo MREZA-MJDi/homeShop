@@ -163,8 +163,9 @@ class AdminCommerceManagementTest extends TestCase
         $this->get(route('storefront.home'))
             ->assertOk()
             ->assertSee('خانه با نگاه تازه')
-            ->assertSee('انتخابی برای هر روز')
-            ->assertSee('جزئیات ماندگار')
+            ->assertSee('خانه‌ای دلنشین‌تر')
+            ->assertDontSee('انتخابی برای هر روز')
+            ->assertDontSee('جزئیات ماندگار')
             ->assertSee('دیدن مجموعه');
     }
     public function test_sitemap_includes_published_products_categories_articles_and_pages(): void
@@ -252,7 +253,10 @@ class AdminCommerceManagementTest extends TestCase
         $section->refresh();
         $this->assertNotEmpty(data_get($section->content, 'image'));
         \Illuminate\Support\Facades\Storage::disk('public')->assertExists(data_get($section->content, 'image'));
-        $this->get(route('storefront.home'))->assertOk()->assertSee('برای زندگی روزمره');
+        $this->get(route('storefront.home'))
+            ->assertOk()
+            ->assertSee('خانه‌ای دلنشین‌تر')
+            ->assertDontSee('hero-kitchen-');
     }
 
 }
