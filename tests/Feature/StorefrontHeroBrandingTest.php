@@ -10,7 +10,7 @@ class StorefrontHeroBrandingTest extends TestCase
     {
         $this->get(route('storefront.home'))
             ->assertOk()
-            ->assertSee('hero-rozhome-retail-')
+            ->assertSee('hero-kitchen-')
             ->assertSee('خانه‌ای دلنشین‌تر')
             ->assertDontSee('انتخاب‌های سنجیده، خانه‌ای دلنشین‌تر')
             ->assertDontSee('ROZHOME SHOP')

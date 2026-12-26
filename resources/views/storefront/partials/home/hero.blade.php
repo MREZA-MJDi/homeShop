@@ -36,10 +36,10 @@ if (preg_match('/[A-Za-z]/u', $heroSecondaryLabel)) {
 }
 
 $heroImage = data_get($heroContent, 'image');
-$isLegacyHeroImage = is_string($heroImage) && str_contains($heroImage, 'hero-kitchen');
+$isLegacyHeroImage = is_string($heroImage) && str_contains($heroImage, 'hero-rozhome-retail');
 $heroImageUrl = $heroImage && ! $isLegacyHeroImage
     ? (str_starts_with($heroImage, 'http://') || str_starts_with($heroImage, 'https://') ? $heroImage : \Illuminate\Support\Facades\Storage::disk('public')->url($heroImage))
-    : Vite::asset('resources/images/storefront/hero-rozhome-retail.avif');
+    : Vite::asset('resources/images/storefront/hero-kitchen.webp');
 @endphp
 <section class="rz-home-hero" id="home" aria-label="معرفی فروشگاه رزهوم">
     <img class="rz-home-hero__background" src="{{ $heroImageUrl }}" alt="چیدمان لوازم خانه و آشپزخانه" fetchpriority="high" decoding="async">
